@@ -1,6 +1,6 @@
 """Self-check for navindex.py — run: python scripts/test_navindex.py (exit 0 = ok)."""
 # ====================== BEGIN NAV INDEX ======================
-# NAV INDEX — auto-generated symbol map (refresh via the navindex skill)
+# NAV INDEX — auto-generated symbol map (refresh via the navindex skill: https://github.com/Codyte/navindex)
 #   L105    103B  labels
 #   L108    2.5K  check_folder_scope
 #   L154    9.0K  main

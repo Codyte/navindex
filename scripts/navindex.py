@@ -27,66 +27,68 @@ default 300) · --min-lines N (skip files shorter than N entirely, default 0) ·
 files already carrying a header or at/above --threshold — what the pre-commit hook passes).
 """
 # ====================== BEGIN NAV INDEX ======================
-# NAV INDEX — auto-generated symbol map (refresh via the navindex skill)
-#   L89      81B  TOP
-#   L90     138B  HEADER_EXEMPT_DOCS
-#   L93      82B  per-file core
-#   L95     209B  comment_token
-#   L100     90B  header_exempt
-#   L103    102B  comment_line
-#   L106    501B  file_eol
-#   L118    160B  JS_KW
-#   L121    233B  _go_receiver_name
-#   L126     95B  CS_KW
-#   L127    544B  CS_MOD
-#   L133     90B  CS_TYPE
-#   L134     92B  CS_METHOD
-#   L135    100B  CS_PROP
-#   L136    766B  CS_CASE
-#   L145     50B  CS_CASE_VERB
-#   L147    6.2K  symbols
-#   L247    1.4K  docstring_end
-#   L280    1.3K  strip_old
-#   L307    489B  strip_headers
-#   L319    434B  nav_header_range
-#   L330    204B  _size
-#   L335    380B  heft
-#   L342    2.8K  build
-#   L396     82B  folder driver
-#   L398     80B  CODE_EXT
-#   L399    362B  SKIP_DIRS
-#   L403     93B  CACHE_VER
-#   L404     98B  HASHFILE
-#   L405     67B  MAX_LINES
-#   L406    159B  DOC_EXT
-#   L408     25B  MAP_NAME
-#   L409     37B  CACHE_NAME
-#   L411    158B  _is_vendor
-#   L415    495B  find_repo_root
-#   L428    781B  doc_symbols
-#   L445    492B  body_hash
-#   L456    1.1K  git_ignored
-#   L476   1017B  scoped_dirs
-#   L498    1.0K  walk
-#   L518    5.7K  run_folder
-#   L637    377B  _is_generated_map
-#   L647    775B  cleanup_stale_maps
-#   L664    479B  _is_detailed
-#   L671    1.7K  write_map
-#   L702     64B  _STAMP
-#   L704    457B  _write_if_changed
-#   L716    1.6K  write_tree
-#   L742     84B  pre-commit hook
-#   L744     42B  HOOK_MARK
-#   L746    727B  _wants_header
-#   L760    1.8K  install_hook
-#   L795     79B  entrypoint
-#   L797    3.0K  main
+# NAV INDEX — auto-generated symbol map (refresh via the navindex skill: https://github.com/Codyte/navindex)
+#   L90      44B  REPO
+#   L91      90B  TOP
+#   L92     138B  HEADER_EXEMPT_DOCS
+#   L95      82B  per-file core
+#   L97     209B  comment_token
+#   L102     90B  header_exempt
+#   L105    102B  comment_line
+#   L108    501B  file_eol
+#   L120    160B  JS_KW
+#   L123    233B  _go_receiver_name
+#   L128     95B  CS_KW
+#   L129    544B  CS_MOD
+#   L135     90B  CS_TYPE
+#   L136     92B  CS_METHOD
+#   L137    100B  CS_PROP
+#   L138    766B  CS_CASE
+#   L147     50B  CS_CASE_VERB
+#   L149    6.2K  symbols
+#   L249    1.4K  docstring_end
+#   L282    1.3K  strip_old
+#   L309    489B  strip_headers
+#   L321    434B  nav_header_range
+#   L332    204B  _size
+#   L337    380B  heft
+#   L344    2.8K  build
+#   L398     82B  folder driver
+#   L400     80B  CODE_EXT
+#   L401    362B  SKIP_DIRS
+#   L405     93B  CACHE_VER
+#   L406     98B  HASHFILE
+#   L407     67B  MAX_LINES
+#   L408    159B  DOC_EXT
+#   L410     25B  MAP_NAME
+#   L411     37B  CACHE_NAME
+#   L413    158B  _is_vendor
+#   L417    495B  find_repo_root
+#   L430    781B  doc_symbols
+#   L447    492B  body_hash
+#   L458    1.1K  git_ignored
+#   L478   1017B  scoped_dirs
+#   L500    1.0K  walk
+#   L520    5.7K  run_folder
+#   L639    377B  _is_generated_map
+#   L649    775B  cleanup_stale_maps
+#   L666    479B  _is_detailed
+#   L673    1.7K  write_map
+#   L704     64B  _STAMP
+#   L706    457B  _write_if_changed
+#   L718    1.6K  write_tree
+#   L744     84B  pre-commit hook
+#   L746     42B  HOOK_MARK
+#   L748    727B  _wants_header
+#   L762    1.8K  install_hook
+#   L797     79B  entrypoint
+#   L799    3.0K  main
 # ======================= END NAV INDEX =======================
 
 import argparse, hashlib, json, os, re, subprocess, sys, datetime
 
-TOP = "NAV INDEX — auto-generated symbol map (refresh via the navindex skill)"
+REPO = "https://github.com/Codyte/navindex"
+TOP = f"NAV INDEX — auto-generated symbol map (refresh via the navindex skill: {REPO})"
 HEADER_EXEMPT_DOCS = frozenset({"readme.md", "contributing.md", "license", "license.md",
                                 "security.md"})
 
@@ -686,7 +688,7 @@ def write_map(root, rroot, args, entries):
         depth = 0 if rel_dir == "." else rel_dir.count("/") + 1
         up = ("../" * depth + MAP_NAME) if depth else None  # path back to the repo-root tree
         out = [f"# __navi__ · `{rel_dir}/` — {len(items)} files → code symbols / text NAV ranges",
-               f"<!-- navindex · {datetime.date.today()} · DO NOT EDIT BY HAND; regen via navindex skill -->",
+               f"<!-- navindex · {datetime.date.today()} · DO NOT EDIT BY HAND; regen via navindex skill · {REPO} -->",
                *( [f"↑ repo tree: [`{up}`]({up})", ""] if up else [""] )]
         for rel, n_lines, syms, desc in sorted(items):
             fname = os.path.basename(rel)
@@ -724,7 +726,7 @@ def write_tree(rroot, args, entries, detailed):
         by_dir.setdefault(d, []).append((name, n_lines, desc))
     nfiles = sum(len(v) for v in by_dir.values())
     out = [f"# __navi__ · repo tree — {nfiles} files in {len(by_dir)} folders",
-           f"<!-- navindex · {datetime.date.today()} · DO NOT EDIT BY HAND; regen via navindex skill -->",
+           f"<!-- navindex · {datetime.date.today()} · DO NOT EDIT BY HAND; regen via navindex skill · {REPO} -->",
            "",
            "Universal index: every folder below -> filenames; Markdown adds only its in-file NAV "
            "range. A `→ __navi__.md` marker means that folder has a detailed code map — open "

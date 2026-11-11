@@ -14,15 +14,15 @@ description: >-
 ---
 
 <!-- ====================== BEGIN NAV INDEX ====================== -->
-<!-- NAV INDEX — auto-generated symbol map (refresh via the navindex skill) -->
+<!-- NAV INDEX — auto-generated symbol map (refresh via the navindex skill: https://github.com/Codyte/navindex) -->
 <!--   L28      55B  navindex — navigation indexes for large codebases -->
 <!--   L30     806B  Companion skill: handoff -->
 <!--   L42     2.2K  Why this exists -->
 <!--   L72     1.3K  When to READ an index (do this first) -->
 <!--   L91     1.2K  When to GENERATE / REFRESH -->
-<!--   L114    2.8K  How to run -->
-<!--   L161    419B  Proof / sanity check -->
-<!--   L169    829B  Housekeeping -->
+<!--   L114    2.9K  How to run -->
+<!--   L162    419B  Proof / sanity check -->
+<!--   L170    829B  Housekeeping -->
 <!-- ======================= END NAV INDEX ======================= -->
 
 # navindex — navigation indexes for large codebases
