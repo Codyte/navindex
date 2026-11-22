@@ -137,6 +137,9 @@ file.
   `venv`, `.pytest_cache`, `.mypy_cache`, `migrations`, `alembic`, `assets`, `vendor`, `volumes`,
   and any dotfolder. Plus everything git ignores (see *Gitignored paths*), unless
   `--include-ignored`.
+- **Generated files** (`@generated`, or `generated` + `do not edit` in the first 5 lines) get no in-file
+  header from folder or `--auto` runs, and a stale one is removed; they stay in the map. Explicit file
+  mode (`navindex.py <path>`) still writes the header.
 - **Files never indexed**: the generated `__navi__.md` itself; vendored/minified bundles
   (`*.min.js`, `*.bundle.js`, `*.module.js`, `three.js`, `chart.js`); anything longer than
   `--max-lines` (default 8000) or shorter than `--min-lines` (default 0, i.e. off).

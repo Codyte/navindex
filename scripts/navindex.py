@@ -28,61 +28,62 @@ files already carrying a header or at/above --threshold — what the pre-commit 
 """
 # ====================== BEGIN NAV INDEX ======================
 # NAV INDEX — auto-generated symbol map (refresh via the navindex skill: https://github.com/Codyte/navindex)
-#   L90      44B  REPO
-#   L91      90B  TOP
-#   L92     138B  HEADER_EXEMPT_DOCS
-#   L95      82B  per-file core
-#   L97     209B  comment_token
-#   L102     90B  header_exempt
-#   L105    102B  comment_line
-#   L108    501B  file_eol
-#   L120    160B  JS_KW
-#   L123    233B  _go_receiver_name
-#   L128     95B  CS_KW
-#   L129    544B  CS_MOD
-#   L135     90B  CS_TYPE
-#   L136     92B  CS_METHOD
-#   L137    100B  CS_PROP
-#   L138    766B  CS_CASE
-#   L147     50B  CS_CASE_VERB
-#   L149    6.2K  symbols
-#   L249    1.4K  docstring_end
-#   L282    1.3K  strip_old
-#   L309    489B  strip_headers
-#   L321    434B  nav_header_range
-#   L332    204B  _size
-#   L337    380B  heft
-#   L344    2.8K  build
-#   L398     82B  folder driver
-#   L400     80B  CODE_EXT
-#   L401    362B  SKIP_DIRS
-#   L405     93B  CACHE_VER
-#   L406     98B  HASHFILE
-#   L407     67B  MAX_LINES
-#   L408    159B  DOC_EXT
-#   L410     25B  MAP_NAME
-#   L411     37B  CACHE_NAME
-#   L413    158B  _is_vendor
-#   L417    495B  find_repo_root
-#   L430    781B  doc_symbols
-#   L447    492B  body_hash
-#   L458    1.1K  git_ignored
-#   L478   1017B  scoped_dirs
-#   L500    1.0K  walk
-#   L520    5.7K  run_folder
-#   L639    377B  _is_generated_map
-#   L649    775B  cleanup_stale_maps
-#   L666    479B  _is_detailed
-#   L673    1.7K  write_map
-#   L704     64B  _STAMP
-#   L706    457B  _write_if_changed
-#   L718    1.6K  write_tree
-#   L744     84B  pre-commit hook
-#   L746     42B  HOOK_MARK
-#   L748    727B  _wants_header
-#   L762    1.8K  install_hook
-#   L797     79B  entrypoint
-#   L799    3.0K  main
+#   L91      44B  REPO
+#   L92      90B  TOP
+#   L93     138B  HEADER_EXEMPT_DOCS
+#   L96      82B  per-file core
+#   L98     209B  comment_token
+#   L103     90B  header_exempt
+#   L106    409B  is_generated
+#   L112    102B  comment_line
+#   L115    501B  file_eol
+#   L127    160B  JS_KW
+#   L130    233B  _go_receiver_name
+#   L135     95B  CS_KW
+#   L136    544B  CS_MOD
+#   L142     90B  CS_TYPE
+#   L143     92B  CS_METHOD
+#   L144    100B  CS_PROP
+#   L145    766B  CS_CASE
+#   L154     50B  CS_CASE_VERB
+#   L156    6.2K  symbols
+#   L256    1.4K  docstring_end
+#   L289    1.3K  strip_old
+#   L316    489B  strip_headers
+#   L328    434B  nav_header_range
+#   L339    204B  _size
+#   L344    380B  heft
+#   L351    2.9K  build
+#   L406     82B  folder driver
+#   L408     80B  CODE_EXT
+#   L409    362B  SKIP_DIRS
+#   L413     93B  CACHE_VER
+#   L414     98B  HASHFILE
+#   L415     67B  MAX_LINES
+#   L416    159B  DOC_EXT
+#   L418     25B  MAP_NAME
+#   L419     37B  CACHE_NAME
+#   L421    158B  _is_vendor
+#   L425    495B  find_repo_root
+#   L438    781B  doc_symbols
+#   L455    492B  body_hash
+#   L466    1.1K  git_ignored
+#   L486   1017B  scoped_dirs
+#   L508    1.0K  walk
+#   L528    5.9K  run_folder
+#   L649    377B  _is_generated_map
+#   L659    775B  cleanup_stale_maps
+#   L676    479B  _is_detailed
+#   L683    1.7K  write_map
+#   L714     64B  _STAMP
+#   L716    457B  _write_if_changed
+#   L728    1.6K  write_tree
+#   L754     84B  pre-commit hook
+#   L756     42B  HOOK_MARK
+#   L758    780B  _wants_header
+#   L772    1.8K  install_hook
+#   L807     79B  entrypoint
+#   L809    3.0K  main
 # ======================= END NAV INDEX =======================
 
 import argparse, hashlib, json, os, re, subprocess, sys, datetime
@@ -101,6 +102,12 @@ def comment_token(path):
 
 def header_exempt(path):
     return os.path.basename(path).lower() in HEADER_EXEMPT_DOCS
+
+def is_generated(lines, path):
+    """Generator output: `@generated` or both "generated" and "do not edit" in the first 5 lines.
+    Such a file never gets an in-file header; a folder or --auto run removes a stale one."""
+    head = " ".join(strip_headers(lines, path)[:5]).lower()  # a NAV header would push the marker down
+    return "@generated" in head or ("generated" in head and "do not edit" in head)
 
 def comment_line(tok, body):
     return f"<!-- {body} -->\n" if tok == "<!--" else f"{tok} {body}\n"
@@ -341,7 +348,7 @@ def heft(lines):
     wide = any(len(l) > WIDE_CHARS for l in lines)
     return (_size(b) if b > HEAVY_BYTES or wide else "") + (" wide" if wide else "")
 
-def build(path, lines=None):
+def build(path, lines=None, explicit=False):
     """Insert/refresh the NAV INDEX header on a single file. Idempotent.
 
     `lines` may be passed (raw readlines, header still present) to avoid re-reading
@@ -365,13 +372,14 @@ def build(path, lines=None):
         had_bom = False
     if lines and lines[0].startswith("﻿"):  # caller read without -sig
         lines[0] = lines[0][1:]
-    if header_exempt(path):
+    gen = not explicit and is_generated(lines, path)  # explicit = named by path in file mode (not --auto)
+    if gen or header_exempt(path):
         out = strip_headers(lines, path)
         if out != lines:
             with open(path, "w", encoding="utf-8-sig" if had_bom else "utf-8",
                       newline=file_eol(path)) as f:
                 f.writelines(out)
-        print(f"navindex: {os.path.basename(path)} (header-exempt)")
+        print(f"navindex: {os.path.basename(path)} ({'generated' if gen else 'header-exempt'})")
         return (True, out)
     lines = strip_headers(lines, path)
     ins = docstring_end(lines, ext)
@@ -570,15 +578,17 @@ def run_folder(root, rroot, args):
             h = body_hash(path, raw)
             cached = cache.get(rel)
             hit = isinstance(cached, dict) and cached.get("h") == h  # dict = new schema; str = stale
-            need_header = (not args.map_only) and (is_markdown or n_lines >= args.threshold)
+            gen = is_generated(raw, path)  # generated: no header, and a stale one is removed
             has_header = nav_header_range(raw, comment_token(path)) != "NAV missing"
+            need_header = (not args.map_only) and (is_markdown or n_lines >= args.threshold) and not gen
+            strip_only = gen and has_header and not args.map_only
 
-            if hit and (not need_header or has_header):
+            if hit and (not need_header or has_header) and not strip_only:
                 syms = [tuple(x) for x in cached.get("s", [])]
                 if need_header:
                     skipped += 1
             else:
-                if need_header:
+                if need_header or strip_only:
                     ok, out = build(path, raw)
                     if ok:
                         raw = out
@@ -592,7 +602,7 @@ def run_folder(root, rroot, args):
                 cache[rel] = {"h": h, "n": n_lines, "s": [[ln, lbl] for ln, lbl in syms]}
 
             if not args.no_map:
-                note = nav_header_range(raw, comment_token(path)) if is_markdown else ""
+                note = nav_header_range(raw, comment_token(path)) if is_markdown and not gen else ""
                 note = "; ".join(x for x in (note, heft(raw)) if x)
                 entries.append((rel, n_lines, [] if is_markdown else syms, note))
         else:
@@ -755,8 +765,8 @@ def _wants_header(path, threshold):
         return False
     # ponytail: header is searched in the first 50 lines — enough past any shebang/docstring
     has_header = any("BEGIN NAV INDEX" in ln for ln in lines[:50])
-    if header_exempt(path):
-        return has_header  # one cleanup pass if an older version inserted a header
+    if header_exempt(path) or is_generated(lines, path):
+        return has_header  # one cleanup pass: an older version inserted a header, or the file is generated
     return path.lower().endswith(".md") or len(lines) >= threshold or has_header
 
 def install_hook(rroot):
@@ -842,7 +852,7 @@ def main():
         if os.path.isfile(p):
             if args.auto and not _wants_header(p, args.threshold):
                 continue  # hook mode: small file without a header — leave it alone
-            build(p); any_file = True
+            build(p, explicit=not args.auto); any_file = True
         else:
             print(f"navindex: skip (not a file or folder): {p}", file=sys.stderr)
     if not any_file and not args.auto:  # --auto skipping everything is success, not an error
