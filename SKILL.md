@@ -124,7 +124,7 @@ where it writes its cache and computes paths. Invoke by the script's path inside
 ```
 python <skill>/scripts/navindex.py path/to/file.py [more.py ...]
 ```
-Supported code: `.py`, `.js`, `.jsx`, `.ts`, `.tsx`, `.go`, `.ps1`, `.cs`.
+Supported code: `.py`, `.js`, `.mjs`, `.cjs`, `.jsx`, `.ts`, `.tsx`, `.go`, `.ps1`, `.cs`.
 Markdown `.md` receives a hidden HTML-comment header for `#`/`##`; maps show only its NAV range.
 `README.md`, `CONTRIBUTING.md`, `LICENSE`/`LICENSE.md`, and `SECURITY.md` are always header-exempt.
 

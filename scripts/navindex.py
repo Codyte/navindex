@@ -10,7 +10,7 @@ Portable: the repo root is detected from the current working directory (nearest 
 it from inside the target repo.
 
 Idempotent: re-running rebuilds the header/map in place (the old block is stripped first), so it
-never stacks. Supported code: .py, .js/.jsx/.ts/.tsx, .go, .ps1, .cs.
+never stacks. Supported code: .py, .js/.mjs/.cjs/.jsx/.ts/.tsx, .go, .ps1, .cs.
 
 Gitignored paths are skipped in a git repo (one `git ls-files` call per run) — a generated map
 must not leak the contents of folders the repo deliberately keeps out. `--include-ignored` opts out.
@@ -32,7 +32,7 @@ files already carrying a header or at/above --threshold — what the pre-commit 
 #   L92      90B  TOP
 #   L93     138B  HEADER_EXEMPT_DOCS
 #   L96      82B  per-file core
-#   L98     209B  comment_token
+#   L98     225B  comment_token
 #   L103     90B  header_exempt
 #   L106    409B  is_generated
 #   L112    102B  comment_line
@@ -53,37 +53,37 @@ files already carrying a header or at/above --threshold — what the pre-commit 
 #   L328    434B  nav_header_range
 #   L339    204B  _size
 #   L344    380B  heft
-#   L351    2.9K  build
-#   L406     82B  folder driver
-#   L408     80B  CODE_EXT
-#   L409    362B  SKIP_DIRS
-#   L413     93B  CACHE_VER
-#   L414     98B  HASHFILE
-#   L415     67B  MAX_LINES
-#   L416    159B  DOC_EXT
-#   L418     25B  MAP_NAME
-#   L419     37B  CACHE_NAME
-#   L421    158B  _is_vendor
-#   L425    495B  find_repo_root
-#   L438    781B  doc_symbols
-#   L455    492B  body_hash
-#   L466    1.1K  git_ignored
-#   L486   1017B  scoped_dirs
-#   L508    1.0K  walk
-#   L528    5.9K  run_folder
-#   L649    377B  _is_generated_map
-#   L659    775B  cleanup_stale_maps
-#   L676    479B  _is_detailed
-#   L683    1.7K  write_map
-#   L714     64B  _STAMP
-#   L716    457B  _write_if_changed
-#   L728    1.6K  write_tree
-#   L754     84B  pre-commit hook
-#   L756     42B  HOOK_MARK
-#   L758    780B  _wants_header
-#   L772    1.8K  install_hook
-#   L807     79B  entrypoint
-#   L809    3.0K  main
+#   L351    3.2K  build
+#   L410     82B  folder driver
+#   L412     96B  CODE_EXT
+#   L413    362B  SKIP_DIRS
+#   L417     93B  CACHE_VER
+#   L418     98B  HASHFILE
+#   L419     67B  MAX_LINES
+#   L420    159B  DOC_EXT
+#   L422     25B  MAP_NAME
+#   L423     37B  CACHE_NAME
+#   L425    158B  _is_vendor
+#   L429    495B  find_repo_root
+#   L442    781B  doc_symbols
+#   L459    492B  body_hash
+#   L470    1.1K  git_ignored
+#   L490   1017B  scoped_dirs
+#   L512    1.0K  walk
+#   L532    5.9K  run_folder
+#   L653    377B  _is_generated_map
+#   L663    775B  cleanup_stale_maps
+#   L680    479B  _is_detailed
+#   L687    1.7K  write_map
+#   L718     64B  _STAMP
+#   L720    457B  _write_if_changed
+#   L732    1.6K  write_tree
+#   L758     84B  pre-commit hook
+#   L760     42B  HOOK_MARK
+#   L762    780B  _wants_header
+#   L776    1.8K  install_hook
+#   L811     79B  entrypoint
+#   L813    3.0K  main
 # ======================= END NAV INDEX =======================
 
 import argparse, hashlib, json, os, re, subprocess, sys, datetime
@@ -98,7 +98,7 @@ HEADER_EXEMPT_DOCS = frozenset({"readme.md", "contributing.md", "license", "lice
 def comment_token(path):
     if os.path.splitext(path)[1].lower() == ".md":
         return "<!--"
-    return "//" if os.path.splitext(path)[1].lower() in (".js", ".jsx", ".ts", ".tsx", ".go", ".cs") else "#"
+    return "//" if os.path.splitext(path)[1].lower() in (".js", ".mjs", ".cjs", ".jsx", ".ts", ".tsx", ".go", ".cs") else "#"
 
 def header_exempt(path):
     return os.path.basename(path).lower() in HEADER_EXEMPT_DOCS
@@ -166,7 +166,7 @@ def symbols(lines, ext):
         ind = len(s) - len(s.lstrip())
         if in_class and s.strip() and m_indent is None and not (ext == ".cs" and s.strip() == "{"):
             m_indent = ind  # C#: the brace under `class X` sits at the CLASS indent, not the member's
-        if ext in (".js", ".jsx", ".ts", ".tsx"):
+        if ext in (".js", ".mjs", ".cjs", ".jsx", ".ts", ".tsx"):
             m = (re.match(r"^export default (?:abstract )?class (\w+)", s)
                  or re.match(r"^(?:export )?(?:abstract )?class (\w+)", s))
             if m:
@@ -270,7 +270,7 @@ def docstring_end(lines, ext):
             if re.match(r"^package\s+[A-Za-z_]\w*\s*$", line.rstrip("\r\n")):
                 return j + 2 if j + 1 < len(lines) and not lines[j + 1].strip() else j + 1
         return 0
-    if ext in (".js", ".jsx", ".ts", ".tsx", ".cs"):
+    if ext in (".js", ".mjs", ".cjs", ".jsx", ".ts", ".tsx", ".cs"):
         if i < len(lines) and lines[i].lstrip().startswith("/*"):
             while i < len(lines) and "*/" not in lines[i]: i += 1
             i += 1
@@ -354,6 +354,10 @@ def build(path, lines=None, explicit=False):
     `lines` may be passed (raw readlines, header still present) to avoid re-reading
     when the caller already holds the buffer. Returns (ok, out_lines): ok=False and
     out_lines=[] if the file isn't decodable as utf-8 (skip, don't crash the run)."""
+    if os.path.splitext(path)[1].lower() not in CODE_EXT + (".md",):
+        # an unknown type would get a "#" header, which can be a syntax error there
+        print(f"navindex: skip (unsupported type): {path}", file=sys.stderr)
+        return False, []
     ext = os.path.splitext(path)[1].lower()
     tok = comment_token(path)
     if lines is None:
@@ -405,7 +409,7 @@ def build(path, lines=None, explicit=False):
 
 # ---------------------------------------------------------------- folder driver
 
-CODE_EXT = (".py", ".js", ".jsx", ".ts", ".tsx", ".go", ".ps1", ".psm1", ".cs")
+CODE_EXT = (".py", ".js", ".mjs", ".cjs", ".jsx", ".ts", ".tsx", ".go", ".ps1", ".psm1", ".cs")
 SKIP_DIRS = {"__pycache__", "node_modules", ".git", "dist", "build", ".venv", "venv",
              ".pytest_cache", ".mypy_cache", "migrations", "alembic", "assets", "vendor",
              "volumes",   # 'volumes' = runtime bind-mount data (DB/redis/etc.) — never map

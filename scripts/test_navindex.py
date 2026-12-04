@@ -3,7 +3,7 @@
 # NAV INDEX — auto-generated symbol map (refresh via the navindex skill: https://github.com/Codyte/navindex)
 #   L105    103B  labels
 #   L108    2.5K  check_folder_scope
-#   L154    9.8K  main
+#   L154     10K  main
 # ======================= END NAV INDEX =======================
 
 import os, shutil, subprocess, sys, tempfile
@@ -331,6 +331,14 @@ def main():
     assert nv.heft(["x" * 99 + "\n"] * 400) == "39K"
     assert nv.heft(["y" * 2000 + "\n"]) == "2.0K wide"
     assert nv._size(1023) == "1023B" and nv._size(1536) == "1.5K" and nv._size(20480) == "20K"
+
+    # unsupported types are never written; .mjs/.cjs get // comments
+    with tempfile.TemporaryDirectory() as d:
+        p = os.path.join(d, "a.vue")
+        open(p, "w").write("x\n")
+        nv.build(p, explicit=True)
+        assert open(p).read() == "x\n"
+    assert nv.comment_token("a.mjs") == nv.comment_token("a.cjs") == "//"
 
     check_folder_scope()
     print("test_navindex: all checks passed")

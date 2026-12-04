@@ -1,13 +1,13 @@
 <!-- ====================== BEGIN NAV INDEX ====================== -->
-<!-- NAV INDEX — auto-generated symbol map (refresh via the navindex skill) -->
+<!-- NAV INDEX — auto-generated symbol map (refresh via the navindex skill: https://github.com/Codyte/navindex) -->
 <!--   L13     185B  navindex internals -->
 <!--   L18     4.1K  What counts as a symbol (per language) -->
 <!--   L84     808B  Gitignored paths -->
 <!--   L97     1.3K  Where the header is inserted -->
-<!--   L116    628B  Pre-commit hook (`--install-hook`) -->
-<!--   L126    488B  Folder map (`__navi__.md`) format -->
-<!--   L134    779B  Skip rules -->
-<!--   L147    711B  Cache -->
+<!--   L116    638B  Pre-commit hook (`--install-hook`) -->
+<!--   L126    498B  Folder map (`__navi__.md`) format -->
+<!--   L134    1.0K  Skip rules -->
+<!--   L150    711B  Cache -->
 <!-- ======================= END NAV INDEX ======================= -->
 
 # navindex internals
@@ -32,7 +32,7 @@ the class body. Deeper nesting (closures, inner classes) is intentionally skippe
 - A module-level constant `NAME = ...` where NAME is `UPPER_SNAKE` (≥3 chars) → the name
 - A banner comment line (`# ====`, `# ----`, 3+ dashes/equals) → its trimmed text
 
-**JS / JSX / TS / TSX (`.js .jsx .ts .tsx`)**
+**JS / JSX / TS / TSX (`.js .mjs .cjs .jsx .ts .tsx`)**
 - `export default function NAME`, `export function NAME`, `export async function NAME`
 - `export const NAME`, top-level `function NAME`, top-level `const NAME = `
 - `class NAME` / `export class NAME` / `export default class NAME` (also `abstract`) → `class NAME`
@@ -116,7 +116,7 @@ repo (which would turn a 30-line header diff into a whole-file diff).
 ## Pre-commit hook (`--install-hook`)
 
 `--install-hook` writes `.git/hooks/pre-commit` (marker: `# navindex pre-commit hook`). On each
-commit it collects staged `.py/.js/.jsx/.ts/.tsx/.go/.ps1/.cs/.md` files, runs the script on them with
+commit it collects staged `.py/.js/.mjs/.cjs/.jsx/.ts/.tsx/.go/.ps1/.cs/.md` files, runs the script on them with
 `--auto`, and re-stages them. `--auto` only touches files that already carry a header or are
 at/above `--threshold` — small headerless files pass through untouched, and a run where every
 file is skipped exits 0 so the commit proceeds. An existing pre-commit hook without the marker is
@@ -128,7 +128,7 @@ file.
 - Grouped by subdirectory; code gets a `<sub>` preview of up to 24 `Lnnn:symbol` pairs.
 - Markdown appears only as `**name** (N ln) — NAV Lstart-Lend`; its headings stay in that range.
 - Other text/docs appear only by filename and line count, without descriptors or symbols.
-- The map file lists both code (`.py .js .jsx .ts .tsx .go .ps1 .cs`) and docs (`.md .json .html .css
+- The map file lists both code (`.py .js .mjs .cjs .jsx .ts .tsx .go .ps1 .cs`) and docs (`.md .json .html .css
   .sql .yml .yaml .txt .toml .ini .cfg .sh`). `.env` is never listed.
 
 ## Skip rules
