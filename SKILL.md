@@ -141,7 +141,7 @@ Flags (folder mode only; ignored in file mode):
 |------|---------|---------|
 | `paths` (positional) | repo root | a folder to map, OR file(s) to header-refresh |
 | `--depth N` | 6 | how many subfolder levels to recurse (0 = root only). **Ignored on a repo-root run** — the global tree is always built full-depth so deep trees aren't silently truncated |
-| `--threshold N` | 300 | minimum line count for a file to get an in-file header |
+| `--threshold N` | 300 | minimum line count for a file to get a new in-file header; an existing header is always refreshed |
 | `--min-lines N` | 0 | skip files shorter than N lines entirely (not even mapped) — drop trivial files |
 | `--max-lines N` | 8000 | skip files longer than N lines (generated/huge) |
 | `--map-only` | off | only (re)build `__navi__.md`, don't touch any headers |
@@ -150,7 +150,7 @@ Flags (folder mode only; ignored in file mode):
 | `--auto` | off | file mode: only touch files already carrying a header or at/above `--threshold` — what the hook passes |
 
 The three line-count gates work together: a file is **considered** only when `--min-lines ≤ its
-length ≤ --max-lines`; considered Markdown always gets a header, while code needs `--threshold`.
+length ≤ --max-lines`; considered Markdown always gets a header, while code needs `--threshold` or an existing header.
 (File mode — passing a path explicitly — always builds the header, ignoring these
 gates, because you asked for that file by name.)
 

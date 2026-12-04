@@ -6,7 +6,7 @@
 <!--   L97     1.3K  Where the header is inserted -->
 <!--   L116    638B  Pre-commit hook (`--install-hook`) -->
 <!--   L126    498B  Folder map (`__navi__.md`) format -->
-<!--   L134    1.0K  Skip rules -->
+<!--   L134    1.1K  Skip rules -->
 <!--   L150    711B  Cache -->
 <!-- ======================= END NAV INDEX ======================= -->
 
@@ -144,7 +144,7 @@ file.
   (`*.min.js`, `*.bundle.js`, `*.module.js`, `three.js`, `chart.js`); anything longer than
   `--max-lines` (default 8000) or shorter than `--min-lines` (default 0, i.e. off).
 - A file only gets an **in-file header** in folder mode if it's a code file at or above
-  `--threshold` lines (default 300). Passing a file explicitly (file mode) adds a header
+  `--threshold` lines (default 300). A folder run also refreshes any existing header. Passing a file explicitly (file mode) adds a header
   regardless of size.
 
 ## Cache

@@ -1,9 +1,10 @@
 """Self-check for navindex.py — run: python scripts/test_navindex.py (exit 0 = ok)."""
 # ====================== BEGIN NAV INDEX ======================
 # NAV INDEX — auto-generated symbol map (refresh via the navindex skill: https://github.com/Codyte/navindex)
-#   L105    103B  labels
-#   L108    2.5K  check_folder_scope
-#   L154     10K  main
+#   L106    103B  labels
+#   L109    2.5K  check_folder_scope
+#   L155    1.0K  check_small_headered_refresh
+#   L178     10K  main
 # ======================= END NAV INDEX =======================
 
 import os, shutil, subprocess, sys, tempfile
@@ -150,6 +151,29 @@ def check_folder_scope():
         assert os.path.exists(os.path.join(repo, dist)), "root run deleted a map in a folder it never walks"
     finally:
         shutil.rmtree(repo, ignore_errors=True)
+
+def check_small_headered_refresh():
+    """A folder run refreshes a header that a small file already has, and adds none to a bare one."""
+    import subprocess
+    import sys
+    with tempfile.TemporaryDirectory() as repo:
+        os.mkdir(os.path.join(repo, ".git"))
+        old, bare = os.path.join(repo, "old.py"), os.path.join(repo, "bare.py")
+        for p in (old, bare):
+            with open(p, "w") as f:
+                f.write("def a():\n    pass\n")
+        nv.build(old, explicit=True)
+        with open(old) as f:
+            text = f.read()
+        with open(old, "w") as f:
+            f.write(text.replace("def a():", "X = 1\n\ndef a():"))
+        subprocess.run([sys.executable, nv.__file__, "."], cwd=repo, check=True, capture_output=True)
+        with open(old) as f:
+            lines = f.read().split("\n")
+        entry = next(l for l in lines if l.startswith("#   L") and l.endswith(" a"))
+        assert lines[int(entry.split()[1][1:]) - 1] == "def a():", entry
+        with open(bare) as f:
+            assert "NAV INDEX" not in f.read()
 
 def main():
     py = labels(PY, ".py")
@@ -341,6 +365,7 @@ def main():
     assert nv.comment_token("a.mjs") == nv.comment_token("a.cjs") == "//"
 
     check_folder_scope()
+    check_small_headered_refresh()
     print("test_navindex: all checks passed")
 
 if __name__ == "__main__":

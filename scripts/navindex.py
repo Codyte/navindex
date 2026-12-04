@@ -584,7 +584,7 @@ def run_folder(root, rroot, args):
             hit = isinstance(cached, dict) and cached.get("h") == h  # dict = new schema; str = stale
             gen = is_generated(raw, path)  # generated: no header, and a stale one is removed
             has_header = nav_header_range(raw, comment_token(path)) != "NAV missing"
-            need_header = (not args.map_only) and (is_markdown or n_lines >= args.threshold) and not gen
+            need_header = (not args.map_only) and (is_markdown or n_lines >= args.threshold or has_header) and not gen
             strip_only = gen and has_header and not args.map_only
 
             if hit and (not need_header or has_header) and not strip_only:
