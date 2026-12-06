@@ -81,9 +81,9 @@ files already carrying a header or at/above --threshold — what the pre-commit 
 #   L758     84B  pre-commit hook
 #   L760     42B  HOOK_MARK
 #   L762    780B  _wants_header
-#   L776    1.8K  install_hook
-#   L811     79B  entrypoint
-#   L813    3.0K  main
+#   L776    2.8K  install_hook
+#   L825     79B  entrypoint
+#   L827    3.0K  main
 # ======================= END NAV INDEX =======================
 
 import argparse, hashlib, json, os, re, subprocess, sys, datetime
@@ -807,6 +807,20 @@ def install_hook(rroot):
         f.write(body)
     os.chmod(dst, 0o755)
     print(f"navindex: pre-commit hook installed -> {dst}")
+    # `git commit -- paths` holds the real index locked while pre-commit runs, so its `git add` only reaches the
+    # temp index: HEAD gets the new header, the real index keeps the old one (status `MM`). Resync after the commit.
+    post = os.path.join(hooks, "post-commit")
+    if os.path.exists(post) and HOOK_MARK not in open(post, encoding="utf-8", errors="ignore").read():
+        print(f"navindex: {post} exists and isn't ours — partial commits (`git commit -- path`) may leave `MM`")
+        return
+    with open(post, "w", encoding="utf-8", newline="\n") as f:
+        f.write("#!/bin/sh\n"
+                f"{HOOK_MARK} (post-commit resync; delete this file to uninstall)\n"
+                "git -c core.quotepath=off diff-tree --no-commit-id --name-only -r --diff-filter=ACM HEAD | while IFS= read -r f; do\n"
+                "  git diff --quiet HEAD -- \"$f\" && ! git diff --cached --quiet -- \"$f\" && git add -- \"$f\"\n"
+                "done\n"
+                "exit 0\n")
+    os.chmod(post, 0o755)
 
 # ---------------------------------------------------------------- entrypoint
 

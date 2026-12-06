@@ -1,10 +1,12 @@
 """Self-check for navindex.py — run: python scripts/test_navindex.py (exit 0 = ok)."""
 # ====================== BEGIN NAV INDEX ======================
 # NAV INDEX — auto-generated symbol map (refresh via the navindex skill: https://github.com/Codyte/navindex)
-#   L106    103B  labels
-#   L109    2.5K  check_folder_scope
-#   L155    1.0K  check_small_headered_refresh
-#   L178     10K  main
+#   L17     2.3K  HERE
+#   L109    103B  labels
+#   L112    2.5K  check_folder_scope
+#   L158    1.0K  check_small_headered_refresh
+#   L181    1.1K  check_partial_commit_resync
+#   L196     10K  main
 # ======================= END NAV INDEX =======================
 
 import os, shutil, subprocess, sys, tempfile
@@ -12,6 +14,7 @@ from types import SimpleNamespace
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import navindex as nv
+HERE = os.path.dirname(os.path.abspath(__file__))
 
 PY = (
     '"""doc."""\n'
@@ -174,6 +177,21 @@ def check_small_headered_refresh():
         assert lines[int(entry.split()[1][1:]) - 1] == "def a():", entry
         with open(bare) as f:
             assert "NAV INDEX" not in f.read()
+
+def check_partial_commit_resync():
+    """`git commit -- path` must end clean: the post-commit hook resyncs the index the pre-commit hook could not reach."""
+    with tempfile.TemporaryDirectory() as d:
+        def git(*a): return subprocess.run(["git", "-C", d, *a], capture_output=True, text=True).stdout
+        git("init", "-q"); git("config", "user.email", "t@t"); git("config", "user.name", "t"); git("config", "core.autocrlf", "false")
+        subprocess.run([sys.executable, os.path.join(HERE, "navindex.py"), "--install-hook"], cwd=d, capture_output=True)
+        for n in "ab":
+            with open(os.path.join(d, n + ".py"), "w", newline="\n") as f: f.write("".join(f"def {n}{i}(): pass\n" for i in range(400)))
+        git("add", "-A"); git("commit", "-qm", "init")
+        for n in "ab":
+            with open(os.path.join(d, n + ".py"), "a", newline="\n") as f: f.write("def x(): pass\n")
+        git("add", "a.py", "b.py"); git("commit", "-qm", "part", "--", "a.py")
+        st = git("status", "--short").split("\n")
+        assert st[0] == "M  b.py" and len([x for x in st if x]) == 1, st
 
 def main():
     py = labels(PY, ".py")
@@ -366,6 +384,7 @@ def main():
 
     check_folder_scope()
     check_small_headered_refresh()
+    check_partial_commit_resync()
     print("test_navindex: all checks passed")
 
 if __name__ == "__main__":
