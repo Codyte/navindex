@@ -1,12 +1,13 @@
 """Self-check for navindex.py — run: python scripts/test_navindex.py (exit 0 = ok)."""
 # ====================== BEGIN NAV INDEX ======================
 # NAV INDEX — auto-generated symbol map (refresh via the navindex skill: https://github.com/Codyte/navindex)
-#   L17     2.3K  HERE
-#   L109    103B  labels
-#   L112    2.5K  check_folder_scope
-#   L158    1.0K  check_small_headered_refresh
-#   L181    1.1K  check_partial_commit_resync
-#   L196     10K  main
+#   L18     2.3K  HERE
+#   L110    103B  labels
+#   L113    2.5K  check_folder_scope
+#   L159    1.0K  check_small_headered_refresh
+#   L182    1.1K  check_partial_commit_resync
+#   L197    1.7K  check_outline
+#   L227     10K  main
 # ======================= END NAV INDEX =======================
 
 import os, shutil, subprocess, sys, tempfile
@@ -192,6 +193,36 @@ def check_partial_commit_resync():
         git("add", "a.py", "b.py"); git("commit", "-qm", "part", "--", "a.py")
         st = git("status", "--short").split("\n")
         assert st[0] == "M  b.py" and len([x for x in st if x]) == 1, st
+
+def check_outline():
+    """In-memory outline() handles code, diff, grep, JSON, respects max_bytes, and never mutates disk."""
+    big_py = "\n".join(f"def fn_{i}():\n    return {i}\n" for i in range(60))
+    om = nv.outline(big_py, path_hint="demo.py", max_entries=20, max_bytes=600)
+    assert "[navindex map" in om and "fn_0" in om and len(om.encode("utf-8")) <= 600, om
+
+    diff = ("diff --git a/src/a.py b/src/a.py\n+line1\n+line2\n-old\n" + " ctx\n" * 6
+            + "diff --git a/src/b.py b/src/b.py\n+only\n" + " ctx\n" * 6)
+    dm = nv.outline(diff, max_bytes=500)
+    assert "src/a.py" in dm and "+2/-1" in dm and "src/b.py" in dm, dm
+
+    grep = "\n".join([f"src/a.py:{i}: match {i}" for i in range(1, 8)]
+                     + [f"src/b.py:{i}: match {i}" for i in range(1, 6)])
+    gm = nv.outline(grep, max_bytes=500)
+    assert "L1-L7" in gm and "7x" in gm and "src/b.py" in gm, gm
+
+    js = '{\n  "alpha": [\n    1,\n    2,\n    3,\n    4\n  ],\n  "beta": {\n    "k": 1,\n    "m": 2\n  },\n  "gamma": 3\n}\n'
+    jm = nv.outline(js, path_hint="cfg.json", max_bytes=500)
+    assert '"alpha"' in jm and '"beta"' in jm and '"gamma"' in jm, jm
+
+    with tempfile.TemporaryDirectory() as d:
+        p = os.path.join(d, "ro.py")
+        open(p, "w", newline="\n").write(big_py)
+        before = open(p, "rb").read()
+        r = subprocess.run([sys.executable, os.path.join(HERE, "navindex.py"), "--outline", p, "--max-bytes", "500"],
+                           capture_output=True, text=True, check=True)
+        assert "[navindex map" in r.stdout and len(r.stdout.encode("utf-8")) <= 505, r.stdout
+        assert open(p, "rb").read() == before, "--outline mutated file on disk"
+
 
 def main():
     py = labels(PY, ".py")
@@ -385,6 +416,7 @@ def main():
     check_folder_scope()
     check_small_headered_refresh()
     check_partial_commit_resync()
+    check_outline()
     print("test_navindex: all checks passed")
 
 if __name__ == "__main__":

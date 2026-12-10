@@ -28,62 +28,70 @@ files already carrying a header or at/above --threshold — what the pre-commit 
 """
 # ====================== BEGIN NAV INDEX ======================
 # NAV INDEX — auto-generated symbol map (refresh via the navindex skill: https://github.com/Codyte/navindex)
-#   L91      44B  REPO
-#   L92      90B  TOP
-#   L93     138B  HEADER_EXEMPT_DOCS
-#   L96      82B  per-file core
-#   L98     225B  comment_token
-#   L103     90B  header_exempt
-#   L106    409B  is_generated
-#   L112    102B  comment_line
-#   L115    501B  file_eol
-#   L127    160B  JS_KW
-#   L130    233B  _go_receiver_name
-#   L135     95B  CS_KW
-#   L136    544B  CS_MOD
-#   L142     90B  CS_TYPE
-#   L143     92B  CS_METHOD
-#   L144    100B  CS_PROP
-#   L145    766B  CS_CASE
-#   L154     50B  CS_CASE_VERB
-#   L156    6.2K  symbols
-#   L256    1.4K  docstring_end
-#   L289    1.3K  strip_old
-#   L316    489B  strip_headers
-#   L328    434B  nav_header_range
-#   L339    204B  _size
-#   L344    380B  heft
-#   L351    3.2K  build
-#   L410     82B  folder driver
-#   L412     96B  CODE_EXT
-#   L413    362B  SKIP_DIRS
-#   L417     93B  CACHE_VER
-#   L418     98B  HASHFILE
-#   L419     67B  MAX_LINES
-#   L420    159B  DOC_EXT
-#   L422     25B  MAP_NAME
-#   L423     37B  CACHE_NAME
-#   L425    158B  _is_vendor
-#   L429    495B  find_repo_root
-#   L442    781B  doc_symbols
-#   L459    492B  body_hash
-#   L470    1.1K  git_ignored
-#   L490   1017B  scoped_dirs
-#   L512    1.0K  walk
-#   L532    5.9K  run_folder
-#   L653    377B  _is_generated_map
-#   L663    775B  cleanup_stale_maps
-#   L680    479B  _is_detailed
-#   L687    1.7K  write_map
-#   L718     64B  _STAMP
-#   L720    457B  _write_if_changed
-#   L732    1.6K  write_tree
-#   L758     84B  pre-commit hook
-#   L760     42B  HOOK_MARK
-#   L762    780B  _wants_header
-#   L776    2.8K  install_hook
-#   L825     79B  entrypoint
-#   L827    3.0K  main
+#   L99      44B  REPO
+#   L100     90B  TOP
+#   L101    138B  HEADER_EXEMPT_DOCS
+#   L104     82B  per-file core
+#   L106    225B  comment_token
+#   L111     90B  header_exempt
+#   L114    409B  is_generated
+#   L120    102B  comment_line
+#   L123    501B  file_eol
+#   L135    160B  JS_KW
+#   L138    233B  _go_receiver_name
+#   L143     95B  CS_KW
+#   L144    544B  CS_MOD
+#   L150     90B  CS_TYPE
+#   L151     92B  CS_METHOD
+#   L152    100B  CS_PROP
+#   L153    766B  CS_CASE
+#   L162     50B  CS_CASE_VERB
+#   L164    6.2K  symbols
+#   L264    1.4K  docstring_end
+#   L297    1.3K  strip_old
+#   L324    489B  strip_headers
+#   L336    434B  nav_header_range
+#   L347    204B  _size
+#   L352    380B  heft
+#   L359    3.2K  build
+#   L418     82B  folder driver
+#   L420     96B  CODE_EXT
+#   L421    362B  SKIP_DIRS
+#   L425     93B  CACHE_VER
+#   L426     98B  HASHFILE
+#   L427     67B  MAX_LINES
+#   L428    159B  DOC_EXT
+#   L430     25B  MAP_NAME
+#   L431     37B  CACHE_NAME
+#   L433    158B  _is_vendor
+#   L437    495B  find_repo_root
+#   L450    781B  doc_symbols
+#   L467    492B  body_hash
+#   L478    1.1K  git_ignored
+#   L498   1017B  scoped_dirs
+#   L520    1.0K  walk
+#   L540    5.9K  run_folder
+#   L661    377B  _is_generated_map
+#   L671    775B  cleanup_stale_maps
+#   L688    479B  _is_detailed
+#   L695    1.7K  write_map
+#   L726     64B  _STAMP
+#   L728    457B  _write_if_changed
+#   L740    1.6K  write_tree
+#   L766     84B  pre-commit hook
+#   L768     42B  HOOK_MARK
+#   L770    780B  _wants_header
+#   L784    2.8K  install_hook
+#   L833     86B  in-memory outline
+#   L835     51B  _DIFF_RE
+#   L836     54B  _GREP_RE
+#   L837     61B  _JSON_KEY_RE
+#   L838     74B  _SEC_RE
+#   L839     77B  _ERR_RE
+#   L842    1.3K  _guess_kind
+#   L871    4.3K  outline
+#   L987     79B  entrypoint
+#   L989    4.1K  main
 # ======================= END NAV INDEX =======================
 
 import argparse, hashlib, json, os, re, subprocess, sys, datetime
@@ -822,6 +830,160 @@ def install_hook(rroot):
                 "exit 0\n")
     os.chmod(post, 0o755)
 
+# ---------------------------------------------------------------- in-memory outline
+
+_DIFF_RE = re.compile(r"^diff --git a/.+ b/(.+)$")
+_GREP_RE = re.compile(r"^([^\s:][^:]{0,160}):(\d+):")
+_JSON_KEY_RE = re.compile(r'^(\s{1,4})"([^"\\]{1,80})"\s*:')
+_SEC_RE = re.compile(r"^(?:===+\s*.+?\s*===+|---\s*\S.+|#{1,3}\s+\S.+)$")
+_ERR_RE = re.compile(r"\b(ERROR|FAIL(?:ED)?|FATAL|Traceback|Exception)\b")
+
+
+def _guess_kind(lines, path_hint=""):
+    ext = os.path.splitext(path_hint or "")[1].lower()
+    if ext in CODE_EXT + (".md", ".json"):
+        return ext
+    sample = [l.rstrip("\r\n") for l in lines[:60]]
+    if any(_DIFF_RE.match(l) for l in sample):
+        return "diff"
+    grep_hits = sum(1 for l in sample if _GREP_RE.match(l))
+    if grep_hits >= 3 and grep_hits >= len([l for l in sample if l.strip()]) // 3:
+        return "grep"
+    non_empty = [l for l in sample if l.strip()]
+    if non_empty and non_empty[0].lstrip().startswith(("{", "[")) and any(_JSON_KEY_RE.match(l) for l in sample):
+        return ".json"
+    joined = "\n".join(sample)
+    if re.search(r"^(?:def |async def |class \w+.*:)", joined, re.M):
+        return ".py"
+    if re.search(r"^(?:package \w+|func (?:\([^)]+\) )?\w+\()", joined, re.M):
+        return ".go"
+    if re.search(r"^\s*(?:public|private|internal|static)\s+(?:partial\s+)?(?:class|struct|interface|record)\s+\w+", joined, re.M):
+        return ".cs"
+    if re.search(r"^(?:export (?:default )?(?:function|class|const|interface|type)|(?:async )?function \w+)", joined, re.M):
+        return ".ts"
+    if re.search(r"^\s*function\s+[\w-]+\s*(?:\{|\()", joined, re.M | re.I):
+        return ".ps1"
+    if sum(1 for l in sample if re.match(r"^#{1,2}\s+\S", l)) >= 2:
+        return ".md"
+    return "sections"
+
+
+def outline(text, path_hint="", max_entries=25, max_bytes=1000):
+    """Build a compact in-memory line map of `text` (never touches disk).
+
+    Supports code/Markdown (via `symbols`), git diffs, grep/rg listings, large JSON,
+    and sectioned/error logs. Returns '' when fewer than 2 landmarks are found.
+    """
+    if not text or max_bytes < 120:
+        return ""
+    lines = text.splitlines(keepends=True)
+    if len(lines) < 10:
+        return ""
+    kind = _guess_kind(lines, path_hint)
+    entries = []  # list of (line_range_str, size_or_meta_str, label)
+    label_kind = "symbols"
+
+    if kind in CODE_EXT + (".md",):
+        syms = symbols(lines, kind)
+        if len(syms) > max_entries:
+            top = [s for s in syms if not s[1].startswith(".")]
+            if len(top) >= 2:
+                syms = top
+        offs = [0]
+        for ln in lines:
+            offs.append(offs[-1] + len(ln.encode("utf-8", "replace")))
+        total = offs[-1]
+        for idx, (ln_no, name) in enumerate(syms):
+            nxt = syms[idx + 1][0] - 1 if idx + 1 < len(syms) else len(lines)
+            span = (offs[nxt] if nxt < len(offs) else total) - offs[ln_no - 1]
+            entries.append((f"L{ln_no}", _size(max(0, span)), name))
+    elif kind == "diff":
+        label_kind = "files"
+        cur = None
+        for i, ln in enumerate(lines, 1):
+            m = _DIFF_RE.match(ln.rstrip("\r\n"))
+            if m:
+                if cur:
+                    entries.append((f"L{cur[0]}", f"+{cur[2]}/-{cur[3]}", cur[1]))
+                cur = [i, m.group(1), 0, 0]
+            elif cur:
+                if ln.startswith("+") and not ln.startswith("+++"):
+                    cur[2] += 1
+                elif ln.startswith("-") and not ln.startswith("---"):
+                    cur[3] += 1
+        if cur:
+            entries.append((f"L{cur[0]}", f"+{cur[2]}/-{cur[3]}", cur[1]))
+    elif kind == "grep":
+        label_kind = "files"
+        groups = []
+        for i, ln in enumerate(lines, 1):
+            m = _GREP_RE.match(ln)
+            if not m:
+                continue
+            f = m.group(1)
+            if groups and groups[-1][0] == f:
+                groups[-1][2] = i
+                groups[-1][3] += 1
+            else:
+                groups.append([f, i, i, 1])
+        for f, s_ln, e_ln, cnt in groups:
+            rng = f"L{s_ln}-L{e_ln}" if e_ln > s_ln else f"L{s_ln}"
+            entries.append((rng, f"{cnt}x", f))
+    elif kind == ".json":
+        label_kind = "keys"
+        raw_keys = []
+        min_ind = None
+        for i, ln in enumerate(lines, 1):
+            m = _JSON_KEY_RE.match(ln)
+            if m:
+                ind = len(m.group(1))
+                if min_ind is None or ind < min_ind:
+                    min_ind = ind
+                raw_keys.append((i, ind, m.group(2)))
+        top_keys = [(i, k) for i, ind, k in raw_keys if ind == min_ind]
+        offs = [0]
+        for ln in lines:
+            offs.append(offs[-1] + len(ln.encode("utf-8", "replace")))
+        for idx, (ln_no, k) in enumerate(top_keys):
+            nxt = top_keys[idx + 1][0] - 1 if idx + 1 < len(top_keys) else len(lines)
+            span = (offs[nxt] if nxt < len(offs) else offs[-1]) - offs[ln_no - 1]
+            entries.append((f"L{ln_no}", _size(max(0, span)), f'"{k}"'))
+    else:
+        label_kind = "landmarks"
+        err_seen = 0
+        for i, ln in enumerate(lines, 1):
+            s = ln.strip()
+            if not s:
+                continue
+            if _SEC_RE.match(s):
+                entries.append((f"L{i}", "", s[:72]))
+            elif _ERR_RE.search(s) and err_seen < 12:
+                err_seen += 1
+                entries.append((f"L{i}", "err", s[:72]))
+
+    if len(entries) < 2:
+        return ""
+
+    header = f"[navindex map · {len(lines)} lines · {len(entries)} {label_kind}]"
+    out_lines = [header]
+    used = len(header.encode("utf-8")) + 1
+    shown = 0
+    for rng, meta, lbl in entries[:max_entries]:
+        row = f"  {rng:<9} {meta:>6}  {lbl[:70]}" if meta else f"  {rng:<9} {lbl[:76]}"
+        b = len(row.encode("utf-8")) + 1
+        if used + b + 24 > max_bytes:
+            break
+        out_lines.append(row)
+        used += b
+        shown += 1
+    if shown == 0:
+        return ""
+    rem = len(entries) - shown
+    if rem > 0:
+        out_lines.append(f"  …[+{rem} more]")
+    return "\n".join(out_lines)
+
+
 # ---------------------------------------------------------------- entrypoint
 
 def main():
@@ -846,9 +1008,31 @@ def main():
     ap.add_argument("--auto", action="store_true",
                     help="[file] only touch files that already have a header or meet --threshold "
                          "(what the pre-commit hook passes)")
+    ap.add_argument("--outline", action="store_true",
+                    help="[read-only] print a compact in-memory line map of a file (or '-' for stdin) without modifying disk")
+    ap.add_argument("--max-bytes", type=int, default=1000,
+                    help="[--outline] max UTF-8 bytes of the printed map (default 1000)")
+    ap.add_argument("--max-entries", type=int, default=25,
+                    help="[--outline] max entries in the printed map (default 25)")
     args = ap.parse_args()
     paths = args.paths or ["."]
     rroot = find_repo_root()
+
+    if args.outline:
+        target = paths[0] if paths else "-"
+        if target == "-":
+            text = sys.stdin.buffer.read().decode("utf-8", "replace")
+            hint = ""
+        elif os.path.isfile(target):
+            with open(target, "rb") as f:
+                text = f.read(2 * 1024 * 1024).decode("utf-8", "replace")
+            hint = target
+        else:
+            sys.exit(f"navindex: --outline target not found: {target}")
+        res = outline(text, path_hint=hint, max_entries=args.max_entries, max_bytes=args.max_bytes)
+        if res:
+            sys.stdout.buffer.write((res + "\n").encode("utf-8"))
+        return
 
     if args.install_hook:
         install_hook(rroot)

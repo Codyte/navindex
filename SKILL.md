@@ -16,18 +16,31 @@ description: >-
 <!-- ====================== BEGIN NAV INDEX ====================== -->
 <!-- NAV INDEX — auto-generated symbol map (refresh via the navindex skill: https://github.com/Codyte/navindex) -->
 <!--   L28      55B  navindex — navigation indexes for large codebases -->
-<!--   L30     806B  Companion skill: handoff -->
-<!--   L42     2.2K  Why this exists -->
-<!--   L72     1.3K  When to READ an index (do this first) -->
-<!--   L91     1.2K  When to GENERATE / REFRESH -->
-<!--   L114    2.9K  How to run -->
-<!--   L162    419B  Proof / sanity check -->
-<!--   L170    829B  Housekeeping -->
+<!--   L30     1.7K  Twin skill: onecall (and companion: handoff) -->
+<!--   L55     2.2K  Why this exists -->
+<!--   L85     1.3K  When to READ an index (do this first) -->
+<!--   L104    1.2K  When to GENERATE / REFRESH -->
+<!--   L127    3.5K  How to run -->
+<!--   L183    419B  Proof / sanity check -->
+<!--   L191    829B  Housekeeping -->
 <!-- ======================= END NAV INDEX ======================= -->
 
 # navindex — navigation indexes for large codebases
 
-## Companion skill: handoff
+## Twin skill: onecall (and companion: handoff)
+
+`navindex` and [Codyte/onecall](https://github.com/Codyte/onecall.git) are **twin skills**:
+- `navindex` provides persistent headers + `__navi__.md` maps **and** a pure in-memory `outline()`
+  API (`--outline`) covering code, Markdown, `git diff`, `grep`/`rg`, JSON, and sectioned logs.
+- `onecall` (`oc.py` + `hooks/posttool.py`) calls `navindex.outline()` automatically whenever a
+  shell output spills/overflows or when a large unindexed file (> 400 lines) is read, injecting a
+  compact line map (≤ 900 B) so the agent jumps directly to the right slice without an extra turn.
+- **If `onecall` is missing on this machine:** install and wire it once from git:
+  ```
+  git clone https://github.com/Codyte/onecall.git "$HOME/.agents/skills/onecall"
+  python "$HOME/.agents/skills/onecall/scripts/install.py"
+  ```
+  Reuse `~/.agents/skills/onecall` if present; never clone a duplicate copy per host.
 
 To save/resume work across sessions, use [Codyte/handoff](https://github.com/Codyte/handoff.git).
 Reuse `~/.agents/skills/handoff` if present. If missing and needed, install with
@@ -135,11 +148,19 @@ python <skill>/scripts/navindex.py backend/src --depth 4
 ```
 Pass no argument to map the whole repo from its root.
 
-Flags (folder mode only; ignored in file mode):
+**Read-only in-memory outline** — print a compact line map of any file or stdin without touching disk (what `onecall` calls on cuts/overflows):
+```
+python <skill>/scripts/navindex.py --outline path/to/big.py --max-bytes 900
+```
+
+Flags (folder mode only unless noted):
 
 | Flag | Default | Meaning |
 |------|---------|---------|
 | `paths` (positional) | repo root | a folder to map, OR file(s) to header-refresh |
+| `--outline` | off | **[read-only]** print a compact in-memory line map of a file (or `-` for stdin) without modifying disk; supports code, Markdown, `git diff`, `grep`, JSON, and sectioned logs |
+| `--max-bytes N` | 1000 | `[--outline]` max UTF-8 bytes of the printed map |
+| `--max-entries N` | 25 | `[--outline]` max entries in the printed map |
 | `--depth N` | 6 | how many subfolder levels to recurse (0 = root only). **Ignored on a repo-root run** — the global tree is always built full-depth so deep trees aren't silently truncated |
 | `--threshold N` | 300 | minimum line count for a file to get a new in-file header; an existing header is always refreshed |
 | `--min-lines N` | 0 | skip files shorter than N lines entirely (not even mapped) — drop trivial files |
