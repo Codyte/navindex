@@ -4,7 +4,7 @@
 Universal index: every folder below -> filenames; Markdown adds only its in-file NAV range. A `→ __navi__.md` marker means that folder has a detailed code map — open `<that path>/__navi__.md` for exact symbol lines.
 
 ## `./` (4 files)
-BENCHMARK.md(244; NAV L1-L12)  LICENSE(21)  README.md(95)  SKILL.md(207; NAV L16-L26)
+BENCHMARK.md(244; NAV L1-L12)  LICENSE(21)  README.md(95)  SKILL.md(209; NAV L16-L26)
 
 ## `evals/` (1 files)
 evals.json(59)
@@ -13,4 +13,4 @@ evals.json(59)
 internals.md(159; NAV L1-L11)
 
 ## `scripts/` (2 files) → __navi__.md
-navindex.py(1482; 70K)  test_navindex.py(591)
+navindex.py(1802; 84K)  test_navindex.py(722; 34K)

@@ -1,5 +1,5 @@
 <!-- ====================== BEGIN NAV INDEX ====================== -->
-<!-- NAV INDEX — auto-generated symbol map (refresh via the navindex skill) -->
+<!-- NAV INDEX — auto-generated symbol map (refresh via the navindex skill: https://github.com/Codyte/navindex) -->
 <!--   L14     425B  navindex — benchmark -->
 <!--   L22     906B  TL;DR -->
 <!--   L32     896B  Quick navigation -->

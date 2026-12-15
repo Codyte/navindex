@@ -1,14 +1,15 @@
 """Self-check for navindex.py — run: python scripts/test_navindex.py (exit 0 = ok)."""
 # ====================== BEGIN NAV INDEX ======================
 # NAV INDEX — auto-generated symbol map (refresh via the navindex skill: https://github.com/Codyte/navindex)
-#   L19     2.3K  HERE
-#   L111    103B  labels
-#   L114    2.5K  check_folder_scope
-#   L160    1.0K  check_small_headered_refresh
-#   L183    1.1K  check_partial_commit_resync
-#   L198    6.2K  check_outline
-#   L333    3.4K  check_wave2_cli
-#   L394     10K  main
+#   L20     2.3K  HERE
+#   L112    103B  labels
+#   L115    2.5K  check_folder_scope
+#   L161    1.0K  check_small_headered_refresh
+#   L184    1.1K  check_partial_commit_resync
+#   L199    6.2K  check_outline
+#   L334    3.4K  check_wave2_cli
+#   L395    7.1K  check_wave3
+#   L524     10K  main
 # ======================= END NAV INDEX =======================
 
 import json, os, shutil, subprocess, sys, tempfile, time
@@ -391,6 +392,135 @@ def check_wave2_cli():
         assert len(rs_cap.stdout.encode("utf-8")) <= 115 and "truncated" in rs_cap.stdout, rs_cap.stdout
 
 
+def check_wave3():
+    """Verify Wave 3 parsers, adaptive MD, map/safety polish, hook v2, and --context."""
+    # F31: multi-line C# & TS/JS signatures
+    ts_ml = (
+        "export class Api {\n"
+        "  async request(\n"
+        "    path: string,\n"
+        "    body: Record<string, unknown>,\n"
+        "  ): Promise<Response> {\n"
+        "    return fetch(path)\n"
+        "  }\n"
+        "}\n"
+    )
+    assert labels(ts_ml, ".ts") == ["class Api", ".request"], labels(ts_ml, ".ts")
+
+    cs_ml = (
+        "public class Worker\n"
+        "{\n"
+        "    #region Helpers\n"
+        "    public async Task<int> RunAsync(\n"
+        "        string input,\n"
+        "        CancellationToken ct)\n"
+        "    {\n"
+        "        return input switch\n"
+        "        {\n"
+        '            "ping" => 1,\n'
+        '            "Status" => 2,\n'
+        "        };\n"
+        "    }\n"
+        "}\n"
+    )
+    cs_lbls = labels(cs_ml, ".cs")
+    assert cs_lbls == ["class Worker", "Helpers", ".RunAsync", '"ping" =>'], cs_lbls
+
+    # F34: Python decorator + def fusion
+    py_dec = (
+        '@app.get("/users")\n'
+        "async def list_users():\n"
+        "    return []\n"
+        "@cached\n"
+        "def compute(x):\n"
+        "    return x\n"
+    )
+    py_syms = nv.symbols(py_dec.splitlines(keepends=True), ".py")
+    assert py_syms == [(1, 'list_users (@app.get("/users"))'), (4, "compute (@cached)")], py_syms
+
+    # F37: .rs, .sql, .sh/.bash, .st/.scl
+    rs_src = "pub struct Cfg { x: i32 }\npub enum Mode { A, B }\npub trait Run { fn go(&self); }\nimpl Run for Cfg {\n    fn go(&self) {}\n}\npub async fn main() {}\n"
+    assert labels(rs_src, ".rs") == ["struct Cfg", "enum Mode", "trait Run", "impl Run for Cfg", ".go", "main"], labels(rs_src, ".rs")
+    assert nv.comment_token("lib.rs") == "//"
+
+    sql_src = "CREATE TABLE IF NOT EXISTS users (id INT);\nCREATE OR REPLACE VIEW active_users AS SELECT * FROM users;\nCREATE INDEX idx_u ON users(id);\n"
+    assert labels(sql_src, ".sql") == ["TABLE users", "VIEW active_users", "INDEX idx_u"], labels(sql_src, ".sql")
+    assert nv.comment_token("q.sql") == "--"
+
+    sh_src = "#!/usr/bin/env bash\nbuild_all() {\n  echo ok\n}\nfunction deploy_app {\n  echo go\n}\n"
+    assert labels(sh_src, ".sh") == ["build_all", "deploy_app"], labels(sh_src, ".sh")
+    assert nv.comment_token("run.sh") == "#"
+
+    st_src = "FUNCTION_BLOCK FB_Drive\nEND_FUNCTION_BLOCK\nFUNCTION Calc : INT\nEND_FUNCTION\nPROGRAM Main\nEND_PROGRAM\nVAR_GLOBAL\nEND_VAR\n"
+    assert labels(st_src, ".st") == ["FUNCTION_BLOCK FB_Drive", "FUNCTION Calc", "PROGRAM Main", "VAR_GLOBAL"], labels(st_src, ".st")
+    assert nv.comment_token("plc.st") == "//" and nv.comment_token("plc.scl") == "//"
+
+    # F38: Adaptive Markdown ### (> 6000 B section or md_depth=3)
+    big_sec = "# Title\n## Small\ntext\n### Skipped\n## Huge\n" + ("word " * 1400 + "\n") + "### IncludedSub\ntext\n"
+    ds_adapt = [lbl for _, lbl in nv.doc_symbols(big_sec.splitlines(keepends=True), ".md")]
+    assert "IncludedSub" in ds_adapt and "Skipped" not in ds_adapt, ds_adapt
+    ds_d3 = [lbl for _, lbl in nv.doc_symbols(MD.splitlines(keepends=True), ".md", md_depth=3)]
+    assert "Detail intentionally omitted" in ds_d3, ds_d3
+
+    # F42, F48, F75, F67/F71, F97
+    with tempfile.TemporaryDirectory() as d:
+        def git(*a):
+            return subprocess.run(["git", "-C", d, *a], capture_output=True, text=True)
+        git("init", "-q"); git("config", "user.email", "t@t"); git("config", "user.name", "t"); git("config", "core.autocrlf", "false")
+
+        # F75: merge conflict markers skip indexing/rewriting
+        conf = os.path.join(d, "conflict.py")
+        conf_txt = "def a():\n<<<<<<< HEAD\n    return 1\n=======\n    return 2\n>>>>>>> branch\n"
+        open(conf, "w", newline="\n").write(conf_txt)
+        ok, _ = nv.build(conf, explicit=True)
+        assert not ok and open(conf, encoding="utf-8").read() == conf_txt
+
+        # F42: write_map …+N suffix when > 24 symbols + F48: date-stamp invariance
+        many = os.path.join(d, "many.py")
+        open(many, "w", newline="\n").write("".join(f"def fn_{i}():\n    return {i}\n" for i in range(30)))
+        caller = os.path.join(d, "caller.py")
+        open(caller, "w", newline="\n").write("from many import fn_3\nx = fn_3()\ny = fn_3()\n")
+        os.makedirs(os.path.join(d, "sub"), exist_ok=True)
+        sub_f = os.path.join(d, "sub", "item.py")
+        open(sub_f, "w", newline="\n").write("def sub_fn():\n    return 1\n")
+
+        subprocess.run([sys.executable, nv.__file__, "sub", "--threshold", "1"], cwd=d, check=True, capture_output=True)
+        sub_map = os.path.join(d, "sub", nv.MAP_NAME)
+        # Replace date stamp with an older date (F48) and verify _write_if_changed skips rewrite
+        old_text = open(sub_map, encoding="utf-8").read().replace(str(nv.datetime.date.today()), "2020-01-01")
+        open(sub_map, "w", encoding="utf-8", newline="\n").write(old_text)
+        subprocess.run([sys.executable, nv.__file__, "sub", "--threshold", "1"], cwd=d, check=True, capture_output=True)
+        assert "2020-01-01" in open(sub_map, encoding="utf-8").read(), "F48: date-only diff rewrote map"
+
+        subprocess.run([sys.executable, nv.__file__, "--threshold", "1"], cwd=d, check=True, capture_output=True)
+        # Test F42 on a subfolder with >24 symbols
+        os.makedirs(os.path.join(d, "bigmod"), exist_ok=True)
+        shutil.copy(many, os.path.join(d, "bigmod", "many.py"))
+        subprocess.run([sys.executable, nv.__file__, "bigmod", "--threshold", "1"], cwd=d, check=True, capture_output=True)
+        big_map = open(os.path.join(d, "bigmod", nv.MAP_NAME), encoding="utf-8").read()
+        assert "…+6" in big_map, big_map
+
+        # F97: --context <symbol>
+        rc = subprocess.run([sys.executable, nv.__file__, "--context", "fn_3", "--max-bytes", "9000"],
+                            cwd=d, capture_output=True, text=True, check=True)
+        assert "def fn_3():" in rc.stdout and "References (" in rc.stdout and "caller.py:L" in rc.stdout and "x = fn_3()" in rc.stdout, rc.stdout
+        assert "BEGIN NAV INDEX" not in rc.stdout and "25B  fn_3" not in rc.stdout, rc.stdout
+        assert len(rc.stdout.encode("utf-8")) <= 9000
+
+        # F67 + F71: hook v2 normalizes python path and regenerates map on A/D/R
+        subprocess.run([sys.executable, nv.__file__, "--install-hook"], cwd=d, check=True, capture_output=True)
+        hook_txt = open(os.path.join(d, ".git", "hooks", "pre-commit"), encoding="utf-8").read()
+        assert sys.executable.replace(os.sep, "/") in hook_txt and "--diff-filter=ADR" in hook_txt and "--map-only" in hook_txt
+        os.makedirs(os.path.join(d, "pkg"), exist_ok=True)
+        open(os.path.join(d, "pkg", "added.py"), "w", newline="\n").write("def pkg_fn():\n    return 1\n")
+        git("add", "pkg/added.py")
+        cm = git("commit", "-m", "add pkg")
+        assert cm.returncode == 0, cm.stdout + cm.stderr
+        assert os.path.exists(os.path.join(d, "pkg", nv.MAP_NAME)), "F71 hook did not generate pkg/__navi__.md"
+        tracked = git("ls-files", "pkg/__navi__.md").stdout.strip()
+        assert tracked == "pkg/__navi__.md", tracked
+
+
 def main():
     py = labels(PY, ".py")
     assert py == ["Svc", ".__init__", ".fetch", "TOP_CONST", "solo"], py  # inner() NOT indexed
@@ -585,6 +715,7 @@ def main():
     check_partial_commit_resync()
     dt_ms = check_outline()
     check_wave2_cli()
+    check_wave3()
     print(f"test_navindex: all checks passed (5k outline: {dt_ms:.1f} ms)")
 
 if __name__ == "__main__":

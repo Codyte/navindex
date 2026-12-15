@@ -20,9 +20,9 @@ description: >-
 <!--   L55     2.2K  Why this exists -->
 <!--   L85     1.3K  When to READ an index (do this first) -->
 <!--   L104    1.2K  When to GENERATE / REFRESH -->
-<!--   L127    4.0K  How to run -->
-<!--   L187    419B  Proof / sanity check -->
-<!--   L195    829B  Housekeeping -->
+<!--   L127    4.3K  How to run -->
+<!--   L189    419B  Proof / sanity check -->
+<!--   L197    829B  Housekeeping -->
 <!-- ======================= END NAV INDEX ======================= -->
 
 # navindex — navigation indexes for large codebases
@@ -137,7 +137,7 @@ where it writes its cache and computes paths. Invoke by the script's path inside
 ```
 python <skill>/scripts/navindex.py path/to/file.py [more.py ...]
 ```
-Supported code: `.py`, `.js`, `.mjs`, `.cjs`, `.jsx`, `.ts`, `.tsx`, `.go`, `.ps1`, `.cs`.
+Supported code: `.py`, `.js`, `.mjs`, `.cjs`, `.jsx`, `.ts`, `.tsx`, `.go`, `.ps1`, `.psm1`, `.cs`, `.rs`, `.sql`, `.sh`, `.bash`, `.st`, `.scl`.
 Markdown `.md` receives a hidden HTML-comment header for `#`/`##`; maps show only its NAV range.
 `README.md`, `CONTRIBUTING.md`, `LICENSE`/`LICENSE.md`, and `SECURITY.md` are always header-exempt.
 
@@ -161,8 +161,10 @@ Flags (folder mode only unless noted):
 | `--outline` | off | **[read-only]** print a compact in-memory line map of a file (or `-` for stdin) without modifying disk; supports code, Markdown, `git diff`/`log`, `grep`, JSON, and test/build/sectioned logs |
 | `--find PATTERN` | — | **[read-only]** search indexed symbols across `.navindex-cache.json` (or live walk), printing `file:Lline  symbol` |
 | `--slice FILE SYMS` | — | **[read-only]** extract exact line range(s) for comma-separated symbol(s) in `FILE` |
-| `--max-bytes N` | 1000 / 4000 / 9000 | `[--outline / --find / --slice]` max UTF-8 bytes of printed output |
+| `--context SYMBOL` | — | **[read-only]** locate definition(s), slice body, and gather up to 10 references |
+| `--max-bytes N` | 1000 / 4000 / 9000 | `[--outline / --find / --slice / --context]` max UTF-8 bytes of printed output |
 | `--max-entries N` | 25 | `[--outline]` max entries in the printed map |
+| `--md-depth N` | 2 | `[file/folder]` Markdown depth: `2` (adaptive `###` on >6 KB sections) or `3` (all `###`) |
 | `--check` | off | **[read-only]** scan without writing; exit 1 if any header or `__navi__.md` would change |
 | `--cap N` | 30000 | byte threshold for heft size tags in maps (e.g. `10000` for Antigravity) |
 | `--depth N` | 6 | how many subfolder levels to recurse (0 = root only). **Ignored on a repo-root run** — the global tree is always built full-depth so deep trees aren't silently truncated |

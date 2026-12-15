@@ -28,84 +28,92 @@ files already carrying a header or at/above --threshold — what the pre-commit 
 """
 # ====================== BEGIN NAV INDEX ======================
 # NAV INDEX — auto-generated symbol map (refresh via the navindex skill: https://github.com/Codyte/navindex)
-#   L113     44B  REPO
-#   L114     90B  TOP
-#   L115    138B  HEADER_EXEMPT_DOCS
-#   L118     82B  per-file core
-#   L120    225B  comment_token
-#   L125     90B  header_exempt
-#   L128    409B  is_generated
-#   L134    102B  comment_line
-#   L137    501B  file_eol
-#   L149    160B  JS_KW
-#   L152    233B  _go_receiver_name
-#   L157     95B  CS_KW
-#   L158    544B  CS_MOD
-#   L164     90B  CS_TYPE
-#   L165     92B  CS_METHOD
-#   L166    100B  CS_PROP
-#   L167    766B  CS_CASE
-#   L176     50B  CS_CASE_VERB
-#   L178    6.2K  symbols
-#   L278    1.4K  docstring_end
-#   L311    1.3K  strip_old
-#   L338    489B  strip_headers
-#   L350    434B  nav_header_range
-#   L361    204B  _size
-#   L366    389B  heft
-#   L373    3.4K  build
-#   L436     82B  folder driver
-#   L438     96B  CODE_EXT
-#   L439    362B  SKIP_DIRS
-#   L443     93B  CACHE_VER
-#   L444     98B  HASHFILE
-#   L445     67B  MAX_LINES
-#   L446    159B  DOC_EXT
-#   L448     25B  MAP_NAME
-#   L449     37B  CACHE_NAME
-#   L451    158B  _is_vendor
-#   L455    495B  find_repo_root
-#   L468    781B  doc_symbols
-#   L485    492B  body_hash
-#   L496    1.1K  git_ignored
-#   L516   1017B  scoped_dirs
-#   L538    1.0K  walk
-#   L558    6.6K  run_folder
-#   L691    377B  _is_generated_map
-#   L701    818B  cleanup_stale_maps
-#   L719    479B  _is_detailed
-#   L726    1.8K  write_map
-#   L758     64B  _STAMP
-#   L760    566B  _write_if_changed
-#   L774    1.6K  write_tree
-#   L800     84B  pre-commit hook
-#   L802     42B  HOOK_MARK
-#   L804    780B  _wants_header
-#   L818    2.8K  install_hook
-#   L867     86B  in-memory outline
-#   L869     51B  _DIFF_RE
-#   L870     68B  _GREP_RE
-#   L871     60B  _JSON_KEY_RE
-#   L872     62B  _JSON_ARR_OBJ_RE
-#   L873    115B  _JSON_ITEM_FIELD_RE
-#   L874     68B  _GIT_COMMIT_RE
-#   L875     61B  _GIT_ONELINE_RE
-#   L876    159B  _BUILD_ERR_RE
-#   L880    167B  _BUILD_SUM_RE
-#   L884    154B  _TEST_FAIL_RE
-#   L887    264B  _TEST_SUM_RE
-#   L891     74B  _SEC_RE
-#   L892     75B  _ERR_RE
-#   L893    319B  _SECRET_RES
-#   L901    100B  _redact_secrets
-#   L907    417B  _looks_like_json
-#   L920    522B  _json_item_label
-#   L934    1.8K  _guess_kind
-#   L976     10K  outline
-#   L1222   2.4K  find_symbols
-#   L1288   2.5K  slice_symbols
-#   L1357    79B  entrypoint
-#   L1359   6.3K  main
+#   L121     44B  REPO
+#   L122     90B  TOP
+#   L123    138B  HEADER_EXEMPT_DOCS
+#   L126     82B  per-file core
+#   L128    273B  comment_token
+#   L136     90B  header_exempt
+#   L139    409B  is_generated
+#   L145    102B  comment_line
+#   L148    501B  file_eol
+#   L160    160B  JS_KW
+#   L163    233B  _go_receiver_name
+#   L168     95B  CS_KW
+#   L169    544B  CS_MOD
+#   L175     90B  CS_TYPE
+#   L176     92B  CS_METHOD
+#   L177    100B  CS_PROP
+#   L178    766B  CS_CASE
+#   L187     49B  CS_CASE_VERB
+#   L188     63B  CS_SWITCH_ARM
+#   L191    904B  _peek_multiline_sig
+#   L216    191B  _TS_ML_METHOD
+#   L220    141B  _CS_ML_METHOD
+#   L225    469B  _has_conflict_markers
+#   L240     10K  symbols
+#   L408    1.4K  docstring_end
+#   L441    1.3K  strip_old
+#   L468    489B  strip_headers
+#   L480    434B  nav_header_range
+#   L491    204B  _size
+#   L496    389B  heft
+#   L503    3.6K  build
+#   L569     82B  folder driver
+#   L571    154B  CODE_EXT
+#   L573    362B  SKIP_DIRS
+#   L577     94B  CACHE_VER
+#   L578     98B  HASHFILE
+#   L579     67B  MAX_LINES
+#   L580    144B  DOC_EXT
+#   L582     25B  MAP_NAME
+#   L583     37B  CACHE_NAME
+#   L585    158B  _is_vendor
+#   L589    495B  find_repo_root
+#   L602    2.0K  doc_symbols
+#   L649    492B  body_hash
+#   L660    1.1K  git_ignored
+#   L680   1017B  scoped_dirs
+#   L702    1.0K  walk
+#   L722    6.8K  run_folder
+#   L859    377B  _is_generated_map
+#   L869    818B  cleanup_stale_maps
+#   L887    479B  _is_detailed
+#   L894    1.9K  write_map
+#   L926     64B  _STAMP
+#   L928    566B  _write_if_changed
+#   L942    1.6K  write_tree
+#   L968     84B  pre-commit hook
+#   L970     42B  HOOK_MARK
+#   L972    780B  _wants_header
+#   L986    3.7K  install_hook
+#   L1051    86B  in-memory outline
+#   L1053    51B  _DIFF_RE
+#   L1054    68B  _GREP_RE
+#   L1055    60B  _JSON_KEY_RE
+#   L1056    62B  _JSON_ARR_OBJ_RE
+#   L1057   115B  _JSON_ITEM_FIELD_RE
+#   L1058    68B  _GIT_COMMIT_RE
+#   L1059    61B  _GIT_ONELINE_RE
+#   L1060   159B  _BUILD_ERR_RE
+#   L1064   167B  _BUILD_SUM_RE
+#   L1068   154B  _TEST_FAIL_RE
+#   L1071   264B  _TEST_SUM_RE
+#   L1075    74B  _SEC_RE
+#   L1076    75B  _ERR_RE
+#   L1077   319B  _SECRET_RES
+#   L1085   100B  _redact_secrets
+#   L1091   417B  _looks_like_json
+#   L1104   522B  _json_item_label
+#   L1118   2.3K  _guess_kind
+#   L1168    10K  outline
+#   L1414   1.4K  _iter_indexed_symbols
+#   L1450   1.1K  find_symbols
+#   L1483   957B  _match_symbol_ranges
+#   L1508   1.8K  slice_symbols
+#   L1557   4.0K  context_symbol
+#   L1664    79B  entrypoint
+#   L1666   7.0K  main
 # ======================= END NAV INDEX =======================
 
 import argparse, hashlib, json, os, re, subprocess, sys, datetime
@@ -118,9 +126,12 @@ HEADER_EXEMPT_DOCS = frozenset({"readme.md", "contributing.md", "license", "lice
 # ---------------------------------------------------------------- per-file core
 
 def comment_token(path):
-    if os.path.splitext(path)[1].lower() == ".md":
+    ext = os.path.splitext(path)[1].lower()
+    if ext == ".md":
         return "<!--"
-    return "//" if os.path.splitext(path)[1].lower() in (".js", ".mjs", ".cjs", ".jsx", ".ts", ".tsx", ".go", ".cs") else "#"
+    if ext == ".sql":
+        return "--"
+    return "//" if ext in (".js", ".mjs", ".cjs", ".jsx", ".ts", ".tsx", ".go", ".cs", ".rs", ".st", ".scl") else "#"
 
 def header_exempt(path):
     return os.path.basename(path).lower() in HEADER_EXEMPT_DOCS
@@ -174,20 +185,72 @@ CS_CASE = re.compile(r'^\s*case\s+"([^"]+)":')  # string-literal dispatch (CLI v
 # labels; methods/types are unaffected. Fix if it ever bites: also accept PascalCase
 # of 2+ words, which keeps single-word data values (`Coil`, `Move`, `Eq`) out.
 CS_CASE_VERB = re.compile(r"^[a-z][a-z0-9_-]*$")
+CS_SWITCH_ARM = re.compile(r'^\s*"([a-z][a-z0-9_-]*)"\s*=>')
 
-def symbols(lines, ext):
+
+def _peek_multiline_sig(lines, idx_1based, rx):
+    """Join line `idx_1based` with up to 4 following lines when '(' isn't closed on the first line."""
+    cur = lines[idx_1based - 1].rstrip("\r\n")
+    if "(" not in cur or ")" in cur[cur.find("("):]:
+        return None
+    buf = [cur]
+    for k in range(idx_1based, min(len(lines), idx_1based + 4)):
+        nxt = lines[k].strip()
+        if not nxt:
+            break
+        buf.append(nxt)
+        joined = " ".join(buf)
+        if ")" in joined[joined.find("("):]:
+            m = rx.match(joined)
+            if m:
+                return m
+            # C# Allman style places `{` on the line right after `)`
+            if k + 1 < len(lines) and lines[k + 1].lstrip().startswith(("{", "=>")):
+                m = rx.match(joined + " " + lines[k + 1].strip())
+                if m:
+                    return m
+            break
+    return None
+
+
+_TS_ML_METHOD = re.compile(
+    r"^\s+(?:(?:public|private|protected|static|readonly|async|get|set|override|abstract)\s+)*"
+    r"(\w+)\s*(?:<[^<>()]*>)?\s*\(.*\)\s*(?::[^;{}]+)?(?:\{|=>)"
+)
+_CS_ML_METHOD = re.compile(
+    r"^\s*" + CS_MOD + r"+(?:[^()=]*?\s+)?(\w+)\s*(?:<[^<>()]*>)?\s*\(.*\)\s*(?:where\s+[^{}=;]+)?(?:\{|=>)"
+)
+
+
+def _has_conflict_markers(lines):
+    """True if lines contain git merge conflict markers (avoids false positives on MD '=======')."""
+    has_s = has_m = has_e = False
+    for ln in lines:
+        if ln.startswith("<<<<<<< "):
+            has_s = True
+        elif ln.rstrip("\r\n") == "=======":
+            has_m = True
+        elif ln.startswith(">>>>>>> "):
+            has_e = True
+        if has_s and has_m and has_e:
+            return True
+    return False
+
+
+def symbols(lines, ext, md_depth=2):
     if ext == ".md":
-        return doc_symbols(lines, ext)
+        return doc_symbols(lines, ext, md_depth=md_depth)
     out = []
-    in_class = False   # inside a top-level class body → members index as ".name"
+    in_class = False   # inside a top-level class/impl body → members index as ".name"
     m_indent = None    # member indent = indent of the FIRST non-blank line after `class`;
                        # only lines at exactly that indent are members, so statements inside
                        # method bodies (always deeper) can never false-positive as methods.
+    pending_dec = None  # (line_no, "@decorator") for Python decorator + def fusion (F34)
     for i, ln in enumerate(lines, 1):
-        s = ln.rstrip("\n")
+        s = ln.rstrip("\r\n")
         ind = len(s) - len(s.lstrip())
-        if in_class and s.strip() and m_indent is None and not (ext == ".cs" and s.strip() == "{"):
-            m_indent = ind  # C#: the brace under `class X` sits at the CLASS indent, not the member's
+        if in_class and s.strip() and m_indent is None and not (ext in (".cs", ".rs") and s.strip() == "{"):
+            m_indent = ind  # C#/Rust: the brace under `class`/`impl` sits at the outer indent
         if ext in (".js", ".mjs", ".cjs", ".jsx", ".ts", ".tsx"):
             m = (re.match(r"^export default (?:abstract )?class (\w+)", s)
                  or re.match(r"^(?:export )?(?:abstract )?class (\w+)", s))
@@ -204,8 +267,8 @@ def symbols(lines, ext):
             elif re.match(r"^export default ", s): out.append((i, "export default"))
             elif in_class and ind == m_indent and (
                     (mm := re.match(r"^\s+(?:(?:public|private|protected|static|readonly|async|get|set|override|abstract)\s+)*(\w+)\s*\([^)]*\)[^;{}]*\{[\s}]*$", s))
-                    or (mm := re.match(r"^\s+(?:(?:public|private|protected|static|readonly)\s+)*(\w+)\s*=\s*(?:async\s*)?\(", s))):
-                # ponytail: single-line signatures only — a param list spanning lines is missed
+                    or (mm := re.match(r"^\s+(?:(?:public|private|protected|static|readonly)\s+)*(\w+)\s*=\s*(?:async\s*)?\(", s))
+                    or (mm := _peek_multiline_sig(lines, i, _TS_ML_METHOD))):
                 if mm.group(1) not in JS_KW: out.append((i, "." + mm.group(1)))
             elif re.match(r"^// ?[-=]{3,}", s):
                 lbl = s.lstrip("/ -=")[:70]
@@ -234,13 +297,18 @@ def symbols(lines, ext):
                     in_class, m_indent = True, None
                 continue
             if in_class and ind == m_indent and (
-                    (mm := CS_METHOD.match(s)) or (mm := CS_PROP.match(s))):
-                # ponytail: single-line signatures only — a param list spanning lines is missed
+                    (mm := CS_METHOD.match(s)) or (mm := CS_PROP.match(s))
+                    or (mm := _peek_multiline_sig(lines, i, _CS_ML_METHOD))):
                 if mm.group(1) not in CS_KW: out.append((i, "." + mm.group(1)))
             elif (mm := CS_CASE.match(s)) and CS_CASE_VERB.match(mm.group(1)):
                 # `case "verb":` is the jump target in a CLI dispatch switch, wherever it is
                 # nested — so this one is NOT gated on the member indent.
                 out.append((i, f'case "{mm.group(1)}"'))
+            elif (mm := CS_SWITCH_ARM.match(s)) and CS_CASE_VERB.match(mm.group(1)):
+                out.append((i, f'"{mm.group(1)}" =>'))
+            elif (mm := re.match(r"^\s*#region\s+(.+)$", s)):
+                lbl = mm.group(1).strip()[:70]
+                if lbl: out.append((i, lbl))
             elif re.match(r"^\s*// ?[-=]{3,}", s):
                 lbl = s.strip().lstrip("/ -=").rstrip(" -=")[:70]
                 if lbl: out.append((i, lbl))
@@ -255,24 +323,86 @@ def symbols(lines, ext):
             elif re.match(r"^#\s?[-=]{3,}", s):
                 lbl = s.lstrip("# -=")[:70]
                 if lbl: out.append((i, lbl))
+        elif ext == ".rs":
+            m = re.match(r"^(?:pub(?:\([^)]*\))?\s+)?(?:unsafe\s+)?(struct|enum|trait)\s+([A-Za-z_]\w*)", s)
+            if m:
+                out.append((i, f"{m.group(1)} {m.group(2)}"))
+                in_class, m_indent = False, None
+                continue
+            m = re.match(r"^(?:unsafe\s+)?impl(?:<[^>]*>)?\s+(?:([A-Za-z_]\w*(?:<[^>]*>)?)\s+for\s+)?([A-Za-z_]\w*)", s)
+            if m:
+                lbl = f"impl {m.group(1)} for {m.group(2)}" if m.group(1) else f"impl {m.group(2)}"
+                out.append((i, lbl[:70]))
+                in_class, m_indent = True, None
+                continue
+            if s and not s[0].isspace() and not s.startswith(("//", "#[")):
+                in_class, m_indent = False, None
+            if (m := re.match(r"^(?:pub(?:\([^)]*\))?\s+)?(?:async\s+|unsafe\s+|const\s+|extern(?:\s+\"[^\"]*\")?\s+)*fn\s+([A-Za-z_]\w*)", s)):
+                out.append((i, m.group(1)))
+            elif in_class and ind == m_indent and (mm := re.match(r"^\s+(?:pub(?:\([^)]*\))?\s+)?(?:async\s+|unsafe\s+|const\s+)*fn\s+([A-Za-z_]\w*)", s)):
+                out.append((i, "." + mm.group(1)))
+            elif re.match(r"^// ?[-=]{3,}", s):
+                lbl = s.lstrip("/ -=")[:70]
+                if lbl: out.append((i, lbl))
+        elif ext == ".sql":
+            m = re.match(
+                r"^\s*CREATE\s+(?:OR\s+REPLACE\s+)?(?:UNIQUE\s+|TEMP(?:ORARY)?\s+)?"
+                r"(TABLE|VIEW|FUNCTION|PROCEDURE|INDEX)\s+(?:IF\s+NOT\s+EXISTS\s+)?"
+                r"([A-Za-z_\"`\[]\S*?)(?:\s*\(|\s+ON\b|\s+AS\b|\s*;|\s*$)",
+                s, re.I,
+            )
+            if m:
+                out.append((i, f"{m.group(1).upper()} {m.group(2).rstrip('(')}"[:70]))
+            elif re.match(r"^\s*--\s?[-=]{3,}", s):
+                lbl = s.strip().lstrip("- =")[:70]
+                if lbl: out.append((i, lbl))
+        elif ext in (".sh", ".bash"):
+            m = (re.match(r"^\s*function\s+([A-Za-z_][\w-]*)\s*(?:\(\s*\))?\s*(?:\{|$)", s)
+                 or re.match(r"^\s*([A-Za-z_][\w-]*)\s*\(\s*\)\s*(?:\{|$)", s))
+            if m and m.group(1) not in JS_KW:
+                out.append((i, m.group(1)))
+            elif re.match(r"^# ?[-=]{3,}", s):
+                lbl = s.lstrip("# -=")[:70]
+                if lbl: out.append((i, lbl))
+        elif ext in (".st", ".scl"):
+            m = re.match(r"^\s*(FUNCTION_BLOCK|FUNCTION|PROGRAM|TYPE|VAR_GLOBAL)\b(?:\s+([A-Za-z_]\w*))?", s, re.I)
+            if m:
+                lbl = f"{m.group(1).upper()} {m.group(2)}" if m.group(2) else m.group(1).upper()
+                out.append((i, lbl[:70]))
+            elif re.match(r"^\s*// ?[-=]{3,}", s):
+                lbl = s.strip().lstrip("/ -=")[:70]
+                if lbl: out.append((i, lbl))
         else:
             m = re.match(r"^(async def|def|class) (\w+)", s)
             if m:
-                out.append((i, m.group(2)))
+                if pending_dec is not None and m.group(1) in ("def", "async def"):
+                    d_ln, d_txt = pending_dec
+                    out.append((d_ln, f"{m.group(2)} ({d_txt})"[:70]))
+                    pending_dec = None
+                else:
+                    pending_dec = None
+                    out.append((i, m.group(2)))
                 in_class, m_indent = (m.group(1) == "class"), None
                 continue
+            if s.startswith("@") and not s[0].isspace():
+                pending_dec = (pending_dec[0] if pending_dec else i, s.strip())
+                in_class, m_indent = False, None
+                continue
+            if pending_dec is not None:
+                # Non-def followed a decorator: emit only if it was a route decorator
+                if re.match(r"^@\w[\w.]*\.(?:get|post|put|patch|delete|head|options|websocket|route)\(", pending_dec[1]):
+                    out.append((pending_dec[0], pending_dec[1][:70]))
+                pending_dec = None
             if s and s[0] not in " \t#@":
                 in_class, m_indent = False, None  # column-0 code (not comment/decorator) ends the class
             if in_class and ind == m_indent and (mm := re.match(r"^\s+(?:async def|def) (\w+)", s)):
                 out.append((i, "." + mm.group(1)))
-            # Route decorators only (they carry the URL path) — skip @lru_cache/@property/@validator
-            # etc., whose real symbol is the def on the next line anyway.
-            elif re.match(r"^@\w[\w.]*\.(?:get|post|put|patch|delete|head|options|websocket|route)\(", s):
-                out.append((i, s.strip()[:70]))
             elif re.match(r"^# ?[-=]{3,}", s):
                 lbl = s.lstrip("# -=")[:70]
                 if lbl: out.append((i, lbl))  # drop banners that strip to empty
             elif re.match(r"^[A-Z_][A-Z0-9_]{2,} = ", s): out.append((i, s.split("=")[0].strip()))
+    if pending_dec is not None and re.match(r"^@\w[\w.]*\.(?:get|post|put|patch|delete|head|options|websocket|route)\(", pending_dec[1]):
+        out.append((pending_dec[0], pending_dec[1][:70]))
     return out
 
 def docstring_end(lines, ext):
@@ -292,7 +422,7 @@ def docstring_end(lines, ext):
             if re.match(r"^package\s+[A-Za-z_]\w*\s*$", line.rstrip("\r\n")):
                 return j + 2 if j + 1 < len(lines) and not lines[j + 1].strip() else j + 1
         return 0
-    if ext in (".js", ".mjs", ".cjs", ".jsx", ".ts", ".tsx", ".cs"):
+    if ext in (".js", ".mjs", ".cjs", ".jsx", ".ts", ".tsx", ".cs", ".rs", ".st", ".scl"):
         if i < len(lines) and lines[i].lstrip().startswith("/*"):
             while i < len(lines) and "*/" not in lines[i]: i += 1
             i += 1
@@ -370,7 +500,7 @@ def heft(lines, cap=HEAVY_BYTES):
     wide = any(len(l) > WIDE_CHARS for l in lines)
     return (_size(b) if b > cap or wide else "") + (" wide" if wide else "")
 
-def build(path, lines=None, explicit=False, check=False):
+def build(path, lines=None, explicit=False, check=False, md_depth=2):
     """Insert/refresh the NAV INDEX header on a single file. Idempotent.
 
     `lines` may be passed (raw readlines, header still present) to avoid re-reading
@@ -398,6 +528,9 @@ def build(path, lines=None, explicit=False, check=False):
         had_bom = False
     if lines and lines[0].startswith("﻿"):  # caller read without -sig
         lines[0] = lines[0][1:]
+    if _has_conflict_markers(lines):
+        print(f"navindex: skip (merge conflict markers): {os.path.basename(path)}", file=sys.stderr)
+        return (False, [])
     orig = list(lines)
     gen = not explicit and is_generated(lines, path)  # explicit = named by path in file mode (not --auto)
     if gen or header_exempt(path):
@@ -411,7 +544,7 @@ def build(path, lines=None, explicit=False, check=False):
         return (True, out)
     lines = strip_headers(lines, path)
     ins = docstring_end(lines, ext)
-    syms = [(n, lbl) for (n, lbl) in symbols(lines, ext) if n - 1 >= ins and "NAV INDEX" not in lbl]
+    syms = [(n, lbl) for (n, lbl) in symbols(lines, ext, md_depth=md_depth) if n - 1 >= ins and "NAV INDEX" not in lbl]
     block = [comment_line(tok, "=" * 22 + " BEGIN NAV INDEX " + "=" * 22),
              comment_line(tok, TOP)]
     height = len(syms) + 4  # 2 header (begin+title) + each sym + 1 end + 1 trailing blank
@@ -435,16 +568,17 @@ def build(path, lines=None, explicit=False, check=False):
 
 # ---------------------------------------------------------------- folder driver
 
-CODE_EXT = (".py", ".js", ".mjs", ".cjs", ".jsx", ".ts", ".tsx", ".go", ".ps1", ".psm1", ".cs")
+CODE_EXT = (".py", ".js", ".mjs", ".cjs", ".jsx", ".ts", ".tsx", ".go", ".ps1", ".psm1", ".cs",
+            ".rs", ".sql", ".sh", ".bash", ".st", ".scl")
 SKIP_DIRS = {"__pycache__", "node_modules", ".git", "dist", "build", ".venv", "venv",
              ".pytest_cache", ".mypy_cache", "migrations", "alembic", "assets", "vendor",
              "volumes",   # 'volumes' = runtime bind-mount data (DB/redis/etc.) — never map
              "cache", ".cache"}  # generated tool caches (e.g. content-addressed AST dumps)
-CACHE_VER = 9 # bump when symbol/header extraction changes, to invalidate stale cached lists
+CACHE_VER = 10 # bump when symbol/header extraction changes, to invalidate stale cached lists
 HASHFILE = re.compile(r"^[0-9a-f]{32,}\.")  # content-addressed cache artifacts (sha-named blobs)
 MAX_LINES = 8000  # default upper cap; overridable via --max-lines
-DOC_EXT = {".md", ".json", ".html", ".htm", ".css", ".sql", ".yml", ".yaml",
-           ".txt", ".toml", ".ini", ".cfg", ".sh"}  # .env intentionally excluded
+DOC_EXT = {".md", ".json", ".html", ".htm", ".css", ".yml", ".yaml",
+           ".txt", ".toml", ".ini", ".cfg"}  # .env intentionally excluded
 MAP_NAME = "__navi__.md"
 CACHE_NAME = ".navindex-cache.json"
 
@@ -465,11 +599,14 @@ def find_repo_root(start=None):
             return base
         cur = parent
 
-def doc_symbols(lines, ext):
-    """Return major Markdown headings for its in-file NAV header, ignoring fenced examples."""
+def doc_symbols(lines, ext, md_depth=2):
+    """Return major Markdown headings for its in-file NAV header, ignoring fenced examples.
+
+    Includes `#`, `##`, numbered `### N.N ...`, plus all `###` when `md_depth >= 3` or
+    when the enclosing `##` section exceeds 6000 bytes (F38)."""
     if ext != ".md":
         return []
-    out, fence = [], None
+    major, h3_all, fence = [], [], None
     for i, line in enumerate(lines, 1):
         s = line.rstrip("\r\n")
         marker = re.match(r"^\s{0,3}(`{3,}|~{3,})", s)
@@ -477,9 +614,36 @@ def doc_symbols(lines, ext):
             token = marker.group(1)[0]
             fence = None if fence == token else (token if fence is None else fence)
             continue
-        # `###` only when numbered (`4.1 Topic`): a subsection meant to be jumped to, not prose structure.
-        if fence is None and (m := re.match(r"^\s{0,3}(?:#{1,2}\s+|###\s+(?=\d+\.\d+\s))(.+?)\s*$", s)):
-            out.append((i, re.sub(r"\s+#+\s*$", "", m.group(1)).strip()))
+        if fence is not None:
+            continue
+        if (m := re.match(r"^\s{0,3}(#{1,2})\s+(.+?)\s*$", s)):
+            major.append((i, len(m.group(1)), re.sub(r"\s+#+\s*$", "", m.group(2)).strip()))
+        elif (m := re.match(r"^\s{0,3}###\s+(.+?)\s*$", s)):
+            title = re.sub(r"\s+#+\s*$", "", m.group(1)).strip()
+            if md_depth >= 3 or re.match(r"^\d+\.\d+\s", title):
+                major.append((i, 3, title))
+            else:
+                h3_all.append((i, title))
+    if md_depth >= 3 or not h3_all:
+        return [(i, lbl) for i, _, lbl in major]
+
+    # Adaptive F38: include ### inside any ## section whose byte span > 6000 B
+    offs = [0]
+    for ln in lines:
+        offs.append(offs[-1] + len(ln.encode("utf-8", "replace")))
+    h12 = [(i, lvl) for i, lvl, _ in major if lvl <= 2]
+    wide_ranges = []
+    for idx, (s_ln, lvl) in enumerate(h12):
+        e_ln = h12[idx + 1][0] - 1 if idx + 1 < len(h12) else len(lines)
+        if lvl == 2 and (offs[e_ln] - offs[s_ln - 1]) > 6000:
+            wide_ranges.append((s_ln, e_ln))
+    if not wide_ranges:
+        return [(i, lbl) for i, _, lbl in major]
+    out = [(i, lbl) for i, _, lbl in major]
+    for i, title in h3_all:
+        if any(s_ln < i <= e_ln for s_ln, e_ln in wide_ranges):
+            out.append((i, title))
+    out.sort(key=lambda x: x[0])
     return out
 
 def body_hash(path, lines=None):
@@ -558,6 +722,7 @@ def walk(root, depth, rroot=None, ignored=frozenset()):
 def run_folder(root, rroot, args):
     check = bool(getattr(args, "check", False))
     cap = getattr(args, "cap", HEAVY_BYTES)
+    md_depth = getattr(args, "md_depth", 2)
     cache_path = os.path.join(rroot, CACHE_NAME)
     cache = {}
     if os.path.exists(cache_path):
@@ -577,7 +742,7 @@ def run_folder(root, rroot, args):
     entries = []  # (relpath, n_lines, [(line, label), ...], compact map note)
 
     def _clean_syms(lines, ext):
-        return [(ln, lbl) for ln, lbl in symbols(lines, ext) if "NAV INDEX" not in lbl]
+        return [(ln, lbl) for ln, lbl in symbols(lines, ext, md_depth=md_depth) if "NAV INDEX" not in lbl]
 
     for path in files:
         rel = os.path.relpath(path, rroot).replace(os.sep, "/")
@@ -604,6 +769,9 @@ def run_folder(root, rroot, args):
         #   < min_lines  → too trivial to index;  > max_lines → generated/huge, skip.
         if _is_vendor(path) or n_lines > args.max_lines or n_lines < args.min_lines:
             continue
+        if _has_conflict_markers(raw):
+            print(f"navindex: skip (merge conflict markers) {rel}", file=sys.stderr)
+            continue
 
         if is_indexed:
             seen.add(rel)
@@ -621,7 +789,7 @@ def run_folder(root, rroot, args):
                     skipped += 1
             else:
                 if need_header or strip_only:
-                    ok, out = build(path, list(raw), check=check)
+                    ok, out = build(path, list(raw), check=check, md_depth=md_depth)
                     if ok:
                         changed = out != raw
                         raw = out
@@ -665,7 +833,7 @@ def run_folder(root, rroot, args):
             continue  # was under this run's root but no longer exists → drop
         pruned[k] = v
     cache = pruned
-    if is_global and not check:  # the cache sits at the repo root: a folder run reads it but never writes outside its folder
+    if is_global and not check and not args.map_only:  # the cache sits at the repo root: never write on --check or --map-only hook runs
         json.dump(cache, open(cache_path, "w", encoding="utf-8"), indent=0)
     detailed = set()
     removed = 0
@@ -749,7 +917,7 @@ def write_map(root, rroot, args, entries, check=False, stats=None):
             out.append(f"- **{fname}** ({n_lines} ln){suffix}")
             if syms:
                 preview = "  ".join(f"L{ln}:{lbl}" for ln, lbl in syms[:24])
-                out.append(f"  <sub>{preview}{' …' if len(syms) > 24 else ''}</sub>")
+                out.append(f"  <sub>{preview}{f' …+{len(syms) - 24}' if len(syms) > 24 else ''}</sub>")
         out.append("")
         if _write_if_changed(os.path.join(d, MAP_NAME), out, check=check) and stats is not None:
             stats["changed"] = stats.get("changed", 0) + 1
@@ -836,15 +1004,31 @@ def install_hook(rroot):
     os.makedirs(hooks, exist_ok=True)
     dst = os.path.join(hooks, "pre-commit")
     me = os.path.abspath(__file__).replace(os.sep, "/")
+    py_exe = (sys.executable or "").replace(os.sep, "/")
     if os.path.exists(dst) and HOOK_MARK not in open(dst, encoding="utf-8", errors="ignore").read():
         sys.exit(f"navindex: {dst} exists and isn't ours — add the navindex call to it manually")
     body = (
         "#!/bin/sh\n"
         f"{HOOK_MARK} (auto-generated; delete this file to uninstall)\n"
-        "staged=$(git diff --cached --name-only --diff-filter=ACM | grep -E '\\.(go|py|jsx?|tsx?|ps1|cs|md)$')\n"
-        "[ -z \"$staged\" ] && exit 0\n"
-        f"echo \"$staged\" | tr '\\n' '\\0' | xargs -0 python \"{me}\" --auto || exit 1\n"
-        "echo \"$staged\" | tr '\\n' '\\0' | xargs -0 git add\n")
+        f"PY=\"{py_exe}\"\n"
+        "[ -x \"$PY\" ] || PY=$(command -v python3 || command -v python)\n"
+        "staged=$(git diff --cached --name-only --diff-filter=ACM | grep -E '\\.(go|py|jsx?|tsx?|mjs|cjs|ps1|psm1|cs|rs|sql|sh|bash|st|scl|md)$')\n"
+        "if [ -n \"$staged\" ]; then\n"
+        f"  echo \"$staged\" | tr '\\n' '\\0' | xargs -0 \"$PY\" \"{me}\" --auto || exit 1\n"
+        "  echo \"$staged\" | tr '\\n' '\\0' | xargs -0 git add\n"
+        "fi\n"
+        "adr=$(git diff --cached --name-only --diff-filter=ADR)\n"
+        "if [ -n \"$adr\" ]; then\n"
+        "  dirs=$(printf '%s\\n' \"$adr\" | while IFS= read -r f; do dirname \"$f\"; done | sort -u)\n"
+        "  printf '%s\\n' \"$dirs\" | while IFS= read -r d; do\n"
+        "    if [ -d \"$d\" ]; then\n"
+        f"      \"$PY\" \"{me}\" \"$d\" --depth 0 --map-only || exit 1\n"
+        "      if [ -f \"$d/__navi__.md\" ] || git ls-files --error-unmatch \"$d/__navi__.md\" >/dev/null 2>&1; then\n"
+        "        git add -- \"$d/__navi__.md\"\n"
+        "      fi\n"
+        "    fi\n"
+        "  done\n"
+        "fi\n")
     with open(dst, "w", encoding="utf-8", newline="\n") as f:
         f.write(body)
     os.chmod(dst, 0o755)
@@ -968,6 +1152,14 @@ def _guess_kind(lines, path_hint=""):
         return ".ts"
     if re.search(r"^\s*function\s+[\w-]+\s*(?:\{|\()", joined, re.M | re.I):
         return ".ps1"
+    if re.search(r"^(?:pub(?:\([^)]*\))?\s+)?(?:fn|struct|enum|trait|impl)\s+\w+", joined, re.M):
+        return ".rs"
+    if re.search(r"^\s*CREATE\s+(?:OR\s+REPLACE\s+)?(?:TABLE|VIEW|FUNCTION|PROCEDURE|INDEX)\b", joined, re.M | re.I):
+        return ".sql"
+    if re.search(r"^\s*(?:FUNCTION_BLOCK|PROGRAM|VAR_GLOBAL)\b", joined, re.M | re.I):
+        return ".st"
+    if sample and re.match(r"^#!.*\b(?:ba)?sh\b", sample[0]):
+        return ".sh"
     if sum(1 for l in sample if re.match(r"^#{1,2}\s+\S", l)) >= 2:
         return ".md"
     return "sections"
@@ -1219,15 +1411,8 @@ def outline(text, path_hint="", max_entries=25, max_bytes=1000):
     return "\n".join(out_lines)
 
 
-def find_symbols(pattern, search_root, rroot, max_bytes=4000):
-    """Search indexed symbols across repo cache (or live walk if no cache), capped at `max_bytes`."""
-    try:
-        rx = re.compile(pattern, re.I)
-        matcher = lambda s: rx.search(s) is not None
-    except re.error:
-        low = pattern.lower()
-        matcher = lambda s: low in s.lower()
-
+def _iter_indexed_symbols(search_root, rroot):
+    """Yield (relpath, line_no, label) across repo cache or live walk."""
     root_rel = os.path.relpath(search_root, rroot).replace(os.sep, "/")
     prefix = "" if root_rel in (".", "") else root_rel.rstrip("/") + "/"
     cache_path = os.path.join(rroot, CACHE_NAME)
@@ -1238,7 +1423,6 @@ def find_symbols(pattern, search_root, rroot, max_bytes=4000):
         except Exception:
             cache = {}
 
-    hits = []
     if isinstance(cache, dict) and cache.get("__ver__") == CACHE_VER and len(cache) > 1:
         for rel, info in sorted(cache.items()):
             if rel == "__ver__" or not isinstance(info, dict):
@@ -1246,8 +1430,7 @@ def find_symbols(pattern, search_root, rroot, max_bytes=4000):
             if prefix and not rel.startswith(prefix):
                 continue
             for ln, lbl in info.get("s", []):
-                if matcher(lbl):
-                    hits.append((rel, ln, lbl))
+                yield rel, ln, lbl
     else:
         ignored = git_ignored(rroot)
         for path in walk(search_root, 10**6, rroot, ignored):
@@ -1260,8 +1443,20 @@ def find_symbols(pattern, search_root, rroot, max_bytes=4000):
                 continue
             rel = os.path.relpath(path, rroot).replace(os.sep, "/")
             for ln, lbl in symbols(lines, ext):
-                if "NAV INDEX" not in lbl and matcher(lbl):
-                    hits.append((rel, ln, lbl))
+                if "NAV INDEX" not in lbl:
+                    yield rel, ln, lbl
+
+
+def find_symbols(pattern, search_root, rroot, max_bytes=4000):
+    """Search indexed symbols across repo cache (or live walk if no cache), capped at `max_bytes`."""
+    try:
+        rx = re.compile(pattern, re.I)
+        matcher = lambda s: rx.search(s) is not None
+    except re.error:
+        low = pattern.lower()
+        matcher = lambda s: low in s.lower()
+
+    hits = [(rel, ln, lbl) for rel, ln, lbl in _iter_indexed_symbols(search_root, rroot) if matcher(lbl)]
 
     if not hits:
         return ""
@@ -1285,6 +1480,31 @@ def find_symbols(pattern, search_root, rroot, max_bytes=4000):
     return "\n".join(out_lines)
 
 
+def _match_symbol_ranges(ranges, sym_names):
+    selected = []
+    seen_rng = set()
+    for req in sym_names:
+        q = req.strip()
+        if not q:
+            continue
+        ql = q.lower()
+        q_bare = q.lstrip(".")
+        ql_bare = q_bare.lower()
+        exact = [r for r in ranges if r[2] == q or r[2].lstrip(".") == q_bare
+                 or r[2].split()[0] == q or r[2].split()[-1] == q or r[2].split(".")[-1] == q_bare]
+        if not exact:
+            exact = [r for r in ranges if r[2].lower() == ql or r[2].lstrip(".").lower() == ql_bare
+                     or r[2].split()[0].lower() == ql or r[2].split()[-1].lower() == ql or r[2].split(".")[-1].lower() == ql_bare]
+        if not exact:
+            exact = [r for r in ranges if ql in r[2].lower()]
+        for r in exact:
+            key = (r[0], r[1])
+            if key not in seen_rng:
+                seen_rng.add(key)
+                selected.append(r)
+    return selected
+
+
 def slice_symbols(target, sym_names, max_bytes=9000):
     """Extract exact line ranges for requested symbol(s) in `target`, bounded at `max_bytes`."""
     try:
@@ -1301,27 +1521,7 @@ def slice_symbols(target, sym_names, max_bytes=9000):
         end_ln = syms[idx + 1][0] - 1 if idx + 1 < len(syms) else len(lines)
         ranges.append((ln_no, max(ln_no, end_ln), lbl))
 
-    selected = []
-    seen_rng = set()
-    for req in sym_names:
-        q = req.strip()
-        if not q:
-            continue
-        ql = q.lower()
-        q_bare = q.lstrip(".")
-        ql_bare = q_bare.lower()
-        exact = [r for r in ranges if r[2] == q or r[2].lstrip(".") == q_bare
-                 or r[2].split()[-1] == q or r[2].split(".")[-1] == q_bare]
-        if not exact:
-            exact = [r for r in ranges if r[2].lower() == ql or r[2].lstrip(".").lower() == ql_bare
-                     or r[2].split()[-1].lower() == ql or r[2].split(".")[-1].lower() == ql_bare]
-        if not exact:
-            exact = [r for r in ranges if ql in r[2].lower()]
-        for r in exact:
-            key = (r[0], r[1])
-            if key not in seen_rng:
-                seen_rng.add(key)
-                selected.append(r)
+    selected = _match_symbol_ranges(ranges, sym_names)
 
     if not selected:
         return ""
@@ -1354,6 +1554,113 @@ def slice_symbols(target, sym_names, max_bytes=9000):
     return "".join(out).rstrip("\n")
 
 
+def context_symbol(sym_name, search_root, rroot, max_bytes=9000):
+    """Locate definition(s) of `sym_name`, slice body, and gather up to 10 call-sites/references."""
+    q = sym_name.strip()
+    if not q:
+        return ""
+    q_bare = q.lstrip(".")
+    ql = q_bare.lower()
+    all_recs = list(_iter_indexed_symbols(search_root, rroot))
+
+    def _is_exact(lbl, ci=False):
+        parts = (lbl, lbl.lstrip("."), lbl.split()[0], lbl.split()[-1], lbl.split(".")[-1])
+        return any((p.lower() == ql if ci else p == q_bare) for p in parts)
+
+    defs = [r for r in all_recs if _is_exact(r[2], ci=False)]
+    if not defs:
+        defs = [r for r in all_recs if _is_exact(r[2], ci=True)]
+    if not defs:
+        defs = [r for r in all_recs if ql in r[2].lower()]
+
+    def_files = []
+    seen_f = set()
+    for rel, _, _ in defs:
+        if rel not in seen_f:
+            seen_f.add(rel)
+            def_files.append(rel)
+        if len(def_files) >= 3:
+            break
+
+    # Resolve exact definition line ranges per file so call-site scan skips the definition body
+    def_spans = {}  # rel -> [(s_ln, e_ln), ...]
+    for rel in def_files:
+        fpath = os.path.join(rroot, rel.replace("/", os.sep))
+        ext = os.path.splitext(fpath)[1].lower()
+        try:
+            lines = open(fpath, "r", encoding="utf-8-sig").readlines()
+        except (UnicodeDecodeError, OSError):
+            continue
+        syms = [(ln, lbl) for ln, lbl in symbols(lines, ext) if "NAV INDEX" not in lbl]
+        ranges = [(ln_no, max(ln_no, syms[idx + 1][0] - 1 if idx + 1 < len(syms) else len(lines)), lbl)
+                  for idx, (ln_no, lbl) in enumerate(syms)]
+        matched = _match_symbol_ranges(ranges, [q])
+        if matched:
+            def_spans[rel] = [(s, e) for s, e, _ in matched]
+
+    # Scan tracked code files for up to 10 call-sites / references
+    ref_rx = re.compile(rf"\b{re.escape(q_bare)}\b") if re.match(r"^[A-Za-z_]\w*$", q_bare) else None
+    refs = []
+    ignored = git_ignored(rroot)
+    for path in walk(search_root, 10**6, rroot, ignored):
+        if os.path.splitext(path)[1].lower() not in CODE_EXT:
+            continue
+        rel = os.path.relpath(path, rroot).replace(os.sep, "/")
+        spans = def_spans.get(rel, [])
+        try:
+            with open(path, "r", encoding="utf-8-sig") as f:
+                in_nav = False
+                for i, ln in enumerate(f, 1):
+                    if i <= 60 and "BEGIN NAV INDEX" in ln:
+                        in_nav = True
+                        continue
+                    if in_nav:
+                        if "END NAV INDEX" in ln:
+                            in_nav = False
+                        continue
+                    if any(s <= i <= e for s, e in spans):
+                        continue
+                    if (ref_rx.search(ln) if ref_rx else (q_bare in ln)):
+                        refs.append(f"  {rel}:L{i}: {_redact_secrets(ln.strip())[:100]}")
+                        if len(refs) >= 10:
+                            break
+        except (UnicodeDecodeError, OSError):
+            continue
+        if len(refs) >= 10:
+            break
+
+    if not def_files and not refs:
+        return ""
+
+    ref_block = ""
+    if refs:
+        ref_block = f"=== References ({len(refs)}) ===\n" + "\n".join(refs)
+    ref_bytes = len(ref_block.encode("utf-8")) + (2 if ref_block else 0)
+    def_budget = max(300, max_bytes - ref_bytes - 32)
+
+    def_chunks = []
+    used_def = 0
+    for rel in def_files:
+        rem_b = def_budget - used_def
+        if rem_b < 120:
+            break
+        fpath = os.path.join(rroot, rel.replace("/", os.sep))
+        chunk = slice_symbols(fpath, [q], max_bytes=rem_b)
+        if chunk:
+            def_chunks.append(chunk)
+            used_def += len(chunk.encode("utf-8")) + 1
+
+    parts = []
+    if def_chunks:
+        parts.append("\n".join(def_chunks))
+    if ref_block:
+        parts.append(ref_block)
+    out = "\n".join(parts)
+    if len(out.encode("utf-8")) > max_bytes:
+        out = out.encode("utf-8")[:max_bytes].decode("utf-8", "ignore").rstrip()
+    return out
+
+
 # ---------------------------------------------------------------- entrypoint
 
 def main():
@@ -1370,6 +1677,8 @@ def main():
                     help="[folder] skip files with more than N lines (generated/huge; default 8000)")
     ap.add_argument("--cap", type=int, default=HEAVY_BYTES,
                     help="[folder] byte threshold for heft size tags in maps (default 30000; e.g. 10000)")
+    ap.add_argument("--md-depth", type=int, default=2,
+                    help="[file/folder] Markdown heading depth: 2 (adaptive ### on >6KB sections) or 3 (all ###)")
     ap.add_argument("--map-only", action="store_true", help="[folder] only (re)build __navi__.md, no headers")
     ap.add_argument("--no-map", action="store_true", help="[folder] only refresh headers, no __navi__.md")
     ap.add_argument("--check", action="store_true",
@@ -1388,8 +1697,10 @@ def main():
                     help="[read-only] search indexed symbols across repo cache or live walk")
     ap.add_argument("--slice", nargs="+", metavar="ARG",
                     help="[read-only] extract symbol range(s): --slice <file> <sym1,sym2>")
+    ap.add_argument("--context", metavar="SYMBOL",
+                    help="[read-only] locate definition + slice body + up to 10 call-sites/references")
     ap.add_argument("--max-bytes", type=int, default=None,
-                    help="[--outline/--find/--slice] max UTF-8 bytes of output (defaults: 1000/4000/9000)")
+                    help="[--outline/--find/--slice/--context] max UTF-8 bytes of output (defaults: 1000/4000/9000/9000)")
     ap.add_argument("--max-entries", type=int, default=25,
                     help="[--outline] max entries in the printed map (default 25)")
     args = ap.parse_args()
@@ -1439,6 +1750,15 @@ def main():
             sys.stdout.buffer.write((res + "\n").encode("utf-8"))
         return
 
+    if args.context:
+        max_b = 9000 if args.max_bytes is None else args.max_bytes
+        p = paths[0]
+        search_root = os.path.abspath(p) if os.path.isdir(p) else rroot
+        res = context_symbol(args.context, search_root, rroot, max_bytes=max_b)
+        if res:
+            sys.stdout.buffer.write((res + "\n").encode("utf-8"))
+        return
+
     if args.install_hook:
         install_hook(rroot)
         return
@@ -1466,11 +1786,11 @@ def main():
                     orig = open(p, "r", encoding="utf-8-sig").readlines()
                 except (UnicodeDecodeError, OSError):
                     continue
-                ok, out = build(p, list(orig), explicit=not args.auto, check=True)
+                ok, out = build(p, list(orig), explicit=not args.auto, check=True, md_depth=args.md_depth)
                 if ok and out != orig:
                     stale = True
             else:
-                build(p, explicit=not args.auto)
+                build(p, explicit=not args.auto, md_depth=args.md_depth)
         else:
             print(f"navindex: skip (not a file or folder): {p}", file=sys.stderr)
     if not any_file and not args.auto:  # --auto skipping everything is success, not an error
