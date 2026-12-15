@@ -20,9 +20,9 @@ description: >-
 <!--   L55     2.2K  Why this exists -->
 <!--   L85     1.3K  When to READ an index (do this first) -->
 <!--   L104    1.2K  When to GENERATE / REFRESH -->
-<!--   L127    3.5K  How to run -->
-<!--   L183    419B  Proof / sanity check -->
-<!--   L191    829B  Housekeeping -->
+<!--   L127    4.0K  How to run -->
+<!--   L187    419B  Proof / sanity check -->
+<!--   L195    829B  Housekeeping -->
 <!-- ======================= END NAV INDEX ======================= -->
 
 # navindex — navigation indexes for large codebases
@@ -158,9 +158,13 @@ Flags (folder mode only unless noted):
 | Flag | Default | Meaning |
 |------|---------|---------|
 | `paths` (positional) | repo root | a folder to map, OR file(s) to header-refresh |
-| `--outline` | off | **[read-only]** print a compact in-memory line map of a file (or `-` for stdin) without modifying disk; supports code, Markdown, `git diff`, `grep`, JSON, and sectioned logs |
-| `--max-bytes N` | 1000 | `[--outline]` max UTF-8 bytes of the printed map |
+| `--outline` | off | **[read-only]** print a compact in-memory line map of a file (or `-` for stdin) without modifying disk; supports code, Markdown, `git diff`/`log`, `grep`, JSON, and test/build/sectioned logs |
+| `--find PATTERN` | — | **[read-only]** search indexed symbols across `.navindex-cache.json` (or live walk), printing `file:Lline  symbol` |
+| `--slice FILE SYMS` | — | **[read-only]** extract exact line range(s) for comma-separated symbol(s) in `FILE` |
+| `--max-bytes N` | 1000 / 4000 / 9000 | `[--outline / --find / --slice]` max UTF-8 bytes of printed output |
 | `--max-entries N` | 25 | `[--outline]` max entries in the printed map |
+| `--check` | off | **[read-only]** scan without writing; exit 1 if any header or `__navi__.md` would change |
+| `--cap N` | 30000 | byte threshold for heft size tags in maps (e.g. `10000` for Antigravity) |
 | `--depth N` | 6 | how many subfolder levels to recurse (0 = root only). **Ignored on a repo-root run** — the global tree is always built full-depth so deep trees aren't silently truncated |
 | `--threshold N` | 300 | minimum line count for a file to get a new in-file header; an existing header is always refreshed |
 | `--min-lines N` | 0 | skip files shorter than N lines entirely (not even mapped) — drop trivial files |

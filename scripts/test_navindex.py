@@ -1,16 +1,17 @@
 """Self-check for navindex.py — run: python scripts/test_navindex.py (exit 0 = ok)."""
 # ====================== BEGIN NAV INDEX ======================
 # NAV INDEX — auto-generated symbol map (refresh via the navindex skill: https://github.com/Codyte/navindex)
-#   L18     2.3K  HERE
-#   L110    103B  labels
-#   L113    2.5K  check_folder_scope
-#   L159    1.0K  check_small_headered_refresh
-#   L182    1.1K  check_partial_commit_resync
-#   L197    1.7K  check_outline
-#   L227     10K  main
+#   L19     2.3K  HERE
+#   L111    103B  labels
+#   L114    2.5K  check_folder_scope
+#   L160    1.0K  check_small_headered_refresh
+#   L183    1.1K  check_partial_commit_resync
+#   L198    6.2K  check_outline
+#   L333    3.4K  check_wave2_cli
+#   L394     10K  main
 # ======================= END NAV INDEX =======================
 
-import os, shutil, subprocess, sys, tempfile
+import json, os, shutil, subprocess, sys, tempfile, time
 from types import SimpleNamespace
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
@@ -223,6 +224,172 @@ def check_outline():
         assert "[navindex map" in r.stdout and len(r.stdout.encode("utf-8")) <= 505, r.stdout
         assert open(p, "rb").read() == before, "--outline mutated file on disk"
 
+    # F91: explicit Lstart-Lend ranges on code, Markdown, JSON
+    assert "L1-L3" in om, om
+    md_big = "\n".join([f"## Sec {i}\ntext line\nmore text\n" for i in range(6)])
+    mm = nv.outline(md_big, path_hint="notes.md", max_bytes=800)
+    assert "L1-L4" in mm and "Sec 0" in mm, mm
+    assert "L2-L7" in jm, jm
+
+    # F21 + F62: Windows absolute paths in grep/Select-String + BOM strip
+    win_grep = "\ufeff" + "\n".join(
+        [f"C:\\Users\\dev\\app.py:{i}: hit {i}" for i in range(1, 7)]
+        + [f"D:\\proj\\lib.ts:{i}: hit {i}" for i in range(1, 6)]
+    )
+    wgm = nv.outline(win_grep, max_bytes=600)
+    assert "C:\\Users\\dev\\app.py" in wgm and "L1-L6" in wgm and "6x" in wgm, wgm
+
+    # F22 + F01: tab-indented JSON, minified JSON, array of objects, content-first override
+    tab_json = "{\n\t\"alpha\": [\n\t\t1,\n\t\t2\n\t],\n\t\"beta\": {\n\t\t\"x\": 1\n\t},\n\t\"gamma\": 3\n}\n"
+    tjm = nv.outline(tab_json, path_hint="wrong.py", max_bytes=600)
+    assert '"alpha"' in tjm and '"beta"' in tjm and '"gamma"' in tjm, tjm
+    assert nv.outline(diff, path_hint="fake.py", max_bytes=500).startswith("[navindex map")
+    assert "6x" in nv.outline(win_grep, path_hint="fake.py", max_bytes=600)
+
+    min_obj = json.dumps({"alpha": [1, 2, 3], "beta": {"k": 1}, "gamma": "hello"})
+    mom = nv.outline(min_obj, max_bytes=500)
+    assert '"alpha"' in mom and "[3]" in mom and '"beta"' in mom, mom
+
+    min_arr = json.dumps([{"id": f"i{i}", "name": f"n{i}", "type": "node"} for i in range(40)])
+    mam = nv.outline(min_arr, max_bytes=700, max_entries=5)
+    assert "40 items" in mam and 'id="i0"' in mam and "[+35 more]" in mam, mam
+
+    arr_multiline = (
+        "[\n"
+        "  {\n"
+        '    "id": "u1",\n'
+        '    "name": "Alpha",\n'
+        '    "type": "admin"\n'
+        "  },\n"
+        "  {\n"
+        '    "id": "u2",\n'
+        '    "name": "Beta",\n'
+        '    "type": "user"\n'
+        "  }\n"
+        "]\n"
+    )
+    amm = nv.outline(arr_multiline, path_hint="users.json", max_bytes=600)
+    assert "L2-L6" in amm and 'id="u1"' in amm and 'type="admin"' in amm and "L7-L11" in amm, amm
+
+    # F23-F25: testlog, buildlog, gitlog
+    testlog = (
+        "=== FAILURES ===\n"
+        "___ test_one ___\n"
+        "def test_one():\n"
+        ">       assert 1 == 2\n"
+        "E       AssertionError: bad\n"
+        "FAILED tests/test_a.py::test_one - AssertionError\n"
+        "FAILED tests/test_b.py::test_two - ValueError\n"
+        "=== short test summary info ===\n"
+        "=== 2 failed, 10 passed in 0.42s ===\n"
+        "done\n"
+    )
+    tlm = nv.outline(testlog, max_bytes=700)
+    assert "results" in tlm and "FAILED tests/test_a.py" in tlm and "2 failed, 10 passed" in tlm, tlm
+
+    buildlog = (
+        "Microsoft (R) Build Engine\n"
+        "src\\A.cs(10,5): error CS1002: ; expected\n"
+        "src\\B.ts(22,3): error TS2322: Type 'string' is not assignable\n"
+        "foo.c:12:5: error: undeclared identifier\n"
+        "line 5\nline 6\nline 7\nline 8\nline 9\n"
+        "Build FAILED.\n"
+    )
+    blm = nv.outline(buildlog, max_bytes=700)
+    assert "errors" in blm and "CS1002" in blm and "TS2322" in blm and "Build FAILED" in blm, blm
+
+    gitlog = "\n".join(
+        f"commit {i:07x}abcdef\nAuthor: Dev <d@e>\nDate: Mon\n\n    feat: change {i}\n"
+        for i in range(1, 5)
+    )
+    glm = nv.outline(gitlog, max_bytes=700)
+    assert "commits" in glm and "feat: change 1" in glm and "L1-L6" in glm, glm
+    oneline_git = "\n".join(f"{i:07x} feat: commit {i}" for i in range(1, 13))
+    ogm = nv.outline(oneline_git, max_bytes=700)
+    assert "commits" in ogm and "0000001" in ogm and "feat: commit 1" in ogm, ogm
+
+    # F95: secret redaction
+    sec_log = (
+        "=== Auth token=super_secret_tok ===\n"
+        "line 2\nline 3\nline 4\nline 5\nline 6\nline 7\n"
+        "ERROR Bearer eyJhbGciOi.payload.sig failed\n"
+        "ERROR key ghp_1234567890abcdef sk-proj1234567890abcdef1234\n"
+        "=== End api_key: my_api_secret_99 ===\n"
+    )
+    slm = nv.outline(sec_log, max_bytes=900)
+    for leaked in ("super_secret_tok", "eyJhbGciOi", "ghp_1234567890abcdef", "sk-proj1234567890abcdef1234", "my_api_secret_99"):
+        assert leaked not in slm, (leaked, slm)
+    assert "[REDACTED]" in slm, slm
+
+    # Latency: 5000-line Python file < 50 ms
+    py5k = "\n".join(f"def fn_{i}(x):\n    y = x + {i}\n    return y\n" for i in range(1670))
+    t0 = time.perf_counter()
+    om5k = nv.outline(py5k, path_hint="big5k.py", max_bytes=1000)
+    dt_ms = (time.perf_counter() - t0) * 1000.0
+    assert "[navindex map" in om5k and dt_ms < 50.0, f"5k outline took {dt_ms:.1f} ms"
+    return dt_ms
+
+
+def check_wave2_cli():
+    """Verify --cap, --check, --find, and --slice CLI features."""
+    assert nv.heft(["x" * 99 + "\n"] * 120) == ""
+    assert nv.heft(["x" * 99 + "\n"] * 120, cap=10000) == "11K"
+
+    with tempfile.TemporaryDirectory() as d:
+        os.mkdir(os.path.join(d, ".git"))
+        src = os.path.join(d, "src")
+        os.mkdir(src)
+        big = os.path.join(src, "mod.py")
+        open(big, "w", newline="\n").write(
+            "".join(f"def helper_{i}():\n    return {i}\n\n" for i in range(120))
+        )
+        doc = os.path.join(src, "guide.md")
+        open(doc, "w", newline="\n").write("# Intro\ntext\n## Details\nmore\n")
+
+        # --check on unindexed repo -> exits 1 and writes nothing
+        r1 = subprocess.run([sys.executable, nv.__file__, "--check"], cwd=d, capture_output=True, text=True)
+        assert r1.returncode == 1, r1.stdout + r1.stderr
+        assert not os.path.exists(os.path.join(d, nv.MAP_NAME))
+        assert not os.path.exists(os.path.join(d, nv.CACHE_NAME))
+        assert "NAV INDEX" not in open(big).read()
+
+        # --find without cache (live walk)
+        rf_live = subprocess.run([sys.executable, nv.__file__, "--find", "helper_42"],
+                                 cwd=d, capture_output=True, text=True, check=True)
+        assert "src/mod.py:L" in rf_live.stdout and "helper_42" in rf_live.stdout, rf_live.stdout
+
+        # Full run -> --check exits 0
+        subprocess.run([sys.executable, nv.__file__, "--cap", "10000"], cwd=d, check=True, capture_output=True)
+        r2 = subprocess.run([sys.executable, nv.__file__, "--check"], cwd=d, capture_output=True, text=True)
+        assert r2.returncode == 0, r2.stdout + r2.stderr
+
+        # Edit file -> --check detects drift and exits 1 without mutating
+        with open(big, "a", newline="\n") as f:
+            f.write("def brand_new():\n    return 999\n")
+        before = open(big, "rb").read()
+        r3 = subprocess.run([sys.executable, nv.__file__, "--check", big], cwd=d, capture_output=True, text=True)
+        assert r3.returncode == 1 and open(big, "rb").read() == before
+
+        # --find with cache + --max-bytes cap
+        rf_cache = subprocess.run([sys.executable, nv.__file__, "--find", "helper_", "--max-bytes", "300"],
+                                  cwd=d, capture_output=True, text=True, check=True)
+        assert "src/mod.py:L" in rf_cache.stdout and len(rf_cache.stdout.encode("utf-8")) <= 305, rf_cache.stdout
+
+        # --slice Python & Markdown symbols, bounded by --max-bytes
+        rs_py = subprocess.run([sys.executable, nv.__file__, "--slice", big, "helper_0,helper_1"],
+                               cwd=d, capture_output=True, text=True, check=True)
+        assert "def helper_0():" in rs_py.stdout and "def helper_1():" in rs_py.stdout, rs_py.stdout
+        assert "def helper_2():" not in rs_py.stdout
+
+        rs_md = subprocess.run([sys.executable, nv.__file__, "--slice", doc, "Details"],
+                               cwd=d, capture_output=True, text=True, check=True)
+        assert "## Details" in rs_md.stdout and "more" in rs_md.stdout, rs_md.stdout
+        assert "# Intro" not in rs_md.stdout
+
+        rs_cap = subprocess.run([sys.executable, nv.__file__, "--slice", big, "helper_0,helper_1,helper_2", "--max-bytes", "110"],
+                                cwd=d, capture_output=True, text=True, check=True)
+        assert len(rs_cap.stdout.encode("utf-8")) <= 115 and "truncated" in rs_cap.stdout, rs_cap.stdout
+
 
 def main():
     py = labels(PY, ".py")
@@ -416,8 +583,9 @@ def main():
     check_folder_scope()
     check_small_headered_refresh()
     check_partial_commit_resync()
-    check_outline()
-    print("test_navindex: all checks passed")
+    dt_ms = check_outline()
+    check_wave2_cli()
+    print(f"test_navindex: all checks passed (5k outline: {dt_ms:.1f} ms)")
 
 if __name__ == "__main__":
     main()

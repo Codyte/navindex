@@ -28,70 +28,84 @@ files already carrying a header or at/above --threshold — what the pre-commit 
 """
 # ====================== BEGIN NAV INDEX ======================
 # NAV INDEX — auto-generated symbol map (refresh via the navindex skill: https://github.com/Codyte/navindex)
-#   L99      44B  REPO
-#   L100     90B  TOP
-#   L101    138B  HEADER_EXEMPT_DOCS
-#   L104     82B  per-file core
-#   L106    225B  comment_token
-#   L111     90B  header_exempt
-#   L114    409B  is_generated
-#   L120    102B  comment_line
-#   L123    501B  file_eol
-#   L135    160B  JS_KW
-#   L138    233B  _go_receiver_name
-#   L143     95B  CS_KW
-#   L144    544B  CS_MOD
-#   L150     90B  CS_TYPE
-#   L151     92B  CS_METHOD
-#   L152    100B  CS_PROP
-#   L153    766B  CS_CASE
-#   L162     50B  CS_CASE_VERB
-#   L164    6.2K  symbols
-#   L264    1.4K  docstring_end
-#   L297    1.3K  strip_old
-#   L324    489B  strip_headers
-#   L336    434B  nav_header_range
-#   L347    204B  _size
-#   L352    380B  heft
-#   L359    3.2K  build
-#   L418     82B  folder driver
-#   L420     96B  CODE_EXT
-#   L421    362B  SKIP_DIRS
-#   L425     93B  CACHE_VER
-#   L426     98B  HASHFILE
-#   L427     67B  MAX_LINES
-#   L428    159B  DOC_EXT
-#   L430     25B  MAP_NAME
-#   L431     37B  CACHE_NAME
-#   L433    158B  _is_vendor
-#   L437    495B  find_repo_root
-#   L450    781B  doc_symbols
-#   L467    492B  body_hash
-#   L478    1.1K  git_ignored
-#   L498   1017B  scoped_dirs
-#   L520    1.0K  walk
-#   L540    5.9K  run_folder
-#   L661    377B  _is_generated_map
-#   L671    775B  cleanup_stale_maps
-#   L688    479B  _is_detailed
-#   L695    1.7K  write_map
-#   L726     64B  _STAMP
-#   L728    457B  _write_if_changed
-#   L740    1.6K  write_tree
-#   L766     84B  pre-commit hook
-#   L768     42B  HOOK_MARK
-#   L770    780B  _wants_header
-#   L784    2.8K  install_hook
-#   L833     86B  in-memory outline
-#   L835     51B  _DIFF_RE
-#   L836     54B  _GREP_RE
-#   L837     61B  _JSON_KEY_RE
-#   L838     74B  _SEC_RE
-#   L839     77B  _ERR_RE
-#   L842    1.3K  _guess_kind
-#   L871    4.3K  outline
-#   L987     79B  entrypoint
-#   L989    4.1K  main
+#   L113     44B  REPO
+#   L114     90B  TOP
+#   L115    138B  HEADER_EXEMPT_DOCS
+#   L118     82B  per-file core
+#   L120    225B  comment_token
+#   L125     90B  header_exempt
+#   L128    409B  is_generated
+#   L134    102B  comment_line
+#   L137    501B  file_eol
+#   L149    160B  JS_KW
+#   L152    233B  _go_receiver_name
+#   L157     95B  CS_KW
+#   L158    544B  CS_MOD
+#   L164     90B  CS_TYPE
+#   L165     92B  CS_METHOD
+#   L166    100B  CS_PROP
+#   L167    766B  CS_CASE
+#   L176     50B  CS_CASE_VERB
+#   L178    6.2K  symbols
+#   L278    1.4K  docstring_end
+#   L311    1.3K  strip_old
+#   L338    489B  strip_headers
+#   L350    434B  nav_header_range
+#   L361    204B  _size
+#   L366    389B  heft
+#   L373    3.4K  build
+#   L436     82B  folder driver
+#   L438     96B  CODE_EXT
+#   L439    362B  SKIP_DIRS
+#   L443     93B  CACHE_VER
+#   L444     98B  HASHFILE
+#   L445     67B  MAX_LINES
+#   L446    159B  DOC_EXT
+#   L448     25B  MAP_NAME
+#   L449     37B  CACHE_NAME
+#   L451    158B  _is_vendor
+#   L455    495B  find_repo_root
+#   L468    781B  doc_symbols
+#   L485    492B  body_hash
+#   L496    1.1K  git_ignored
+#   L516   1017B  scoped_dirs
+#   L538    1.0K  walk
+#   L558    6.6K  run_folder
+#   L691    377B  _is_generated_map
+#   L701    818B  cleanup_stale_maps
+#   L719    479B  _is_detailed
+#   L726    1.8K  write_map
+#   L758     64B  _STAMP
+#   L760    566B  _write_if_changed
+#   L774    1.6K  write_tree
+#   L800     84B  pre-commit hook
+#   L802     42B  HOOK_MARK
+#   L804    780B  _wants_header
+#   L818    2.8K  install_hook
+#   L867     86B  in-memory outline
+#   L869     51B  _DIFF_RE
+#   L870     68B  _GREP_RE
+#   L871     60B  _JSON_KEY_RE
+#   L872     62B  _JSON_ARR_OBJ_RE
+#   L873    115B  _JSON_ITEM_FIELD_RE
+#   L874     68B  _GIT_COMMIT_RE
+#   L875     61B  _GIT_ONELINE_RE
+#   L876    159B  _BUILD_ERR_RE
+#   L880    167B  _BUILD_SUM_RE
+#   L884    154B  _TEST_FAIL_RE
+#   L887    264B  _TEST_SUM_RE
+#   L891     74B  _SEC_RE
+#   L892     75B  _ERR_RE
+#   L893    319B  _SECRET_RES
+#   L901    100B  _redact_secrets
+#   L907    417B  _looks_like_json
+#   L920    522B  _json_item_label
+#   L934    1.8K  _guess_kind
+#   L976     10K  outline
+#   L1222   2.4K  find_symbols
+#   L1288   2.5K  slice_symbols
+#   L1357    79B  entrypoint
+#   L1359   6.3K  main
 # ======================= END NAV INDEX =======================
 
 import argparse, hashlib, json, os, re, subprocess, sys, datetime
@@ -349,19 +363,19 @@ def _size(b):
 
 HEAVY_BYTES, WIDE_CHARS = 30000, 1000  # tool-result cap ~30 KB; a wider line breaks `grep` output
 
-def heft(lines):
+def heft(lines, cap=HEAVY_BYTES):
     """'' for an ordinary file; '48K' when it can't be read whole, plus ' wide' when a single line
     is long enough that an uncut grep match alone can blow the tool cap."""
     b = sum(len(l.encode("utf-8")) for l in lines)
     wide = any(len(l) > WIDE_CHARS for l in lines)
-    return (_size(b) if b > HEAVY_BYTES or wide else "") + (" wide" if wide else "")
+    return (_size(b) if b > cap or wide else "") + (" wide" if wide else "")
 
-def build(path, lines=None, explicit=False):
+def build(path, lines=None, explicit=False, check=False):
     """Insert/refresh the NAV INDEX header on a single file. Idempotent.
 
     `lines` may be passed (raw readlines, header still present) to avoid re-reading
-    when the caller already holds the buffer. Returns (ok, out_lines): ok=False and
-    out_lines=[] if the file isn't decodable as utf-8 (skip, don't crash the run)."""
+    when the caller already holds the buffer. When `check=True`, never writes to disk.
+    Returns (ok, out_lines): ok=False and out_lines=[] if the file isn't decodable as utf-8."""
     if os.path.splitext(path)[1].lower() not in CODE_EXT + (".md",):
         # an unknown type would get a "#" header, which can be a syntax error there
         print(f"navindex: skip (unsupported type): {path}", file=sys.stderr)
@@ -384,14 +398,16 @@ def build(path, lines=None, explicit=False):
         had_bom = False
     if lines and lines[0].startswith("﻿"):  # caller read without -sig
         lines[0] = lines[0][1:]
+    orig = list(lines)
     gen = not explicit and is_generated(lines, path)  # explicit = named by path in file mode (not --auto)
     if gen or header_exempt(path):
         out = strip_headers(lines, path)
-        if out != lines:
+        if not check and out != orig:
             with open(path, "w", encoding="utf-8-sig" if had_bom else "utf-8",
                       newline=file_eol(path)) as f:
                 f.writelines(out)
-        print(f"navindex: {os.path.basename(path)} ({'generated' if gen else 'header-exempt'})")
+        if not check or out != orig:
+            print(f"navindex: {os.path.basename(path)} ({'generated' if gen else 'header-exempt'})")
         return (True, out)
     lines = strip_headers(lines, path)
     ins = docstring_end(lines, ext)
@@ -410,9 +426,11 @@ def build(path, lines=None, explicit=False):
     assert len(block) == height, f"height mismatch {len(block)} vs {height}"
     out = lines[:ins] + block + lines[ins:]
     # preserva o BOM original: PS5 lê utf-8 sem BOM como ANSI (mojibake nos acentos)
-    with open(path, "w", encoding="utf-8-sig" if had_bom else "utf-8", newline=file_eol(path)) as f:
-        f.writelines(out)
-    print(f"navindex: {os.path.basename(path)} ({len(syms)} symbols)")
+    if not check and out != orig:
+        with open(path, "w", encoding="utf-8-sig" if had_bom else "utf-8", newline=file_eol(path)) as f:
+            f.writelines(out)
+    if not check or out != orig:
+        print(f"navindex: {os.path.basename(path)} ({len(syms)} symbols)")
     return (True, out)
 
 # ---------------------------------------------------------------- folder driver
@@ -538,6 +556,8 @@ def walk(root, depth, rroot=None, ignored=frozenset()):
                 yield os.path.join(cur, f)
 
 def run_folder(root, rroot, args):
+    check = bool(getattr(args, "check", False))
+    cap = getattr(args, "cap", HEAVY_BYTES)
     cache_path = os.path.join(rroot, CACHE_NAME)
     cache = {}
     if os.path.exists(cache_path):
@@ -589,7 +609,7 @@ def run_folder(root, rroot, args):
             seen.add(rel)
             h = body_hash(path, raw)
             cached = cache.get(rel)
-            hit = isinstance(cached, dict) and cached.get("h") == h  # dict = new schema; str = stale
+            hit = (not check) and isinstance(cached, dict) and cached.get("h") == h  # dict = new schema; str = stale
             gen = is_generated(raw, path)  # generated: no header, and a stale one is removed
             has_header = nav_header_range(raw, comment_token(path)) != "NAV missing"
             need_header = (not args.map_only) and (is_markdown or n_lines >= args.threshold or has_header) and not gen
@@ -601,30 +621,35 @@ def run_folder(root, rroot, args):
                     skipped += 1
             else:
                 if need_header or strip_only:
-                    ok, out = build(path, raw)
+                    ok, out = build(path, list(raw), check=check)
                     if ok:
+                        changed = out != raw
                         raw = out
                         n_lines = len(out)
                         syms = _clean_syms(out, ext)  # post-build buffer: line nums incl. header
-                        refreshed += 1
+                        if changed or not check:
+                            refreshed += 1
+                        else:
+                            skipped += 1
                     else:
                         syms = _clean_syms(raw, ext)
                 else:
                     syms = _clean_syms(raw, ext)
-                cache[rel] = {"h": h, "n": n_lines, "s": [[ln, lbl] for ln, lbl in syms]}
+                if not check:
+                    cache[rel] = {"h": h, "n": n_lines, "s": [[ln, lbl] for ln, lbl in syms]}
 
             if not args.no_map:
                 note = nav_header_range(raw, comment_token(path)) if is_markdown and not gen else ""
-                note = "; ".join(x for x in (note, heft(raw)) if x)
+                note = "; ".join(x for x in (note, heft(raw, cap)) if x)
                 entries.append((rel, n_lines, [] if is_markdown else syms, note))
         else:
             if is_exempt and not args.map_only and strip_headers(raw, path) != raw:
-                ok, out = build(path, raw)
+                ok, out = build(path, list(raw), check=check)
                 if ok:
                     raw, n_lines = out, len(out)
                     refreshed += 1
             if not args.no_map:
-                entries.append((rel, n_lines, [], heft(raw)))
+                entries.append((rel, n_lines, [], heft(raw, cap)))
 
     # prune dead cache entries (deleted/renamed files) so the cache can't grow without bound.
     # SCOPED: only entries under the folder we just walked are candidates for removal — a subfolder
@@ -640,23 +665,28 @@ def run_folder(root, rroot, args):
             continue  # was under this run's root but no longer exists → drop
         pruned[k] = v
     cache = pruned
-    if is_global:  # the cache sits at the repo root: a folder run reads it but never writes outside its folder
+    if is_global and not check:  # the cache sits at the repo root: a folder run reads it but never writes outside its folder
         json.dump(cache, open(cache_path, "w", encoding="utf-8"), indent=0)
     detailed = set()
     removed = 0
+    map_stats = {"changed": 0}
     if not args.no_map:
-        detailed = write_map(root, rroot, args, entries)
+        detailed = write_map(root, rroot, args, entries, check=check, stats=map_stats)
         if is_global:
             # overwrite the root map with the global TREE (every folder -> filenames, no symbols)
             # so one read of the root gives the whole layout + which folder map to open next.
-            write_tree(rroot, args, entries, detailed)
+            if write_tree(rroot, args, entries, detailed, check=check):
+                map_stats["changed"] += 1
         keep = set(detailed) | ({"."} if is_global else set())
-        removed = cleanup_stale_maps(root, rroot, keep, eff_depth, ignored)
+        removed = cleanup_stale_maps(root, rroot, keep, eff_depth, ignored, check=check)
 
     print(f"navindex: {len(files)} files | headers refreshed={refreshed} skipped={skipped}"
           + ("" if args.no_map else f" | maps written={len(detailed)}"
+             + (f" | maps changed={map_stats['changed']}" if check else "")
              + (f" | stale removed={removed}" if removed else "")
              + (" | + root tree" if is_global else "")))
+    if check and (refreshed > 0 or map_stats["changed"] > 0 or removed > 0):
+        sys.exit(1)
 
 def _is_generated_map(path):
     """True only for a __navi__.md the tool itself wrote (carries the navindex marker on line 2).
@@ -668,7 +698,7 @@ def _is_generated_map(path):
     except OSError:
         return False
 
-def cleanup_stale_maps(root, rroot, keep, depth, ignored=frozenset()):
+def cleanup_stale_maps(root, rroot, keep, depth, ignored=frozenset(), check=False):
     """Delete navindex-generated __navi__.md files in folders this run evaluated (same scope as walk)
     that no longer earn one: now trivial, or now skipped. A map outside that scope was never visited,
     so it is not known to be stale and stays. A stale map is worse than none: it points at wrong lines."""
@@ -681,7 +711,8 @@ def cleanup_stale_maps(root, rroot, keep, depth, ignored=frozenset()):
             continue
         p = os.path.join(cur, MAP_NAME)
         if _is_generated_map(p):
-            os.remove(p)
+            if not check:
+                os.remove(p)
             removed += 1
     return removed
 
@@ -692,7 +723,7 @@ def _is_detailed(items, args):
     near-empty map per leaf just multiplies files without adding navigation value."""
     return any(syms or n >= args.threshold for _, n, syms, _ in items)
 
-def write_map(root, rroot, args, entries):
+def write_map(root, rroot, args, entries, check=False, stats=None):
     """Write a __navi__.md only in directories that are 'detailed' (see _is_detailed): lists code
     symbols and only the in-file NAV range for Markdown, plus a breadcrumb to the root tree.
     Returns the set of POSIX-relative dirs that got a map (so the tree can mark them)."""
@@ -720,24 +751,27 @@ def write_map(root, rroot, args, entries):
                 preview = "  ".join(f"L{ln}:{lbl}" for ln, lbl in syms[:24])
                 out.append(f"  <sub>{preview}{' …' if len(syms) > 24 else ''}</sub>")
         out.append("")
-        _write_if_changed(os.path.join(d, MAP_NAME), out)
+        if _write_if_changed(os.path.join(d, MAP_NAME), out, check=check) and stats is not None:
+            stats["changed"] = stats.get("changed", 0) + 1
     return detailed
 
 _STAMP = re.compile(r"<!-- navindex · \d{4}-\d{2}-\d{2} · ")
 
-def _write_if_changed(path, out):
+def _write_if_changed(path, out, check=False):
     """Write a map unless only its date stamp would change: a regen of one folder must leave the
-    unchanged maps around it byte-identical."""
+    unchanged maps around it byte-identical. Returns True when the file changed or would change."""
     text = "\n".join(out).rstrip() + "\n"
     try:
         old = open(path, encoding="utf-8").read()
     except OSError:
         old = None
     if old is not None and _STAMP.sub("", old) == _STAMP.sub("", text):
-        return
-    open(path, "w", encoding="utf-8").write(text)
+        return False
+    if not check:
+        open(path, "w", encoding="utf-8").write(text)
+    return True
 
-def write_tree(rroot, args, entries, detailed):
+def write_tree(rroot, args, entries, detailed, check=False):
     """Root-level GLOBAL index: every folder below -> files and line counts; Markdown adds only its
     in-file NAV range. The folder PATH is written ONCE; folders with a detailed code map carry a
     ' → __navi__.md' marker (open `<that path>/__navi__.md` for symbols). One read of this gives
@@ -761,7 +795,7 @@ def write_tree(rroot, args, entries, detailed):
         out.append("  ".join(f"{name}({n}{'; ' + desc if desc else ''})"
                             for name, n, desc in sorted(by_dir[d])))
         out.append("")
-    _write_if_changed(os.path.join(rroot, MAP_NAME), out)
+    return _write_if_changed(os.path.join(rroot, MAP_NAME), out, check=check)
 
 # ---------------------------------------------------------------- pre-commit hook
 
@@ -833,25 +867,96 @@ def install_hook(rroot):
 # ---------------------------------------------------------------- in-memory outline
 
 _DIFF_RE = re.compile(r"^diff --git a/.+ b/(.+)$")
-_GREP_RE = re.compile(r"^([^\s:][^:]{0,160}):(\d+):")
-_JSON_KEY_RE = re.compile(r'^(\s{1,4})"([^"\\]{1,80})"\s*:')
+_GREP_RE = re.compile(r"^((?:[A-Za-z]:)?[^\s:][^:]{0,200}):(\d+):")
+_JSON_KEY_RE = re.compile(r'^([ \t]+)"([^"\\]{1,80})"\s*:')
+_JSON_ARR_OBJ_RE = re.compile(r'^\s*\{\s*"[^"\\]{1,80}"\s*:')
+_JSON_ITEM_FIELD_RE = re.compile(r'"(id|name|type)"\s*:\s*(?:"([^"\\]{0,50})"|(-?\d+(?:\.\d+)?|true|false|null))')
+_GIT_COMMIT_RE = re.compile(r"^commit ([0-9a-f]{7,40})(?:\s|$|\()")
+_GIT_ONELINE_RE = re.compile(r"^([0-9a-f]{7,40})\s+(\S.*)$")
+_BUILD_ERR_RE = re.compile(
+    r"(?::\s*(?:fatal\s+)?error(?:\s+[A-Z]+\d+)?\s*:|\berror\s+(?:CS|TS|MSB|LNK|C|E)\d+\b|^error(?:\[[A-Z0-9]+\])?:)",
+    re.I,
+)
+_BUILD_SUM_RE = re.compile(
+    r"^\s*(?:Build (?:FAILED|succeeded)\.?|\d+\s+Error\(s\)|\d+\s+Warning\(s\)|Found \d+ errors?|error: could not compile)\b",
+    re.I,
+)
+_TEST_FAIL_RE = re.compile(
+    r"^(?:FAILED\s+\S|ERROR\s+\S|not ok \d+|[✖✘×]\s+\S|\s*\[-\]\s+\S|\s*Failed\s+\S|FAIL\s+\S)|(?:\bAssertionError\b)"
+)
+_TEST_SUM_RE = re.compile(
+    r"^(?:=+\s*(?:FAILURES|ERRORS|short test summary info|\d+\s+(?:failed|passed|skipped|error).*?)\s*=+"
+    r"|\s*(?:Failed!|Passed!)\s+-\s+Failed:|Tests completed in |Passed:\s*\d+,\s*Failed:\s*\d+|ℹ\s+(?:tests|pass|fail)\s+\d+)"
+)
 _SEC_RE = re.compile(r"^(?:===+\s*.+?\s*===+|---\s*\S.+|#{1,3}\s+\S.+)$")
 _ERR_RE = re.compile(r"\b(ERROR|FAIL(?:ED)?|FATAL|Traceback|Exception)\b")
+_SECRET_RES = (
+    (re.compile(r"\bBearer\s+[A-Za-z0-9._-]+"), "Bearer [REDACTED]"),
+    (re.compile(r"\bgh[pousr]_[A-Za-z0-9]+"), "[REDACTED]"),
+    (re.compile(r"\bsk-[A-Za-z0-9_-]{16,}"), "[REDACTED]"),
+    (re.compile(r"(?i)(\b(?:password|passwd|token|secret|api_key|apikey)\s*[=:]\s*)\S+"), r"\1[REDACTED]"),
+)
+
+
+def _redact_secrets(s):
+    for rx, repl in _SECRET_RES:
+        s = rx.sub(repl, s)
+    return s
+
+
+def _looks_like_json(lines, sample, non_empty):
+    if not non_empty:
+        return False
+    first = non_empty[0].lstrip()
+    if not first.startswith(("{", "[")):
+        return False
+    if any(_JSON_KEY_RE.match(l) or _JSON_ARR_OBJ_RE.match(l) for l in sample):
+        return True
+    if len(lines) <= 3 and re.match(r'^(?:\{\s*"|\[\s*[\{"\d\[]|\[\s*\]|\{\s*\})', first):
+        return True
+    return False
+
+
+def _json_item_label(item, idx):
+    if isinstance(item, dict):
+        parts = []
+        for k in ("id", "name", "type"):
+            if k in item and item[k] is not None:
+                v = item[k]
+                parts.append(f'{k}="{v}"' if isinstance(v, str) else f"{k}={v}")
+        if parts:
+            return f"[{idx}] " + " ".join(parts)
+        keys = list(item.keys())[:3]
+        return f"[{idx}] {{{', '.join(str(k) for k in keys)}}}" if keys else f"[{idx}] {{}}"
+    return f"[{idx}] {repr(item)[:50]}"
 
 
 def _guess_kind(lines, path_hint=""):
+    sample = [l.rstrip("\r\n") for l in lines[:60]]
+    non_empty = [l for l in sample if l.strip()]
+    # Content-first detection for diff/buildlog/grep/json before trusting a code path_hint (F01)
+    if any(_DIFF_RE.match(l) for l in sample):
+        return "diff"
+    build_hits = sum(1 for l in sample if _BUILD_ERR_RE.search(l))
+    if build_hits >= 2 or (build_hits >= 1 and any(_BUILD_SUM_RE.search(l) for l in sample)):
+        return "buildlog"
+    grep_hits = sum(1 for l in sample if _GREP_RE.match(l))
+    if grep_hits >= 3 and grep_hits >= len(non_empty) // 3:
+        return "grep"
+    if _looks_like_json(lines, sample, non_empty):
+        return ".json"
+
     ext = os.path.splitext(path_hint or "")[1].lower()
     if ext in CODE_EXT + (".md", ".json"):
         return ext
-    sample = [l.rstrip("\r\n") for l in lines[:60]]
-    if any(_DIFF_RE.match(l) for l in sample):
-        return "diff"
-    grep_hits = sum(1 for l in sample if _GREP_RE.match(l))
-    if grep_hits >= 3 and grep_hits >= len([l for l in sample if l.strip()]) // 3:
-        return "grep"
-    non_empty = [l for l in sample if l.strip()]
-    if non_empty and non_empty[0].lstrip().startswith(("{", "[")) and any(_JSON_KEY_RE.match(l) for l in sample):
-        return ".json"
+
+    if sum(1 for l in sample if _GIT_COMMIT_RE.match(l)) >= 2:
+        return "gitlog"
+    if non_empty and sum(1 for l in sample if _GIT_ONELINE_RE.match(l)) >= max(3, len(non_empty) // 2):
+        return "gitlog"
+    if sum(1 for l in sample if _TEST_FAIL_RE.search(l) or _TEST_SUM_RE.match(l)) >= 2:
+        return "testlog"
+
     joined = "\n".join(sample)
     if re.search(r"^(?:def |async def |class \w+.*:)", joined, re.M):
         return ".py"
@@ -871,17 +976,24 @@ def _guess_kind(lines, path_hint=""):
 def outline(text, path_hint="", max_entries=25, max_bytes=1000):
     """Build a compact in-memory line map of `text` (never touches disk).
 
-    Supports code/Markdown (via `symbols`), git diffs, grep/rg listings, large JSON,
-    and sectioned/error logs. Returns '' when fewer than 2 landmarks are found.
+    Supports code/Markdown (via `symbols`), git diffs/logs, grep/rg listings, test/build logs,
+    large or minified JSON, and sectioned/error logs. Returns '' when fewer than 2 landmarks are found.
     """
     if not text or max_bytes < 120:
         return ""
+    if text.startswith("\ufeff"):
+        text = text.lstrip("\ufeff")
     lines = text.splitlines(keepends=True)
-    if len(lines) < 10:
-        return ""
     kind = _guess_kind(lines, path_hint)
+    if len(lines) < 10 and not (kind == ".json" and (len(lines) <= 3 or len(text) >= 500)):
+        return ""
     entries = []  # list of (line_range_str, size_or_meta_str, label)
     label_kind = "symbols"
+    total_entries = None
+
+    def _rng(s_ln, e_ln):
+        e_ln = max(s_ln, e_ln)
+        return f"L{s_ln}-L{e_ln}" if e_ln > s_ln else f"L{s_ln}"
 
     if kind in CODE_EXT + (".md",):
         syms = symbols(lines, kind)
@@ -896,7 +1008,7 @@ def outline(text, path_hint="", max_entries=25, max_bytes=1000):
         for idx, (ln_no, name) in enumerate(syms):
             nxt = syms[idx + 1][0] - 1 if idx + 1 < len(syms) else len(lines)
             span = (offs[nxt] if nxt < len(offs) else total) - offs[ln_no - 1]
-            entries.append((f"L{ln_no}", _size(max(0, span)), name))
+            entries.append((_rng(ln_no, nxt), _size(max(0, span)), name))
     elif kind == "diff":
         label_kind = "files"
         cur = None
@@ -904,7 +1016,7 @@ def outline(text, path_hint="", max_entries=25, max_bytes=1000):
             m = _DIFF_RE.match(ln.rstrip("\r\n"))
             if m:
                 if cur:
-                    entries.append((f"L{cur[0]}", f"+{cur[2]}/-{cur[3]}", cur[1]))
+                    entries.append((_rng(cur[0], i - 1), f"+{cur[2]}/-{cur[3]}", cur[1]))
                 cur = [i, m.group(1), 0, 0]
             elif cur:
                 if ln.startswith("+") and not ln.startswith("+++"):
@@ -912,7 +1024,7 @@ def outline(text, path_hint="", max_entries=25, max_bytes=1000):
                 elif ln.startswith("-") and not ln.startswith("---"):
                     cur[3] += 1
         if cur:
-            entries.append((f"L{cur[0]}", f"+{cur[2]}/-{cur[3]}", cur[1]))
+            entries.append((_rng(cur[0], len(lines)), f"+{cur[2]}/-{cur[3]}", cur[1]))
     elif kind == "grep":
         label_kind = "files"
         groups = []
@@ -927,27 +1039,148 @@ def outline(text, path_hint="", max_entries=25, max_bytes=1000):
             else:
                 groups.append([f, i, i, 1])
         for f, s_ln, e_ln, cnt in groups:
-            rng = f"L{s_ln}-L{e_ln}" if e_ln > s_ln else f"L{s_ln}"
-            entries.append((rng, f"{cnt}x", f))
-    elif kind == ".json":
-        label_kind = "keys"
-        raw_keys = []
-        min_ind = None
+            entries.append((_rng(s_ln, e_ln), f"{cnt}x", f))
+    elif kind == "gitlog":
+        label_kind = "commits"
+        if any(_GIT_COMMIT_RE.match(ln.rstrip("\r\n")) for ln in lines[:60]):
+            cur = None  # [start_ln, sha7, subject]
+            for i, ln in enumerate(lines, 1):
+                s = ln.rstrip("\r\n")
+                m = _GIT_COMMIT_RE.match(s)
+                if m:
+                    if cur:
+                        entries.append((_rng(cur[0], i - 1), cur[1], cur[2] or cur[1]))
+                    cur = [i, m.group(1)[:7], ""]
+                elif cur and not cur[2]:
+                    st = s.strip()
+                    if st and not st.startswith(("Author:", "Date:", "Merge:", "AuthorDate:", "Commit:", "CommitDate:")):
+                        cur[2] = st[:72]
+            if cur:
+                entries.append((_rng(cur[0], len(lines)), cur[1], cur[2] or cur[1]))
+        else:
+            for i, ln in enumerate(lines, 1):
+                m = _GIT_ONELINE_RE.match(ln.rstrip("\r\n"))
+                if m:
+                    entries.append((f"L{i}", m.group(1)[:7], m.group(2)[:72]))
+    elif kind == "buildlog":
+        label_kind = "errors"
+        errs, sums = [], []
         for i, ln in enumerate(lines, 1):
-            m = _JSON_KEY_RE.match(ln)
-            if m:
-                ind = len(m.group(1))
-                if min_ind is None or ind < min_ind:
-                    min_ind = ind
-                raw_keys.append((i, ind, m.group(2)))
-        top_keys = [(i, k) for i, ind, k in raw_keys if ind == min_ind]
-        offs = [0]
-        for ln in lines:
-            offs.append(offs[-1] + len(ln.encode("utf-8", "replace")))
-        for idx, (ln_no, k) in enumerate(top_keys):
-            nxt = top_keys[idx + 1][0] - 1 if idx + 1 < len(top_keys) else len(lines)
-            span = (offs[nxt] if nxt < len(offs) else offs[-1]) - offs[ln_no - 1]
-            entries.append((f"L{ln_no}", _size(max(0, span)), f'"{k}"'))
+            s = ln.strip()
+            if not s:
+                continue
+            if _BUILD_ERR_RE.search(s):
+                errs.append((f"L{i}", "err", s[:72]))
+            elif _BUILD_SUM_RE.search(s):
+                sums.append((f"L{i}", "sum", s[:72]))
+        total_entries = len(errs) + len(sums)
+        if total_entries > max_entries and sums:
+            keep_errs = max(1, max_entries - min(2, len(sums)))
+            entries = errs[:keep_errs] + sums[-2:]
+        else:
+            entries = sorted(errs + sums, key=lambda x: int(x[0][1:]))
+    elif kind == "testlog":
+        label_kind = "results"
+        fails, sums = [], []
+        for i, ln in enumerate(lines, 1):
+            s = ln.strip()
+            if not s:
+                continue
+            if _TEST_FAIL_RE.search(s):
+                fails.append((f"L{i}", "FAIL", s[:72]))
+            elif _TEST_SUM_RE.match(s):
+                sums.append((f"L{i}", "sum", s[:72]))
+        total_entries = len(fails) + len(sums)
+        if total_entries > max_entries and sums:
+            keep_fails = max(1, max_entries - min(2, len(sums)))
+            entries = fails[:keep_fails] + sums[-2:]
+        else:
+            entries = sorted(fails + sums, key=lambda x: int(x[0][1:]))
+    elif kind == ".json":
+        parsed_minified = False
+        if len(lines) <= 3 and len(text.encode("utf-8", "replace")) < 512 * 1024:
+            try:
+                data = json.loads(text)
+                if isinstance(data, dict):
+                    label_kind = "keys"
+                    total_entries = len(data)
+                    for k, v in list(data.items())[:max_entries]:
+                        meta = (f"[{len(v)}]" if isinstance(v, list)
+                                else f"{{{len(v)}}}" if isinstance(v, dict)
+                                else f"{len(v)}c" if isinstance(v, str) else "")
+                        entries.append(("L1", meta, f'"{k}"'))
+                    parsed_minified = True
+                elif isinstance(data, list):
+                    label_kind = "items"
+                    total_entries = len(data)
+                    for idx, item in enumerate(data[:max_entries]):
+                        entries.append(("L1", f"#{idx}", _json_item_label(item, idx)))
+                    parsed_minified = True
+            except Exception:
+                pass
+        if not parsed_minified:
+            first_ne = next((l.lstrip() for l in lines if l.strip()), "")
+            arr_items = []
+            if first_ne.startswith("["):
+                elem_ind = None
+                cur = None  # [start_ln, fields_dict]
+                for i, ln in enumerate(lines, 1):
+                    s_rstrip = ln.rstrip("\r\n")
+                    if cur is None:
+                        mo = re.match(r"^([ \t]*)\{(.*)$", s_rstrip)
+                        if mo and (elem_ind is None or len(mo.group(1)) == elem_ind):
+                            if elem_ind is None:
+                                elem_ind = len(mo.group(1))
+                            fields = {}
+                            for fm in _JSON_ITEM_FIELD_RE.finditer(mo.group(2)):
+                                fk = fm.group(1)
+                                if fk not in fields:
+                                    fields[fk] = fm.group(2) if fm.group(2) is not None else fm.group(3)
+                            if s_rstrip.rstrip().endswith(("}", "},")) and s_rstrip.count("{") == s_rstrip.count("}"):
+                                arr_items.append((i, i, fields))
+                            else:
+                                cur = [i, fields]
+                    else:
+                        for fm in _JSON_ITEM_FIELD_RE.finditer(s_rstrip):
+                            fk = fm.group(1)
+                            if fk not in cur[1]:
+                                cur[1][fk] = fm.group(2) if fm.group(2) is not None else fm.group(3)
+                        mc = re.match(r"^([ \t]*)\}[,]?\s*$", s_rstrip)
+                        if mc and len(mc.group(1)) == elem_ind:
+                            arr_items.append((cur[0], i, cur[1]))
+                            cur = None
+                if cur is not None:
+                    arr_items.append((cur[0], len(lines), cur[1]))
+            if len(arr_items) >= 2:
+                label_kind = "items"
+                offs = [0]
+                for ln in lines:
+                    offs.append(offs[-1] + len(ln.encode("utf-8", "replace")))
+                for idx, (s_ln, e_ln, fields) in enumerate(arr_items):
+                    span = offs[min(e_ln, len(offs) - 1)] - offs[s_ln - 1]
+                    parts = [f'{k}="{fields[k]}"' if k in fields else "" for k in ("id", "name", "type")]
+                    tag = " ".join(p for p in parts if p)
+                    lbl = f"[{idx}] {tag}" if tag else f"[{idx}] item"
+                    entries.append((_rng(s_ln, e_ln), _size(max(0, span)), lbl))
+            else:
+                label_kind = "keys"
+                raw_keys = []
+                min_ind = None
+                for i, ln in enumerate(lines, 1):
+                    m = _JSON_KEY_RE.match(ln)
+                    if m:
+                        ind = len(m.group(1))
+                        if min_ind is None or ind < min_ind:
+                            min_ind = ind
+                        raw_keys.append((i, ind, m.group(2)))
+                top_keys = [(i, k) for i, ind, k in raw_keys if ind == min_ind]
+                offs = [0]
+                for ln in lines:
+                    offs.append(offs[-1] + len(ln.encode("utf-8", "replace")))
+                for idx, (ln_no, k) in enumerate(top_keys):
+                    nxt = top_keys[idx + 1][0] - 1 if idx + 1 < len(top_keys) else len(lines)
+                    span = (offs[nxt] if nxt < len(offs) else offs[-1]) - offs[ln_no - 1]
+                    entries.append((_rng(ln_no, nxt), _size(max(0, span)), f'"{k}"'))
     else:
         label_kind = "landmarks"
         err_seen = 0
@@ -961,14 +1194,16 @@ def outline(text, path_hint="", max_entries=25, max_bytes=1000):
                 err_seen += 1
                 entries.append((f"L{i}", "err", s[:72]))
 
-    if len(entries) < 2:
+    total_entries = total_entries if total_entries is not None else len(entries)
+    if total_entries < 2 or len(entries) < 2:
         return ""
 
-    header = f"[navindex map · {len(lines)} lines · {len(entries)} {label_kind}]"
+    header = f"[navindex map · {len(lines)} lines · {total_entries} {label_kind}]"
     out_lines = [header]
     used = len(header.encode("utf-8")) + 1
     shown = 0
     for rng, meta, lbl in entries[:max_entries]:
+        lbl = _redact_secrets(lbl)
         row = f"  {rng:<9} {meta:>6}  {lbl[:70]}" if meta else f"  {rng:<9} {lbl[:76]}"
         b = len(row.encode("utf-8")) + 1
         if used + b + 24 > max_bytes:
@@ -978,10 +1213,145 @@ def outline(text, path_hint="", max_entries=25, max_bytes=1000):
         shown += 1
     if shown == 0:
         return ""
-    rem = len(entries) - shown
+    rem = total_entries - shown
     if rem > 0:
         out_lines.append(f"  …[+{rem} more]")
     return "\n".join(out_lines)
+
+
+def find_symbols(pattern, search_root, rroot, max_bytes=4000):
+    """Search indexed symbols across repo cache (or live walk if no cache), capped at `max_bytes`."""
+    try:
+        rx = re.compile(pattern, re.I)
+        matcher = lambda s: rx.search(s) is not None
+    except re.error:
+        low = pattern.lower()
+        matcher = lambda s: low in s.lower()
+
+    root_rel = os.path.relpath(search_root, rroot).replace(os.sep, "/")
+    prefix = "" if root_rel in (".", "") else root_rel.rstrip("/") + "/"
+    cache_path = os.path.join(rroot, CACHE_NAME)
+    cache = {}
+    if os.path.exists(cache_path):
+        try:
+            cache = json.load(open(cache_path, encoding="utf-8"))
+        except Exception:
+            cache = {}
+
+    hits = []
+    if isinstance(cache, dict) and cache.get("__ver__") == CACHE_VER and len(cache) > 1:
+        for rel, info in sorted(cache.items()):
+            if rel == "__ver__" or not isinstance(info, dict):
+                continue
+            if prefix and not rel.startswith(prefix):
+                continue
+            for ln, lbl in info.get("s", []):
+                if matcher(lbl):
+                    hits.append((rel, ln, lbl))
+    else:
+        ignored = git_ignored(rroot)
+        for path in walk(search_root, 10**6, rroot, ignored):
+            ext = os.path.splitext(path)[1].lower()
+            if ext not in CODE_EXT + (".md",):
+                continue
+            try:
+                lines = open(path, encoding="utf-8-sig").readlines()
+            except (UnicodeDecodeError, OSError):
+                continue
+            rel = os.path.relpath(path, rroot).replace(os.sep, "/")
+            for ln, lbl in symbols(lines, ext):
+                if "NAV INDEX" not in lbl and matcher(lbl):
+                    hits.append((rel, ln, lbl))
+
+    if not hits:
+        return ""
+    out_lines = []
+    used = 0
+    shown = 0
+    for rel, ln, lbl in hits:
+        row = f"{rel}:L{ln}  {_redact_secrets(lbl)}"
+        b = len(row.encode("utf-8")) + 1
+        if used + b + 24 > max_bytes:
+            break
+        out_lines.append(row)
+        used += b
+        shown += 1
+    if shown == 0 and hits:
+        row = f"{hits[0][0]}:L{hits[0][1]}  {_redact_secrets(hits[0][2])}"
+        return row.encode("utf-8")[:max_bytes].decode("utf-8", "ignore")
+    rem = len(hits) - shown
+    if rem > 0:
+        out_lines.append(f"…[+{rem} more]")
+    return "\n".join(out_lines)
+
+
+def slice_symbols(target, sym_names, max_bytes=9000):
+    """Extract exact line ranges for requested symbol(s) in `target`, bounded at `max_bytes`."""
+    try:
+        with open(target, "r", encoding="utf-8-sig") as f:
+            lines = f.readlines()
+    except (UnicodeDecodeError, OSError) as e:
+        sys.exit(f"navindex: --slice cannot read {target}: {e}")
+    ext = os.path.splitext(target)[1].lower()
+    if ext not in CODE_EXT + (".md",):
+        sys.exit(f"navindex: --slice unsupported file type: {target}")
+    syms = [(ln, lbl) for ln, lbl in symbols(lines, ext) if "NAV INDEX" not in lbl]
+    ranges = []
+    for idx, (ln_no, lbl) in enumerate(syms):
+        end_ln = syms[idx + 1][0] - 1 if idx + 1 < len(syms) else len(lines)
+        ranges.append((ln_no, max(ln_no, end_ln), lbl))
+
+    selected = []
+    seen_rng = set()
+    for req in sym_names:
+        q = req.strip()
+        if not q:
+            continue
+        ql = q.lower()
+        q_bare = q.lstrip(".")
+        ql_bare = q_bare.lower()
+        exact = [r for r in ranges if r[2] == q or r[2].lstrip(".") == q_bare
+                 or r[2].split()[-1] == q or r[2].split(".")[-1] == q_bare]
+        if not exact:
+            exact = [r for r in ranges if r[2].lower() == ql or r[2].lstrip(".").lower() == ql_bare
+                     or r[2].split()[-1].lower() == ql or r[2].split(".")[-1].lower() == ql_bare]
+        if not exact:
+            exact = [r for r in ranges if ql in r[2].lower()]
+        for r in exact:
+            key = (r[0], r[1])
+            if key not in seen_rng:
+                seen_rng.add(key)
+                selected.append(r)
+
+    if not selected:
+        return ""
+
+    out = []
+    used = 0
+    note_reserve = 48
+    for s_ln, e_ln, lbl in selected:
+        hdr = f"=== {target}:L{s_ln}-L{e_ln}  {lbl} ===\n"
+        hb = len(hdr.encode("utf-8"))
+        if used + hb + note_reserve > max_bytes:
+            out.append(f"…[truncated at {max_bytes}B]\n")
+            break
+        out.append(hdr)
+        used += hb
+        truncated = False
+        for i in range(s_ln, e_ln + 1):
+            ln_txt = lines[i - 1]
+            if not ln_txt.endswith("\n"):
+                ln_txt += "\n"
+            lb = len(ln_txt.encode("utf-8"))
+            if used + lb + note_reserve > max_bytes:
+                out.append(f"…[truncated at {max_bytes}B; stopped at L{i - 1} of L{s_ln}-L{e_ln}]\n")
+                truncated = True
+                break
+            out.append(ln_txt)
+            used += lb
+        if truncated:
+            break
+    return "".join(out).rstrip("\n")
 
 
 # ---------------------------------------------------------------- entrypoint
@@ -998,8 +1368,12 @@ def main():
                     help="[folder] skip files with fewer than N lines entirely (default 0 = keep all)")
     ap.add_argument("--max-lines", type=int, default=MAX_LINES,
                     help="[folder] skip files with more than N lines (generated/huge; default 8000)")
+    ap.add_argument("--cap", type=int, default=HEAVY_BYTES,
+                    help="[folder] byte threshold for heft size tags in maps (default 30000; e.g. 10000)")
     ap.add_argument("--map-only", action="store_true", help="[folder] only (re)build __navi__.md, no headers")
     ap.add_argument("--no-map", action="store_true", help="[folder] only refresh headers, no __navi__.md")
+    ap.add_argument("--check", action="store_true",
+                    help="[read-only] check whether any header or __navi__.md would change; exit 1 if stale")
     ap.add_argument("--include-ignored", action="store_true",
                     help="[folder] also map gitignored paths (default: skip them, so a committed "
                          "map can't leak the contents of folders the repo keeps out)")
@@ -1010,8 +1384,12 @@ def main():
                          "(what the pre-commit hook passes)")
     ap.add_argument("--outline", action="store_true",
                     help="[read-only] print a compact in-memory line map of a file (or '-' for stdin) without modifying disk")
-    ap.add_argument("--max-bytes", type=int, default=1000,
-                    help="[--outline] max UTF-8 bytes of the printed map (default 1000)")
+    ap.add_argument("--find", metavar="PATTERN",
+                    help="[read-only] search indexed symbols across repo cache or live walk")
+    ap.add_argument("--slice", nargs="+", metavar="ARG",
+                    help="[read-only] extract symbol range(s): --slice <file> <sym1,sym2>")
+    ap.add_argument("--max-bytes", type=int, default=None,
+                    help="[--outline/--find/--slice] max UTF-8 bytes of output (defaults: 1000/4000/9000)")
     ap.add_argument("--max-entries", type=int, default=25,
                     help="[--outline] max entries in the printed map (default 25)")
     args = ap.parse_args()
@@ -1019,6 +1397,7 @@ def main():
     rroot = find_repo_root()
 
     if args.outline:
+        max_b = 1000 if args.max_bytes is None else args.max_bytes
         target = paths[0] if paths else "-"
         if target == "-":
             text = sys.stdin.buffer.read().decode("utf-8", "replace")
@@ -1029,7 +1408,33 @@ def main():
             hint = target
         else:
             sys.exit(f"navindex: --outline target not found: {target}")
-        res = outline(text, path_hint=hint, max_entries=args.max_entries, max_bytes=args.max_bytes)
+        res = outline(text, path_hint=hint, max_entries=args.max_entries, max_bytes=max_b)
+        if res:
+            sys.stdout.buffer.write((res + "\n").encode("utf-8"))
+        return
+
+    if args.find is not None:
+        max_b = 4000 if args.max_bytes is None else args.max_bytes
+        p = paths[0]
+        search_root = os.path.abspath(p) if os.path.isdir(p) else rroot
+        res = find_symbols(args.find, search_root, rroot, max_bytes=max_b)
+        if res:
+            sys.stdout.buffer.write((res + "\n").encode("utf-8"))
+        return
+
+    if args.slice:
+        max_b = 9000 if args.max_bytes is None else args.max_bytes
+        s_args = list(args.slice)
+        if len(s_args) >= 2 and os.path.isfile(s_args[0]):
+            target, raw_syms = s_args[0], s_args[1:]
+        elif paths and os.path.isfile(paths[0]):
+            target, raw_syms = paths[0], s_args
+        else:
+            sys.exit(f"navindex: --slice target not found: {s_args[0]}")
+        sym_names = [x.strip() for part in raw_syms for x in part.split(",") if x.strip()]
+        if not sym_names:
+            sys.exit("navindex: --slice requires at least one symbol name")
+        res = slice_symbols(target, sym_names, max_bytes=max_b)
         if res:
             sys.stdout.buffer.write((res + "\n").encode("utf-8"))
         return
@@ -1050,15 +1455,28 @@ def main():
 
     # FILE mode: header-refresh each path that is a file.
     any_file = False
+    stale = False
     for p in paths:
         if os.path.isfile(p):
             if args.auto and not _wants_header(p, args.threshold):
                 continue  # hook mode: small file without a header — leave it alone
-            build(p, explicit=not args.auto); any_file = True
+            any_file = True
+            if args.check:
+                try:
+                    orig = open(p, "r", encoding="utf-8-sig").readlines()
+                except (UnicodeDecodeError, OSError):
+                    continue
+                ok, out = build(p, list(orig), explicit=not args.auto, check=True)
+                if ok and out != orig:
+                    stale = True
+            else:
+                build(p, explicit=not args.auto)
         else:
             print(f"navindex: skip (not a file or folder): {p}", file=sys.stderr)
     if not any_file and not args.auto:  # --auto skipping everything is success, not an error
         sys.exit("navindex: nothing to do (no valid file or folder given)")
+    if args.check and stale:
+        sys.exit(1)
 
 if __name__ == "__main__":
     main()
