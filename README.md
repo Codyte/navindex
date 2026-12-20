@@ -76,6 +76,12 @@ Both arms navigated surgically (neither read the whole file), so these are conse
 Across every run, **no `file:line` citation we spot-checked was fabricated** — the indexes give the
 agent a factual anchor.
 
+**Production telemetry (837 real sessions across Claude Code & Antigravity, 36,679 requests):**
+across `655` `__navi__.md` maps and `1,770` headered files, agents made `640` `__navi__.md` reads,
+`196` surgical header probes, `2,422` post-index targeted line jumps, and received `334` automatic
+`[navindex map]` twin-hook injections — saving a conservative direct floor of **1,219.5 round-trips /
+161.0 M tokens** (est. **350–500 M tokens** including amortized multi-turn jumps).
+
 Full methodology, per-agent raw numbers, the exact reads each agent made, confounds, and everything
 we did *not* measure: [`BENCHMARK.md`](BENCHMARK.md).
 

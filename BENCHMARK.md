@@ -1,14 +1,15 @@
 <!-- ====================== BEGIN NAV INDEX ====================== -->
 <!-- NAV INDEX — auto-generated symbol map (refresh via the navindex skill: https://github.com/Codyte/navindex) -->
-<!--   L14     425B  navindex — benchmark -->
-<!--   L22     906B  TL;DR -->
-<!--   L32     896B  Quick navigation -->
-<!--   L49     1.9K  Setup & Measurements -->
-<!--   L86     3.6K  Test 1 — in-file header on a big file (the skill's home turf) -->
-<!--   L152    2.9K  Test 2 — folder map on a cross-file trace (model-dependent) -->
-<!--   L202    544B  Accuracy & hallucination -->
-<!--   L208    1.2K  Limitations (what this benchmark does *not* prove) -->
-<!--   L226    978B  Reproduce -->
+<!--   L15     425B  navindex — benchmark -->
+<!--   L23     906B  TL;DR -->
+<!--   L33     896B  Quick navigation -->
+<!--   L50     1.9K  Setup & Measurements -->
+<!--   L87     3.6K  Test 1 — in-file header on a big file (the skill's home turf) -->
+<!--   L153    2.9K  Test 2 — folder map on a cross-file trace (model-dependent) -->
+<!--   L203    544B  Accuracy & hallucination -->
+<!--   L209    1.2K  Limitations (what this benchmark does *not* prove) -->
+<!--   L227    2.3K  Production telemetry (837 real sessions) -->
+<!--   L268    978B  Reproduce -->
 <!-- ======================= END NAV INDEX ======================= -->
 
 # navindex — benchmark
@@ -220,6 +221,47 @@ Across all runs we spot-checked `file:line` citations against the source. **Ever
 ### Honest summary
 
 **The in-file header is a consistent, model-independent context saver on large files; the folder map helps cheaper models more than frontier ones; and the indexes never sent an agent to a made-up line.**
+
+---
+
+## Production telemetry (837 real sessions)
+
+Beyond the controlled single-shot tests above, we audited **837 production sessions** (`385`
+Antigravity + `452` Claude Code; `274` main + `563` subagents; `36,679` API requests; `5.874 B`
+tokens processed; `2026-08-31 .. 2026-12-20`) across repositories indexed with `655` `__navi__.md`
+folder maps and `1,770` `BEGIN NAV INDEX` in-file headers.
+
+### Observed usage
+
+| Signal | Antigravity | Claude Code | Total |
+|---|---:|---:|---:|
+| `__navi__.md` lookups (`read_file` + shell) | 164 | 476 | **640** |
+| Surgical in-file header probes (`L1..85` `NAV INDEX`) | 191 | 5 | **196** |
+| Tool results carrying `BEGIN NAV INDEX` headers | 2,738 | 668 | **3,406** |
+| Targeted `StartLine > 1` jumps after index/header read | 2,003 | 419 | **2,422** |
+| Automatic `[navindex map]` twin-hook injections (`onecall+navindex`) | 332 | 2 | **334** |
+| Direct `navindex.py` runs (refresh / `--outline` / `--slice`) | 90 | 442 | **532** |
+
+### Conservative direct savings
+
+Using the exact context window (`ctx_i`) at each navigation event and the Test 1 conservative floor
+(1.0–1.5 avoided discovery round-trips per map/header/hook injection + avoided whole-file bloat on
+header-only probes):
+
+| Host | Round-trips saved (direct) | Re-read tokens saved | Bloat avoided | **Total direct floor** | Wall-clock saved |
+|---|---:|---:|---:|---:|---:|
+| **Antigravity** | 726.5 | 88.2 M | 15.2 M | **103.4 M** | 2.8 h |
+| **Claude Code** | 493.0 | 57.2 M | 0.4 M | **57.6 M** | 1.2 h |
+| **Total (direct floor)** | **1,219.5** | **145.4 M** | **15.6 M** | **161.0 M** | **4.0 h** |
+
+- **Amortized impact (not included in the floor above):** the `2,422` post-index targeted line jumps
+  and `3,406` header-bearing file reads represent amortized reuse across multi-turn sessions (what
+  cold single-shot benchmarks cannot capture). Counting a conservative `0.5–1.0` avoided turn/read
+  on half of those jumps places real total savings around **350–500 M tokens (~10–15 h)**.
+- **Honest gap still on the table:** in Antigravity, the audit also flagged `600` missed `__navi__.md`
+  opportunities (touching a folder `3+` times without reading its existing map) and `241` blind
+  multi-slice walks (`3+` small slices of the same file) — roughly **150–250 M tokens** of additional
+  recoverable savings from stricter read-index-first discipline.
 
 ---
 
