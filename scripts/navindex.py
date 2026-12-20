@@ -33,87 +33,87 @@ files already carrying a header or at/above --threshold — what the pre-commit 
 #   L123    138B  HEADER_EXEMPT_DOCS
 #   L126     82B  per-file core
 #   L128    273B  comment_token
-#   L136     90B  header_exempt
-#   L139    409B  is_generated
-#   L145    102B  comment_line
-#   L148    501B  file_eol
-#   L160    160B  JS_KW
-#   L163    233B  _go_receiver_name
-#   L168     95B  CS_KW
-#   L169    544B  CS_MOD
-#   L175     90B  CS_TYPE
-#   L176     92B  CS_METHOD
-#   L177    100B  CS_PROP
-#   L178    766B  CS_CASE
-#   L187     49B  CS_CASE_VERB
-#   L188     63B  CS_SWITCH_ARM
-#   L191    904B  _peek_multiline_sig
-#   L216    191B  _TS_ML_METHOD
-#   L220    141B  _CS_ML_METHOD
-#   L225    469B  _has_conflict_markers
-#   L240     10K  symbols
-#   L408    1.4K  docstring_end
-#   L441    1.3K  strip_old
-#   L468    489B  strip_headers
-#   L480    434B  nav_header_range
-#   L491    204B  _size
-#   L496    389B  heft
-#   L503    3.6K  build
-#   L569     82B  folder driver
-#   L571    154B  CODE_EXT
-#   L573    362B  SKIP_DIRS
-#   L577     94B  CACHE_VER
-#   L578     98B  HASHFILE
-#   L579     67B  MAX_LINES
-#   L580    144B  DOC_EXT
-#   L582     25B  MAP_NAME
-#   L583     37B  CACHE_NAME
-#   L585    158B  _is_vendor
-#   L589    495B  find_repo_root
-#   L602    2.0K  doc_symbols
-#   L649    492B  body_hash
-#   L660    1.1K  git_ignored
-#   L680   1017B  scoped_dirs
-#   L702    1.0K  walk
-#   L722    6.8K  run_folder
-#   L859    377B  _is_generated_map
-#   L869    818B  cleanup_stale_maps
-#   L887    479B  _is_detailed
-#   L894    1.9K  write_map
-#   L926     64B  _STAMP
-#   L928    566B  _write_if_changed
-#   L942    1.6K  write_tree
-#   L968     84B  pre-commit hook
-#   L970     42B  HOOK_MARK
-#   L972    780B  _wants_header
-#   L986    3.7K  install_hook
-#   L1051    86B  in-memory outline
-#   L1053    51B  _DIFF_RE
-#   L1054    68B  _GREP_RE
-#   L1055    60B  _JSON_KEY_RE
-#   L1056    62B  _JSON_ARR_OBJ_RE
-#   L1057   115B  _JSON_ITEM_FIELD_RE
-#   L1058    68B  _GIT_COMMIT_RE
-#   L1059    61B  _GIT_ONELINE_RE
-#   L1060   159B  _BUILD_ERR_RE
-#   L1064   167B  _BUILD_SUM_RE
-#   L1068   154B  _TEST_FAIL_RE
-#   L1071   264B  _TEST_SUM_RE
-#   L1075    74B  _SEC_RE
-#   L1076    75B  _ERR_RE
-#   L1077   319B  _SECRET_RES
-#   L1085   100B  _redact_secrets
-#   L1091   417B  _looks_like_json
-#   L1104   522B  _json_item_label
-#   L1118   2.3K  _guess_kind
-#   L1168    10K  outline
-#   L1414   1.4K  _iter_indexed_symbols
-#   L1450   1.1K  find_symbols
-#   L1483   957B  _match_symbol_ranges
-#   L1508   1.8K  slice_symbols
-#   L1557   4.0K  context_symbol
-#   L1664    79B  entrypoint
-#   L1666   7.0K  main
+#   L136    117B  header_exempt
+#   L140    409B  is_generated
+#   L146    102B  comment_line
+#   L149    501B  file_eol
+#   L161    160B  JS_KW
+#   L164    233B  _go_receiver_name
+#   L169     95B  CS_KW
+#   L170    544B  CS_MOD
+#   L176     90B  CS_TYPE
+#   L177     92B  CS_METHOD
+#   L178    100B  CS_PROP
+#   L179    766B  CS_CASE
+#   L188     49B  CS_CASE_VERB
+#   L189     63B  CS_SWITCH_ARM
+#   L192    904B  _peek_multiline_sig
+#   L217    191B  _TS_ML_METHOD
+#   L221    141B  _CS_ML_METHOD
+#   L226    469B  _has_conflict_markers
+#   L241     10K  symbols
+#   L409    1.4K  docstring_end
+#   L442    1.3K  strip_old
+#   L469    489B  strip_headers
+#   L481    434B  nav_header_range
+#   L492    204B  _size
+#   L497    389B  heft
+#   L504    3.6K  build
+#   L570     82B  folder driver
+#   L572    154B  CODE_EXT
+#   L574    362B  SKIP_DIRS
+#   L578     94B  CACHE_VER
+#   L579     98B  HASHFILE
+#   L580     67B  MAX_LINES
+#   L581    144B  DOC_EXT
+#   L583     25B  MAP_NAME
+#   L584     37B  CACHE_NAME
+#   L586    158B  _is_vendor
+#   L590    495B  find_repo_root
+#   L603    2.0K  doc_symbols
+#   L650    492B  body_hash
+#   L661    1.1K  git_ignored
+#   L681   1017B  scoped_dirs
+#   L703    1.0K  walk
+#   L723    6.8K  run_folder
+#   L860    377B  _is_generated_map
+#   L870    818B  cleanup_stale_maps
+#   L888    479B  _is_detailed
+#   L895    2.0K  write_map
+#   L929     64B  _STAMP
+#   L931    672B  _write_if_changed
+#   L947    1.6K  write_tree
+#   L973     84B  pre-commit hook
+#   L975     42B  HOOK_MARK
+#   L977    780B  _wants_header
+#   L991    3.7K  install_hook
+#   L1056    86B  in-memory outline
+#   L1058    51B  _DIFF_RE
+#   L1059    68B  _GREP_RE
+#   L1060    60B  _JSON_KEY_RE
+#   L1061    62B  _JSON_ARR_OBJ_RE
+#   L1062   115B  _JSON_ITEM_FIELD_RE
+#   L1063    68B  _GIT_COMMIT_RE
+#   L1064    61B  _GIT_ONELINE_RE
+#   L1065   159B  _BUILD_ERR_RE
+#   L1069   167B  _BUILD_SUM_RE
+#   L1073   154B  _TEST_FAIL_RE
+#   L1076   264B  _TEST_SUM_RE
+#   L1080    74B  _SEC_RE
+#   L1081    75B  _ERR_RE
+#   L1082   319B  _SECRET_RES
+#   L1090   100B  _redact_secrets
+#   L1096   417B  _looks_like_json
+#   L1109   522B  _json_item_label
+#   L1123   2.3K  _guess_kind
+#   L1173    10K  outline
+#   L1419   1.4K  _iter_indexed_symbols
+#   L1455   1.1K  find_symbols
+#   L1488   957B  _match_symbol_ranges
+#   L1513   1.8K  slice_symbols
+#   L1562   4.0K  context_symbol
+#   L1669    79B  entrypoint
+#   L1671   7.0K  main
 # ======================= END NAV INDEX =======================
 
 import argparse, hashlib, json, os, re, subprocess, sys, datetime
@@ -134,7 +134,8 @@ def comment_token(path):
     return "//" if ext in (".js", ".mjs", ".cjs", ".jsx", ".ts", ".tsx", ".go", ".cs", ".rs", ".st", ".scl") else "#"
 
 def header_exempt(path):
-    return os.path.basename(path).lower() in HEADER_EXEMPT_DOCS
+    b = os.path.basename(path).lower()
+    return b in HEADER_EXEMPT_DOCS or b == MAP_NAME
 
 def is_generated(lines, path):
     """Generator output: `@generated` or both "generated" and "do not edit" in the first 5 lines.
@@ -258,7 +259,7 @@ def symbols(lines, ext, md_depth=2):
                 out.append((i, "class " + m.group(1))); in_class, m_indent = True, None; continue
             if s and not s[0].isspace() and not s.startswith("//"):
                 in_class, m_indent = False, None  # any other column-0 code ends the class body
-            m = (re.match(r"^export default function (\w+)", s) or re.match(r"^export (?:async )?function (\w+)", s)
+            m = (re.match(r"^export default (?:async )?function (\w+)", s) or re.match(r"^export (?:async )?function (\w+)", s)
                  or re.match(r"^export const (\w+)", s) or re.match(r"^(?:async )?function (\w+)", s)
                  or re.match(r"^const (\w+) = ", s)
                  or re.match(r"^(?:export )?(?:declare )?(?:interface|enum) (\w+)", s)
@@ -670,7 +671,7 @@ def git_ignored(rroot):
     try:
         r = subprocess.run(["git", "-c", "core.quotePath=false", "-C", rroot, "ls-files",
                             "--others", "--ignored", "--exclude-standard", "--directory"],
-                           capture_output=True, text=True)
+                           capture_output=True, text=True, encoding="utf-8", errors="replace")
     except OSError:
         return set()
     if r.returncode != 0:
@@ -839,7 +840,7 @@ def run_folder(root, rroot, args):
     removed = 0
     map_stats = {"changed": 0}
     if not args.no_map:
-        detailed = write_map(root, rroot, args, entries, check=check, stats=map_stats)
+        detailed = write_map(root, rroot, args, entries, check=check, stats=map_stats, skip_root=is_global)
         if is_global:
             # overwrite the root map with the global TREE (every folder -> filenames, no symbols)
             # so one read of the root gives the whole layout + which folder map to open next.
@@ -891,7 +892,7 @@ def _is_detailed(items, args):
     near-empty map per leaf just multiplies files without adding navigation value."""
     return any(syms or n >= args.threshold for _, n, syms, _ in items)
 
-def write_map(root, rroot, args, entries, check=False, stats=None):
+def write_map(root, rroot, args, entries, check=False, stats=None, skip_root=False):
     """Write a __navi__.md only in directories that are 'detailed' (see _is_detailed): lists code
     symbols and only the in-file NAV range for Markdown, plus a breadcrumb to the root tree.
     Returns the set of POSIX-relative dirs that got a map (so the tree can mark them)."""
@@ -905,6 +906,8 @@ def write_map(root, rroot, args, entries, check=False, stats=None):
         if not _is_detailed(items, args):
             continue  # trivial folder → no map; its files are listed in the root tree
         rel_dir = os.path.relpath(d, rroot).replace(os.sep, "/") or "."
+        if skip_root and rel_dir == ".":
+            continue  # root __navi__.md is owned by write_tree on global runs
         detailed.add(rel_dir)
         depth = 0 if rel_dir == "." else rel_dir.count("/") + 1
         up = ("../" * depth + MAP_NAME) if depth else None  # path back to the repo-root tree
@@ -936,7 +939,9 @@ def _write_if_changed(path, out, check=False):
     if old is not None and _STAMP.sub("", old) == _STAMP.sub("", text):
         return False
     if not check:
-        open(path, "w", encoding="utf-8").write(text)
+        eol = file_eol(path) if os.path.exists(path) else "\n"
+        with open(path, "w", encoding="utf-8", newline=eol) as f:
+            f.writelines(text)
     return True
 
 def write_tree(rroot, args, entries, detailed, check=False):
@@ -992,7 +997,7 @@ def install_hook(rroot):
     hooks = ""
     try:
         r = subprocess.run(["git", "rev-parse", "--git-path", "hooks"],
-                           capture_output=True, text=True, cwd=rroot)
+                           capture_output=True, text=True, encoding="utf-8", errors="replace", cwd=rroot)
         if r.returncode == 0:
             hooks = os.path.join(rroot, r.stdout.strip())  # join keeps an absolute path as-is
     except OSError:

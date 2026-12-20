@@ -7,9 +7,9 @@
 #   L161    1.0K  check_small_headered_refresh
 #   L184    1.1K  check_partial_commit_resync
 #   L199    6.2K  check_outline
-#   L334    3.4K  check_wave2_cli
-#   L395    7.1K  check_wave3
-#   L524     10K  main
+#   L334    3.5K  check_wave2_cli
+#   L396    7.1K  check_wave3
+#   L525     10K  main
 # ======================= END NAV INDEX =======================
 
 import json, os, shutil, subprocess, sys, tempfile, time
@@ -359,7 +359,8 @@ def check_wave2_cli():
                                  cwd=d, capture_output=True, text=True, check=True)
         assert "src/mod.py:L" in rf_live.stdout and "helper_42" in rf_live.stdout, rf_live.stdout
 
-        # Full run -> --check exits 0
+        # Full run (with root code file too) -> --check exits 0
+        open(os.path.join(d, "root_app.py"), "w", newline="\n").write("def root_fn():\n    return 1\n")
         subprocess.run([sys.executable, nv.__file__, "--cap", "10000"], cwd=d, check=True, capture_output=True)
         r2 = subprocess.run([sys.executable, nv.__file__, "--check"], cwd=d, capture_output=True, text=True)
         assert r2.returncode == 0, r2.stdout + r2.stderr
@@ -545,7 +546,7 @@ def main():
         (1, "Audit map"), (3, "Findings"), (8, "Actions"), (9, "C#")]
     assert nv.doc_symbols(MD.splitlines(keepends=True), ".json") == []
     assert nv.comment_token("notes.md") == "<!--"
-    for name in ("README.md", "CONTRIBUTING.md", "LICENSE", "LICENSE.md", "SECURITY.md"):
+    for name in ("README.md", "CONTRIBUTING.md", "LICENSE", "LICENSE.md", "SECURITY.md", nv.MAP_NAME):
         assert nv.header_exempt(name), name
 
     with tempfile.TemporaryDirectory() as d:
@@ -709,6 +710,11 @@ def main():
         nv.build(p, explicit=True)
         assert open(p).read() == "x\n"
     assert nv.comment_token("a.mjs") == nv.comment_token("a.cjs") == "//"
+    assert labels("export default async function serve() {}\n", ".mjs") == ["serve"]
+    with tempfile.TemporaryDirectory() as d:
+        mp = os.path.join(d, nv.MAP_NAME)
+        assert nv._write_if_changed(mp, ["# __navi__ · `./`", "<!-- navindex · 2026-12-20 · x -->", "", "- **a.mjs** (1 ln)"])
+        assert b"\r\n" not in open(mp, "rb").read(), "new __navi__.md should be LF"
 
     check_folder_scope()
     check_small_headered_refresh()
