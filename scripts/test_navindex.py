@@ -1,21 +1,22 @@
 """Self-check for navindex.py — run: python scripts/test_navindex.py (exit 0 = ok)."""
 # ====================== BEGIN NAV INDEX ======================
 # NAV INDEX — auto-generated symbol map (refresh via the navindex skill: https://github.com/Codyte/navindex)
-#   L26     2.3K  HERE
-#   L118    103B  labels
-#   L121    2.5K  check_folder_scope
-#   L167    1.0K  check_small_headered_refresh
-#   L190    1.1K  check_partial_commit_resync
-#   L205    6.2K  check_outline
-#   L340    3.5K  check_wave2_cli
-#   L402    7.1K  check_wave3
-#   L531     75B  _read_bytes
-#   L536     91B  _read_text
-#   L541    4.7K  test_autosynced_skip
-#   L629    3.6K  test_line_endings_preserved
-#   L700     10K  _run_core
-#   L903     35B  test_core
-#   L907    212B  main
+#   L27     2.3K  HERE
+#   L119    103B  labels
+#   L122    2.5K  check_folder_scope
+#   L168    1.0K  check_small_headered_refresh
+#   L191    1.1K  check_partial_commit_resync
+#   L206    6.2K  check_outline
+#   L341    3.5K  check_wave2_cli
+#   L403    7.1K  check_wave3
+#   L532     75B  _read_bytes
+#   L537     91B  _read_text
+#   L542    4.7K  test_autosynced_skip
+#   L630    3.6K  test_line_endings_preserved
+#   L701     10K  _run_core
+#   L904     35B  test_core
+#   L908    566B  test_repo_root_auto_resolution
+#   L921    249B  main
 # ======================= END NAV INDEX =======================
 
 import json, os, shutil, subprocess, sys, tempfile, time
@@ -904,10 +905,24 @@ def test_core():
     _run_core()
 
 
+def test_repo_root_auto_resolution():
+    with tempfile.TemporaryDirectory() as d:
+        git_dir = os.path.join(d, "subrepo", ".git")
+        os.makedirs(git_dir)
+        sub_src = os.path.join(d, "subrepo", "src")
+        os.makedirs(sub_src)
+        target_file = os.path.join(sub_src, "main.py")
+        open(target_file, "w").write("def foo():\n    pass\n" * 50)
+        
+        # Call find_repo_root with target path from parent CWD
+        r = nv.find_repo_root(target_file)
+        assert os.path.abspath(r) == os.path.abspath(os.path.join(d, "subrepo"))
+
 def main():
     dt_ms = _run_core()
     test_autosynced_skip()
     test_line_endings_preserved()
+    test_repo_root_auto_resolution()
     print(f"test_navindex: all checks passed (5k outline: {dt_ms:.1f} ms)")
 
 if __name__ == "__main__":

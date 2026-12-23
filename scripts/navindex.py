@@ -114,7 +114,7 @@ files already carrying a header or at/above --threshold — what the pre-commit 
 #   L1543   1.8K  slice_symbols
 #   L1592   4.0K  context_symbol
 #   L1699    79B  entrypoint
-#   L1701   7.4K  main
+#   L1701   7.6K  main
 # ======================= END NAV INDEX =======================
 
 import argparse, hashlib, json, os, re, subprocess, sys, datetime
@@ -1742,7 +1742,12 @@ def main():
                     help="[--outline] max entries in the printed map (default 25)")
     args = ap.parse_args()
     paths = args.paths or ["."]
-    rroot = find_repo_root()
+    # Auto-resolve repo root from the first target path if given, falling back to CWD
+    target_for_root = paths[0] if paths else "."
+    if os.path.isfile(target_for_root) or os.path.isdir(target_for_root):
+        rroot = find_repo_root(target_for_root)
+    else:
+        rroot = find_repo_root()
 
     if args.outline:
         max_b = 1000 if args.max_bytes is None else args.max_bytes
