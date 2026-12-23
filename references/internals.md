@@ -6,8 +6,8 @@
 <!--   L97     1.3K  Where the header is inserted -->
 <!--   L116    638B  Pre-commit hook (`--install-hook`) -->
 <!--   L126    498B  Folder map (`__navi__.md`) format -->
-<!--   L134    1.1K  Skip rules -->
-<!--   L150    711B  Cache -->
+<!--   L134    1.3K  Skip rules -->
+<!--   L153    711B  Cache -->
 <!-- ======================= END NAV INDEX ======================= -->
 
 # navindex internals
@@ -109,9 +109,9 @@ entry (or EOF), so a class entry covers only the lines before its first member.
 with any line over 1 000 chars gets its size plus ` wide`. Everything else stays untagged, so the
 map grows only where a whole read or an uncut grep would overflow the tool cap.
 
-**Line endings are preserved**: the rewrite detects the file's first line break (CRLF vs LF) and
-writes the whole file back with that EOL, so a header refresh on Windows never CRLF-ifies an LF
-repo (which would turn a 30-line header diff into a whole-file diff).
+**Line endings are preserved**: the rewrite detects the file's dominant line break (CRLF vs LF,
+tie-breaking on the first break) and writes the whole file back with that EOL, so a header refresh
+on Windows never CRLF-ifies an LF repo or LF-ifies a CRLF file.
 
 ## Pre-commit hook (`--install-hook`)
 
@@ -140,6 +140,9 @@ file.
 - **Generated files** (`@generated`, or `generated` + `do not edit` in the first 5 lines) get no in-file
   header from folder or `--auto` runs, and a stale one is removed; they stay in the map. Explicit file
   mode (`navindex.py <path>`) still writes the header.
+- **`AUTO-SYNCED` files** (`AUTO-SYNCED` case-insensitive in the first 15 lines) are skipped for
+  header insert/update/strip by default across folder, file, `--auto`, and `--check` runs so
+  synced files never drift; they remain in `__navi__.md`. Pass `--include-autosynced` to opt in.
 - **Files never indexed**: the generated `__navi__.md` itself; vendored/minified bundles
   (`*.min.js`, `*.bundle.js`, `*.module.js`, `three.js`, `chart.js`); anything longer than
   `--max-lines` (default 8000) or shorter than `--min-lines` (default 0, i.e. off).

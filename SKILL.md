@@ -20,9 +20,9 @@ description: >-
 <!--   L55     2.2K  Why this exists -->
 <!--   L85     1.3K  When to READ an index (do this first) -->
 <!--   L104    1.2K  When to GENERATE / REFRESH -->
-<!--   L127    4.3K  How to run -->
-<!--   L189    419B  Proof / sanity check -->
-<!--   L197    829B  Housekeeping -->
+<!--   L127    4.4K  How to run -->
+<!--   L190    419B  Proof / sanity check -->
+<!--   L198    969B  Housekeeping -->
 <!-- ======================= END NAV INDEX ======================= -->
 
 # navindex — navigation indexes for large codebases
@@ -166,6 +166,7 @@ Flags (folder mode only unless noted):
 | `--max-entries N` | 25 | `[--outline]` max entries in the printed map |
 | `--md-depth N` | 2 | `[file/folder]` Markdown depth: `2` (adaptive `###` on >6 KB sections) or `3` (all `###`) |
 | `--check` | off | **[read-only]** scan without writing; exit 1 if any header or `__navi__.md` would change |
+| `--include-autosynced` | off | also update/insert headers in `AUTO-SYNCED` files (default: skip them) |
 | `--cap N` | 30000 | byte threshold for heft size tags in maps (e.g. `10000` for Antigravity) |
 | `--depth N` | 6 | how many subfolder levels to recurse (0 = root only). **Ignored on a repo-root run** — the global tree is always built full-depth so deep trees aren't silently truncated |
 | `--threshold N` | 300 | minimum line count for a file to get a new in-file header; an existing header is always refreshed |
@@ -202,8 +203,10 @@ only comments.
 - The driver never indexes: `node_modules`, `.git`, build/dist output, virtualenvs,
   `cache`/`.cache` and other caches, `migrations`/`alembic`, `vendor`, `volumes`, dotfolders,
   dotfiles, content-addressed cache blobs (sha-named files like `<hex>.json`), generated/minified
-  bundles (`*.min.js`, `*.bundle.js`, `*.module.js`), `.env` files, or files over 8000 lines. If a
-  symbol you expect is missing, see `references/internals.md` for the exact extraction rules.
+  bundles (`*.min.js`, `*.bundle.js`, `*.module.js`), `.env` files, or files over 8000 lines. Files
+  carrying `AUTO-SYNCED` in their first 15 lines are skipped for header updates by default (pass
+  `--include-autosynced` to opt in). If a symbol you expect is missing, see
+  `references/internals.md` for the exact extraction rules.
 
 For the precise symbol-extraction rules per language, the skip list rationale, and how the cache
 hash is computed, read `references/internals.md`.

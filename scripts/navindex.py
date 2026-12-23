@@ -28,92 +28,93 @@ files already carrying a header or at/above --threshold — what the pre-commit 
 """
 # ====================== BEGIN NAV INDEX ======================
 # NAV INDEX — auto-generated symbol map (refresh via the navindex skill: https://github.com/Codyte/navindex)
-#   L121     44B  REPO
-#   L122     90B  TOP
-#   L123    138B  HEADER_EXEMPT_DOCS
-#   L126     82B  per-file core
-#   L128    273B  comment_token
-#   L136    117B  header_exempt
-#   L140    409B  is_generated
-#   L146    102B  comment_line
-#   L149    501B  file_eol
-#   L161    160B  JS_KW
-#   L164    233B  _go_receiver_name
-#   L169     95B  CS_KW
-#   L170    544B  CS_MOD
-#   L176     90B  CS_TYPE
-#   L177     92B  CS_METHOD
-#   L178    100B  CS_PROP
-#   L179    766B  CS_CASE
-#   L188     49B  CS_CASE_VERB
-#   L189     63B  CS_SWITCH_ARM
-#   L192    904B  _peek_multiline_sig
-#   L217    191B  _TS_ML_METHOD
-#   L221    141B  _CS_ML_METHOD
-#   L226    469B  _has_conflict_markers
-#   L241     10K  symbols
-#   L409    1.4K  docstring_end
-#   L442    1.3K  strip_old
-#   L469    489B  strip_headers
-#   L481    434B  nav_header_range
-#   L492    204B  _size
-#   L497    389B  heft
-#   L504    3.6K  build
-#   L570     82B  folder driver
-#   L572    154B  CODE_EXT
-#   L574    362B  SKIP_DIRS
-#   L578     94B  CACHE_VER
-#   L579     98B  HASHFILE
-#   L580     67B  MAX_LINES
-#   L581    144B  DOC_EXT
-#   L583     25B  MAP_NAME
-#   L584     37B  CACHE_NAME
-#   L586    158B  _is_vendor
-#   L590    495B  find_repo_root
-#   L603    2.0K  doc_symbols
-#   L650    492B  body_hash
-#   L661    1.1K  git_ignored
-#   L681   1017B  scoped_dirs
-#   L703    1.0K  walk
-#   L723    6.8K  run_folder
-#   L860    377B  _is_generated_map
-#   L870    818B  cleanup_stale_maps
-#   L888    479B  _is_detailed
-#   L895    2.0K  write_map
-#   L929     64B  _STAMP
-#   L931    672B  _write_if_changed
-#   L947    1.6K  write_tree
-#   L973     84B  pre-commit hook
-#   L975     42B  HOOK_MARK
-#   L977    780B  _wants_header
-#   L991    3.7K  install_hook
-#   L1056    86B  in-memory outline
-#   L1058    51B  _DIFF_RE
-#   L1059    68B  _GREP_RE
-#   L1060    60B  _JSON_KEY_RE
-#   L1061    62B  _JSON_ARR_OBJ_RE
-#   L1062   115B  _JSON_ITEM_FIELD_RE
-#   L1063    68B  _GIT_COMMIT_RE
-#   L1064    61B  _GIT_ONELINE_RE
-#   L1065   159B  _BUILD_ERR_RE
-#   L1069   167B  _BUILD_SUM_RE
-#   L1073   154B  _TEST_FAIL_RE
-#   L1076   264B  _TEST_SUM_RE
-#   L1080    74B  _SEC_RE
-#   L1081    75B  _ERR_RE
-#   L1082   319B  _SECRET_RES
-#   L1090   100B  _redact_secrets
-#   L1096   417B  _looks_like_json
-#   L1109   522B  _json_item_label
-#   L1123   2.3K  _guess_kind
-#   L1173    10K  outline
-#   L1419   1.4K  _iter_indexed_symbols
-#   L1455   1.1K  find_symbols
-#   L1488   957B  _match_symbol_ranges
-#   L1513   1.8K  slice_symbols
-#   L1562   4.0K  context_symbol
-#   L1669    79B  entrypoint
-#   L1671   7.0K  main
+#   L122     44B  REPO
+#   L123     90B  TOP
+#   L124    138B  HEADER_EXEMPT_DOCS
+#   L127     82B  per-file core
+#   L129    273B  comment_token
+#   L137    117B  header_exempt
+#   L141    409B  is_generated
+#   L147    438B  is_auto_synced
+#   L156    102B  comment_line
+#   L159    652B  file_eol
+#   L175    160B  JS_KW
+#   L178    233B  _go_receiver_name
+#   L183     95B  CS_KW
+#   L184    544B  CS_MOD
+#   L190     90B  CS_TYPE
+#   L191     92B  CS_METHOD
+#   L192    100B  CS_PROP
+#   L193    766B  CS_CASE
+#   L202     49B  CS_CASE_VERB
+#   L203     63B  CS_SWITCH_ARM
+#   L206    904B  _peek_multiline_sig
+#   L231    191B  _TS_ML_METHOD
+#   L235    141B  _CS_ML_METHOD
+#   L240    469B  _has_conflict_markers
+#   L255     10K  symbols
+#   L423    1.4K  docstring_end
+#   L456    1.3K  strip_old
+#   L483    489B  strip_headers
+#   L495    434B  nav_header_range
+#   L506    204B  _size
+#   L511    389B  heft
+#   L518    3.8K  build
+#   L590     82B  folder driver
+#   L592    154B  CODE_EXT
+#   L594    362B  SKIP_DIRS
+#   L598     94B  CACHE_VER
+#   L599     98B  HASHFILE
+#   L600     67B  MAX_LINES
+#   L601    144B  DOC_EXT
+#   L603     25B  MAP_NAME
+#   L604     37B  CACHE_NAME
+#   L606    158B  _is_vendor
+#   L610    495B  find_repo_root
+#   L623    2.0K  doc_symbols
+#   L670    492B  body_hash
+#   L681    1.1K  git_ignored
+#   L701   1017B  scoped_dirs
+#   L723    1.0K  walk
+#   L743    7.4K  run_folder
+#   L888    377B  _is_generated_map
+#   L898    818B  cleanup_stale_maps
+#   L916    479B  _is_detailed
+#   L923    2.0K  write_map
+#   L957     64B  _STAMP
+#   L959    672B  _write_if_changed
+#   L975    1.6K  write_tree
+#   L1001    84B  pre-commit hook
+#   L1003    42B  HOOK_MARK
+#   L1005   896B  _wants_header
+#   L1021   3.7K  install_hook
+#   L1086    86B  in-memory outline
+#   L1088    51B  _DIFF_RE
+#   L1089    68B  _GREP_RE
+#   L1090    60B  _JSON_KEY_RE
+#   L1091    62B  _JSON_ARR_OBJ_RE
+#   L1092   115B  _JSON_ITEM_FIELD_RE
+#   L1093    68B  _GIT_COMMIT_RE
+#   L1094    61B  _GIT_ONELINE_RE
+#   L1095   159B  _BUILD_ERR_RE
+#   L1099   167B  _BUILD_SUM_RE
+#   L1103   154B  _TEST_FAIL_RE
+#   L1106   264B  _TEST_SUM_RE
+#   L1110    74B  _SEC_RE
+#   L1111    75B  _ERR_RE
+#   L1112   319B  _SECRET_RES
+#   L1120   100B  _redact_secrets
+#   L1126   417B  _looks_like_json
+#   L1139   522B  _json_item_label
+#   L1153   2.3K  _guess_kind
+#   L1203    10K  outline
+#   L1449   1.4K  _iter_indexed_symbols
+#   L1485   1.1K  find_symbols
+#   L1518   957B  _match_symbol_ranges
+#   L1543   1.8K  slice_symbols
+#   L1592   4.0K  context_symbol
+#   L1699    79B  entrypoint
+#   L1701   7.4K  main
 # ======================= END NAV INDEX =======================
 
 import argparse, hashlib, json, os, re, subprocess, sys, datetime
@@ -143,18 +144,31 @@ def is_generated(lines, path):
     head = " ".join(strip_headers(lines, path)[:5]).lower()  # a NAV header would push the marker down
     return "@generated" in head or ("generated" in head and "do not edit" in head)
 
+def is_auto_synced(lines, path=None):
+    """True if 'AUTO-SYNCED' (case-insensitive) appears in the first 15 lines (raw or after
+    stripping any existing NAV INDEX header). Synced files are left untouched by default."""
+    if any("auto-synced" in ln.lower() for ln in lines[:15]):
+        return True
+    if path is not None:
+        return any("auto-synced" in ln.lower() for ln in strip_headers(lines, path)[:15])
+    return False
+
 def comment_line(tok, body):
     return f"<!-- {body} -->\n" if tok == "<!--" else f"{tok} {body}\n"
 
 def file_eol(path):
-    """'\\r\\n' if the file's first line break is CRLF, else '\\n'. Rewrites must keep the
-    original EOL: open(..., 'w') without newline= translates \\n -> os.linesep, which would
-    CRLF-ify an LF repo on Windows and turn a header refresh into a whole-file diff."""
+    """'\\r\\n' if the file's dominant (or tied-first) line break is CRLF, else '\\n'. Rewrites
+    must keep the original EOL: open(..., 'w') without newline= translates \\n -> os.linesep,
+    which would CRLF-ify an LF repo on Windows and turn a header refresh into a whole-file diff."""
     try:
         with open(path, "rb") as f:
-            chunk = f.read(8192)
+            chunk = f.read(65536)
     except OSError:
         return "\n"
+    crlf = chunk.count(b"\r\n")
+    lf = chunk.count(b"\n") - crlf
+    if crlf != lf:
+        return "\r\n" if crlf > lf else "\n"
     j = chunk.find(b"\n")
     return "\r\n" if j > 0 and chunk[j - 1:j] == b"\r" else "\n"
 
@@ -501,7 +515,7 @@ def heft(lines, cap=HEAVY_BYTES):
     wide = any(len(l) > WIDE_CHARS for l in lines)
     return (_size(b) if b > cap or wide else "") + (" wide" if wide else "")
 
-def build(path, lines=None, explicit=False, check=False, md_depth=2):
+def build(path, lines=None, explicit=False, check=False, md_depth=2, include_autosynced=False):
     """Insert/refresh the NAV INDEX header on a single file. Idempotent.
 
     `lines` may be passed (raw readlines, header still present) to avoid re-reading
@@ -522,6 +536,8 @@ def build(path, lines=None, explicit=False, check=False, md_depth=2):
         except (UnicodeDecodeError, OSError) as e:
             print(f"navindex: skip (not utf-8) {os.path.basename(path)}: {e}", file=sys.stderr)
             return (False, [])
+    else:
+        lines = [ln.replace("\r\n", "\n") for ln in lines]
     try:
         with open(path, "rb") as f:
             had_bom = f.read(3) == b"\xef\xbb\xbf"
@@ -533,6 +549,10 @@ def build(path, lines=None, explicit=False, check=False, md_depth=2):
         print(f"navindex: skip (merge conflict markers): {os.path.basename(path)}", file=sys.stderr)
         return (False, [])
     orig = list(lines)
+    if not include_autosynced and is_auto_synced(lines, path):
+        if not check:
+            print(f"navindex: {os.path.basename(path)} (auto-synced skipped)")
+        return (True, orig)
     gen = not explicit and is_generated(lines, path)  # explicit = named by path in file mode (not --auto)
     if gen or header_exempt(path):
         out = strip_headers(lines, path)
@@ -724,6 +744,7 @@ def run_folder(root, rroot, args):
     check = bool(getattr(args, "check", False))
     cap = getattr(args, "cap", HEAVY_BYTES)
     md_depth = getattr(args, "md_depth", 2)
+    include_autosynced = bool(getattr(args, "include_autosynced", False))
     cache_path = os.path.join(rroot, CACHE_NAME)
     cache = {}
     if os.path.exists(cache_path):
@@ -738,7 +759,7 @@ def run_folder(root, rroot, args):
     eff_depth = 10**6 if is_global else args.depth
     ignored = set() if args.include_ignored else git_ignored(rroot)
     files = list(walk(root, eff_depth, rroot, ignored))
-    refreshed = skipped = 0
+    refreshed = skipped = auto_skipped = 0
     seen = set()  # code rels processed this run — used to prune dead cache entries below
     entries = []  # (relpath, n_lines, [(line, label), ...], compact map note)
 
@@ -774,6 +795,7 @@ def run_folder(root, rroot, args):
             print(f"navindex: skip (merge conflict markers) {rel}", file=sys.stderr)
             continue
 
+        auto_synced = (not include_autosynced) and is_auto_synced(raw, path)
         if is_indexed:
             seen.add(rel)
             h = body_hash(path, raw)
@@ -781,8 +803,10 @@ def run_folder(root, rroot, args):
             hit = (not check) and isinstance(cached, dict) and cached.get("h") == h  # dict = new schema; str = stale
             gen = is_generated(raw, path)  # generated: no header, and a stale one is removed
             has_header = nav_header_range(raw, comment_token(path)) != "NAV missing"
-            need_header = (not args.map_only) and (is_markdown or n_lines >= args.threshold or has_header) and not gen
-            strip_only = gen and has_header and not args.map_only
+            if auto_synced and not args.map_only:
+                auto_skipped += 1
+            need_header = (not args.map_only) and (is_markdown or n_lines >= args.threshold or has_header) and not gen and not auto_synced
+            strip_only = gen and has_header and not args.map_only and not auto_synced
 
             if hit and (not need_header or has_header) and not strip_only:
                 syms = [tuple(x) for x in cached.get("s", [])]
@@ -790,7 +814,8 @@ def run_folder(root, rroot, args):
                     skipped += 1
             else:
                 if need_header or strip_only:
-                    ok, out = build(path, list(raw), check=check, md_depth=md_depth)
+                    ok, out = build(path, list(raw), check=check, md_depth=md_depth,
+                                    include_autosynced=include_autosynced)
                     if ok:
                         changed = out != raw
                         raw = out
@@ -812,8 +837,10 @@ def run_folder(root, rroot, args):
                 note = "; ".join(x for x in (note, heft(raw, cap)) if x)
                 entries.append((rel, n_lines, [] if is_markdown else syms, note))
         else:
-            if is_exempt and not args.map_only and strip_headers(raw, path) != raw:
-                ok, out = build(path, list(raw), check=check)
+            if auto_synced and not args.map_only:
+                auto_skipped += 1
+            elif is_exempt and not args.map_only and strip_headers(raw, path) != raw:
+                ok, out = build(path, list(raw), check=check, include_autosynced=include_autosynced)
                 if ok:
                     raw, n_lines = out, len(out)
                     refreshed += 1
@@ -850,6 +877,7 @@ def run_folder(root, rroot, args):
         removed = cleanup_stale_maps(root, rroot, keep, eff_depth, ignored, check=check)
 
     print(f"navindex: {len(files)} files | headers refreshed={refreshed} skipped={skipped}"
+          + (f" | auto-synced skipped={auto_skipped}" if auto_skipped else "")
           + ("" if args.no_map else f" | maps written={len(detailed)}"
              + (f" | maps changed={map_stats['changed']}" if check else "")
              + (f" | stale removed={removed}" if removed else "")
@@ -974,13 +1002,15 @@ def write_tree(rroot, args, entries, detailed, check=False):
 
 HOOK_MARK = "# navindex pre-commit hook"
 
-def _wants_header(path, threshold):
+def _wants_header(path, threshold, include_autosynced=False):
     """--auto gate: touch only files that already carry a header, or are big enough to earn one.
     Keeps the pre-commit hook from stamping headers onto every tiny staged file."""
     try:
-        with open(path, encoding="utf-8") as f:
+        with open(path, encoding="utf-8-sig") as f:
             lines = f.readlines()
     except (UnicodeDecodeError, OSError):
+        return False
+    if (not include_autosynced) and is_auto_synced(lines, path):
         return False
     # ponytail: header is searched in the first 50 lines — enough past any shebang/docstring
     has_header = any("BEGIN NAV INDEX" in ln for ln in lines[:50])
@@ -1691,6 +1721,8 @@ def main():
     ap.add_argument("--include-ignored", action="store_true",
                     help="[folder] also map gitignored paths (default: skip them, so a committed "
                          "map can't leak the contents of folders the repo keeps out)")
+    ap.add_argument("--include-autosynced", action="store_true",
+                    help="also update/insert headers in AUTO-SYNCED files (default: skip them)")
     ap.add_argument("--install-hook", action="store_true",
                     help="install a git pre-commit hook that auto-refreshes headers on staged files")
     ap.add_argument("--auto", action="store_true",
@@ -1783,7 +1815,7 @@ def main():
     stale = False
     for p in paths:
         if os.path.isfile(p):
-            if args.auto and not _wants_header(p, args.threshold):
+            if args.auto and not _wants_header(p, args.threshold, include_autosynced=args.include_autosynced):
                 continue  # hook mode: small file without a header — leave it alone
             any_file = True
             if args.check:
@@ -1791,11 +1823,13 @@ def main():
                     orig = open(p, "r", encoding="utf-8-sig").readlines()
                 except (UnicodeDecodeError, OSError):
                     continue
-                ok, out = build(p, list(orig), explicit=not args.auto, check=True, md_depth=args.md_depth)
+                ok, out = build(p, list(orig), explicit=not args.auto, check=True,
+                                md_depth=args.md_depth, include_autosynced=args.include_autosynced)
                 if ok and out != orig:
                     stale = True
             else:
-                build(p, explicit=not args.auto, md_depth=args.md_depth)
+                build(p, explicit=not args.auto, md_depth=args.md_depth,
+                      include_autosynced=args.include_autosynced)
         else:
             print(f"navindex: skip (not a file or folder): {p}", file=sys.stderr)
     if not any_file and not args.auto:  # --auto skipping everything is success, not an error
